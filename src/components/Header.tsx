@@ -73,6 +73,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
     dismissBannerNotification,
     pointsCelebrationModal,
     dismissPointsCelebrationModal,
+    featureFlags,
     testCuteVoice
   } = useStore();
 
@@ -123,6 +124,19 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
     }, 5000);
     return () => clearTimeout(timer);
   }, [isMobileSearchOpen, localSearch]);
+
+  // Trigger Mobile Search Overlay from MobileBottomDock center Search button
+  useEffect(() => {
+    const handleOpenSearchFromDock = () => {
+      setIsCategoryMenuOpen(false);
+      setIsServiceMenuOpen(false);
+      setIsNotificationHubOpen(false);
+      setIsAccountPopoverOpen(false);
+      setIsMobileSearchOpen(true);
+    };
+    window.addEventListener('vv-open-header-search', handleOpenSearchFromDock);
+    return () => window.removeEventListener('vv-open-header-search', handleOpenSearchFromDock);
+  }, []);
 
   // Auto-close Notification Hub after 5s idle
   useEffect(() => {
@@ -242,7 +256,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 +{pointsCelebrationModal.points} <span className="text-sm font-bold text-emerald-600">điểm thưởng</span>
               </div>
               <p className="text-[11px] text-emerald-800 mt-0.5">
-                Tương đương {new Intl.NumberFormat('vi-VN').format(pointsCelebrationModal.points * 100)}đ quy đổi sang Voucher Freeship!
+                Tương đương {new Intl.NumberFormat('vi-VN').format(pointsCelebrationModal.points * (settings.pointValueVnd || 1000))}đ quy đổi khi thanh toán hoặc đổi Voucher!
               </p>
             </div>
             <div className="space-y-2">
@@ -384,6 +398,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                           </div>
                         ) : (
                           <div className="p-3 text-left space-y-2.5">
+                            {featureFlags.canUseVouchers && (
                             <div className="p-3 rounded-2xl bg-gradient-to-tr from-emerald-50 via-teal-50 to-emerald-100/60 border border-emerald-200/90 shadow-xs">
                               <div className="flex items-center gap-1.5 font-bold text-xs text-emerald-950">
                                 <Gift className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -393,9 +408,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                                 Nhập mã <strong className="font-black text-emerald-950 bg-emerald-200/80 px-1 py-0.2 rounded">FREESHIP30K</strong> giảm 30.000đ phí giao hoa tốc hành cho đơn đặt hôm nay!
                               </p>
                             </div>
+                            )}
                             <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-slate-500 text-[10.5px] leading-snug flex items-center gap-2">
                               <Flower2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                              <span>Tiến độ cắm hoa &amp; giao hoa sẽ được cập nhật liên tục tại đây sau khi bạn đặt hoa.</span>
+                              <span>
+                                {featureFlags.canUseCart
+                                  ? 'Tiến độ cắm hoa & giao hoa sẽ được cập nhật liên tục tại đây sau khi bạn đặt hoa.'
+                                  : 'Chào mừng bạn tham quan Bộ sưu tập mẫu hoa thiết kế V&V Florielle. Lưu mẫu yêu thích vào Tài khoản hoặc nhắn Zalo để được tư vấn!'}
+                              </span>
                             </div>
                           </div>
                         )
@@ -459,7 +479,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
 
             {/* Cụm 3 (Bên phải): Cụm tài khoản & Admin (Kích thước bằng đúng Cụm 1 bên trái để cân đối tuyệt đối) */}
             <div className="flex items-center justify-end shrink-0 z-10">
-              {customer && (
+              {customer && featureFlags.canUseAccounts && (
                 <div className={`h-10 min-[375px]:h-11 w-[76px] min-[375px]:w-[86px] px-1 min-[375px]:px-1.5 rounded-full shrink-0 flex items-center justify-between ${clusterGlassClass}`}>
                   <button
                     type="button"
@@ -546,7 +566,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 </div>
               )}
 
-              {!customer && !isAdmin && (
+              {!customer && !isAdmin && featureFlags.canUseAccounts && (
                 <button
                   onClick={() => {
                     setAuthModalMode('customer');
@@ -660,10 +680,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
           )}
         </div>
 
-        {/* === DESKTOP HEADER (HIDDEN MD:FLEX): 3 ĐẢO BÓNG KÍNH ĐỘC LẬP (LOGO TO RÕ, ĐẦY ĐỦ CÁC MENU TRANG WEB, THAO TÁC NGƯỜI DÙNG) === */}
+        {/* === DESKTOP / TABLET HEADER (HIDDEN MD:FLEX): 3 ĐẢO BÓNG KÍNH ĐỘC LẬP === */}
         <div className="hidden md:flex items-center justify-between gap-1.5 lg:gap-2.5 xl:gap-3 w-full">
           {/* === BRAND LOGO (FRAMELESS & PROMINENTLY ENLARGED) === */}
-          <div className="flex items-center gap-2 lg:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 lg:gap-3 shrink-0">
             <div
               onClick={() => {
                 setCurrentView('store');
@@ -675,13 +695,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               <img
                 src={settings.logoHorizontalUrl || '/logo-vvflorielle-horizontal.webp'}
                 alt={settings.name || "Tiệm Hoa V&V Florielle"}
-                className="h-12 md:h-14 lg:h-18 xl:h-22 w-auto object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.15)] transition-transform duration-300"
+                className="h-9 md:h-10 lg:h-16 xl:h-22 w-auto max-w-[96px] lg:max-w-none object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.15)] transition-transform duration-300"
               />
             </div>
           </div>
 
-          {/* === ISLAND 2: ĐẦY ĐỦ CÁC MENU CHỨC NĂNG (TRANG CHỦ, MẪU HOA, DỊCH VỤ, GIỚI THIỆU, TIN TỨC, LIÊN HỆ & TÌM KIẾM) === */}
-          <div className={`flex-1 rounded-2xl md:rounded-[24px] px-2 sm:px-2.5 lg:px-3 py-1.5 min-h-[46px] md:min-h-[48px] flex items-center justify-between gap-1 sm:gap-1.5 lg:gap-2 min-w-0 transition-all duration-300 relative ${
+          {/* === ISLAND 2: ĐẦY ĐỦ CÁC MENU CHỨC NĂNG (CO GIÃN GỌN GÀNG TRÊN IPAD 768PX, ĐẦY ĐỦ TRÊN DESKTOP) === */}
+          <div className={`flex-1 rounded-2xl md:rounded-[24px] px-1.5 lg:px-3 py-1.5 min-h-[44px] lg:min-h-[48px] flex items-center justify-between gap-0.5 lg:gap-2 min-w-0 transition-all duration-300 relative ${
             isScrolledActive
               ? 'bg-white/12 backdrop-blur-md border border-white/40 shadow-none'
               : 'glass-nav-luminous shadow-sm'
@@ -732,7 +752,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                     navigateToCatalog('all');
                     setIsCategoryMenuOpen(false);
                   }}
-                  className="px-2 lg:px-2.5 py-1.5 flex items-center gap-1.5 cursor-pointer whitespace-nowrap font-bold"
+                  className="px-1.5 lg:px-2.5 py-1.5 flex items-center gap-1 lg:gap-1.5 cursor-pointer whitespace-nowrap font-bold"
                   title="Xem tất cả mẫu hoa nghệ thuật"
                 >
                   <img src="/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
@@ -745,7 +765,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                     setIsCategoryMenuOpen(!isCategoryMenuOpen);
                     setIsServiceMenuOpen(false);
                   }}
-                  className="pr-2 pl-0.5 py-1.5 text-slate-500 hover:text-emerald-700 cursor-pointer"
+                  className="pr-1.5 lg:pr-2 pl-0.5 py-1.5 text-slate-500 hover:text-emerald-700 cursor-pointer"
                   title="Danh mục các dòng hoa"
                 >
                   <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isCategoryMenuOpen ? 'rotate-180' : ''}`} />
@@ -826,7 +846,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   setIsServiceMenuOpen(!isServiceMenuOpen);
                   setIsCategoryMenuOpen(false);
                 }}
-                className={`px-2 lg:px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                className={`px-1.5 lg:px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 lg:gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                   isServiceMenuOpen
                     ? 'active-nav-pill bg-white/70 font-bold border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
                     : 'text-slate-700 hover:bg-white/40'
@@ -834,7 +854,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 style={isServiceMenuOpen ? { color: 'var(--primary-color, #059669)' } : undefined}
               >
                 <img src="/icons/icon-services-3d.png" alt="Dịch vụ" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
-                <span>Dịch Vụ</span>
+                <span className="hidden lg:inline">Dịch Vụ</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isServiceMenuOpen ? 'rotate-180' : ''}`} />
               </button>
 
@@ -870,7 +890,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                     <div
                       onClick={() => {
                         setIsServiceMenuOpen(false);
-                        if (onOpenPopup) onOpenPopup('custom-design');
+                        if (!featureFlags.canUseCart) {
+                          window.open(`https://zalo.me/${(settings.hotline || '').replace(/[^0-9]/g, '')}`, '_blank');
+                        } else if (onOpenPopup) {
+                          onOpenPopup('custom-design');
+                        }
                       }}
                       className="header-dropdown-item p-2 rounded-xl cursor-pointer flex items-center gap-2.5 group"
                     >
@@ -880,6 +904,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                         <div className="text-[10px] text-slate-400">Tự phối hoa &amp; tư vấn tone màu riêng</div>
                       </div>
                     </div>
+                    {featureFlags.canUseCart && (
                     <div
                       onClick={() => {
                         setIsServiceMenuOpen(false);
@@ -893,6 +918,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                         <div className="text-[10px] text-slate-400">Từ 15P nội thành &amp; 60P ngoại thành Hà Nội</div>
                       </div>
                     </div>
+                    )}
                     <div
                       onClick={() => {
                         setIsServiceMenuOpen(false);
@@ -903,7 +929,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       <img src="/icons/icon-pricing-3d.png" alt="Hoa cưới sự kiện" className="w-5 h-5 object-contain shrink-0" />
                       <div>
                         <div className="item-title font-bold text-xs text-slate-800 transition-colors">Hoa Cưới &amp; Sự Kiện</div>
-                        <div className="text-[10px] text-slate-400">Hoa cưới cầm tay, trang trí hội nghị &amp; xuất VAT</div>
+                        <div className="text-[10px] text-slate-400">Hoa cưới cầm tay, cổng hoa &amp; hoa chúc mừng</div>
                       </div>
                     </div>
                     <div
@@ -933,7 +959,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 setCurrentView('about');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`px-2 lg:px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`px-1.5 lg:px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 currentView === 'about'
                   ? 'text-emerald-900 bg-white/70 font-bold border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
                   : 'text-slate-700 hover:text-emerald-700 hover:bg-white/40'
@@ -949,7 +975,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               onClick={() => {
                 if (onOpenPopup) onOpenPopup('care');
               }}
-              className="px-2 lg:px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-700 hover:text-emerald-700 hover:bg-white/40 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="px-1.5 lg:px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-700 hover:text-emerald-700 hover:bg-white/40 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               title="Cẩm nang chăm sóc và ý nghĩa loài hoa"
             >
               <img src="/icons/icon-care-3d.png" alt="Cẩm nang" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
@@ -962,19 +988,19 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 setCurrentView('contact');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`px-2 lg:px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`px-1.5 lg:px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 currentView === 'contact'
                   ? 'text-emerald-900 bg-white/70 font-bold border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
                   : 'text-slate-700 hover:text-emerald-700 hover:bg-white/40'
               }`}
-              title="Thông tin liên hệ & bản đồ showroom"
+              title={featureFlags.canUseCart ? 'Thông tin liên hệ V&V Florielle' : 'Liên hệ tư vấn'}
             >
               <img src="/icons/icon-contact-3d.png" alt="Liên hệ" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
               <span className="hidden lg:inline">Liên Hệ</span>
             </button>
 
-            {/* 7. Ô Tìm Kiếm Gọn Gàng (Co giãn thông minh, không tràn ra khỏi khung) */}
-            <form onSubmit={handleSearchSubmit} className="flex items-center relative flex-1 min-w-[70px] max-w-[120px] lg:max-w-[155px] xl:max-w-[185px] shrink">
+            {/* 7. Ô Tìm Kiếm Gọn Gàng (Co giãn thông minh trên Tablet & Desktop, không bị che) */}
+            <form onSubmit={handleSearchSubmit} className="flex items-center relative flex-1 min-w-[82px] max-w-[115px] lg:max-w-[155px] xl:max-w-[185px] shrink">
               <input
                 type="text"
                 placeholder="Tìm hoa..."
@@ -1103,6 +1129,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                             </div>
                           ) : (
                             <div className="p-3 text-left space-y-2.5">
+                              {featureFlags.canUseVouchers && (
                               <div className="p-3 rounded-2xl bg-gradient-to-tr from-emerald-50 via-teal-50 to-emerald-100/60 border border-emerald-200/90 shadow-xs">
                                 <div className="flex items-center gap-1.5 font-bold text-xs text-emerald-950">
                                   <Gift className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -1112,9 +1139,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                                   Nhập mã <strong className="font-black text-emerald-950 bg-emerald-200/80 px-1 py-0.2 rounded">FREESHIP30K</strong> giảm 30.000đ phí giao hoa tốc hành cho đơn đặt hôm nay!
                                 </p>
                               </div>
+                              )}
                               <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-slate-500 text-[10.5px] leading-snug flex items-center gap-2">
                                 <Flower2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                                <span>Tiến độ cắm hoa &amp; giao hoa sẽ được cập nhật liên tục tại đây sau khi bạn đặt hoa.</span>
+                                <span>
+                                  {featureFlags.canUseCart
+                                    ? 'Tiến độ cắm hoa & giao hoa sẽ được cập nhật liên tục tại đây sau khi bạn đặt hoa.'
+                                    : 'Chào mừng bạn tham quan Bộ sưu tập mẫu hoa thiết kế V&V Florielle. Lưu mẫu yêu thích vào Tài khoản hoặc nhắn Zalo để được tư vấn!'}
+                                </span>
                               </div>
                             </div>
                           )
@@ -1158,7 +1190,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               </div>
 
               {/* Customer Account Button (Shown when Customer is logged in) */}
-              {customer && (
+              {customer && featureFlags.canUseAccounts && (
                 <div className="flex items-center gap-1 shrink-0">
                   <button
                     onClick={() => setCurrentView('customer')}
@@ -1171,7 +1203,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                     <img src="/icons/icon-user-3d.png" alt="Khách hàng" className="w-3.5 h-3.5 object-contain shrink-0" />
                     <span className="font-bold">{formatCustomerShortName(customer.fullName)}</span>
                     <span className="text-[10px] bg-emerald-600 text-white font-bold px-1.5 py-0.2 rounded-full shadow-sm">
-                      {customer.points}đ
+                      {customer.points.toLocaleString('vi-VN')} điểm
                     </span>
                   </button>
                   <button
@@ -1185,7 +1217,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               )}
 
               {/* Guest Login (When neither Customer nor Admin is logged in - Admin login is kept discreet like phototiinlove) */}
-              {!customer && !isAdmin && (
+              {!customer && !isAdmin && featureFlags.canUseAccounts && (
                 <button
                   onClick={() => {
                     setAuthModalMode('customer');

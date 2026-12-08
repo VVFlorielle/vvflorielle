@@ -55,7 +55,26 @@ const FAQ_CHIPS = [
   },
   {
     q: 'Địa chỉ tiệm hoa ở đâu?',
-    a: 'Tiệm Hoa V&V Florielle mở cửa đón khách từ 06:30 đến 21:30 tất cả các ngày trong tuần. Bạn có thể ghé mục Liên Hệ để xem vị trí Showroom trên bản đồ chỉ đường nhé!'
+    a: 'Tiệm Hoa V&V Florielle mở cửa từ 06:30 đến 21:30 tất cả các ngày trong tuần tại khu vực Quận Cầu Giấy, TP. Hà Nội. Bạn có thể bấm mục Liên Hệ để nhắn Zalo hoặc gọi Hotline nhé!'
+  }
+];
+
+const SHOWCASE_FAQ_CHIPS = [
+  {
+    q: 'Chất lượng hoa tại tiệm thế nào?',
+    a: 'V&V Florielle tuyển chọn hoa tươi loại 1 mỗi sáng tại Hà Nội, cùng các dòng hoa sáp thơm lưu hương bền lâu và hoa lụa tinh tế.'
+  },
+  {
+    q: 'Hoa thiết kế theo yêu cầu?',
+    a: 'Tiệm nhận tư vấn và phối hoa theo tone màu, dịp tặng và ngân sách riêng. Bạn có thể lưu mẫu yêu thích vào Bộ sưu tập hoặc nhắn Zalo để được tư vấn chi tiết nha! 🌸'
+  },
+  {
+    q: 'Bộ sưu tập yêu thích dùng thế nào?',
+    a: 'Bạn chỉ cần bấm nút "Bộ sưu tập" trên từng mẫu hoa để lưu lại trong Tài khoản của mình và xem lại bất cứ lúc nào.'
+  },
+  {
+    q: 'Khu vực hỗ trợ ở đâu?',
+    a: 'V&V Florielle hỗ trợ tư vấn mẫu hoa từ 06:30 đến 21:30 tất cả các ngày trong tuần tại khu vực Quận Cầu Giấy, Hà Nội. Bạn có thể xem thông tin tại mục Liên Hệ nhé!'
   }
 ];
 
@@ -69,19 +88,31 @@ const MASCOT_TIPS = [
   '🌷 Cậu cần tư vấn chọn hoa dịp gì? Chạm vào tớ nhé! 💬'
 ];
 
+const SHOWCASE_MASCOT_TIPS = [
+  '🌸 Tiệm Hoa V&V Florielle chào bạn nha! 💕',
+  '🌷 Khám phá Bộ sưu tập hoa tươi loại 1, hoa sáp & hoa lụa cao cấp!',
+  '🎀 Tặng kèm thiệp chúc mừng viết tay & ruy băng lụa cao cấp!',
+  '✨ Cậu cần tư vấn chọn hoa theo tone màu & dịp tặng cứ nhắn tớ nhé! 💕',
+  '❤️ Nhấn "Bộ sưu tập" để lưu các mẫu hoa yêu thích vào tài khoản!'
+];
+
 export const MascotAssistant: React.FC = () => {
   const {
     settings,
     testCuteVoice,
     setIsCartOpen,
+    currentView,
     setCurrentView,
     setAuthModalMode,
     setIsAuthModalOpen,
-    weatherState
+    weatherState,
+    featureFlags
   } = useStore();
+  const isShowcaseMode = !featureFlags.canUseCart;
+  const activeFaqs = isShowcaseMode ? SHOWCASE_FAQ_CHIPS : FAQ_CHIPS;
 
   const [isOpen, setIsOpen] = useState(false);
-  // On mobile screens (< 768px), do not auto-show speech bubble to prevent covering hero content
+  // On mobile screens (< 768px) or /hoi-vien (customer portal), do not auto-show speech bubble
   const [showBubble, setShowBubble] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 768 : false
   );
@@ -89,32 +120,50 @@ export const MascotAssistant: React.FC = () => {
 
   // Dynamic Mascot Tips (Includes Real-time Weather Sync from Admin)
   const activeTips = useMemo(() => {
-    const list = [...MASCOT_TIPS];
-    if (weatherState?.condition === 'rain') {
-      list.unshift('🌧️ Hà Nội đang mưa gió, bạn nhớ giữ ấm nha! Tiệm bọc màng chống ướt kỹ lưỡng trước khi shipper giao nhé! 🌸');
-    } else if (weatherState?.condition === 'cold') {
-      list.unshift('❄️ Trời Hà Nội đang trở lạnh, mọi bó hoa đều được bọc chống sốc nhiệt giữ hoa tươi nguyên bản bạn nhé! 🌸');
-    } else if (weatherState?.condition === 'storm') {
-      list.unshift('⛈️ Ngoài trời đang có giông bão, tiệm luôn đảm bảo hoa được giao an toàn bằng xe chuyên dụng nhé! 🌸');
+    const list = isShowcaseMode ? [...SHOWCASE_MASCOT_TIPS] : [...MASCOT_TIPS];
+    if (!isShowcaseMode) {
+      if (weatherState?.condition === 'rain') {
+        list.unshift('🌧️ Hà Nội đang mưa gió, bạn nhớ giữ ấm nha! Tiệm bọc màng chống ướt kỹ lưỡng trước khi shipper giao nhé! 🌸');
+      } else if (weatherState?.condition === 'cold') {
+        list.unshift('❄️ Trời Hà Nội đang trở lạnh, mọi bó hoa đều được bọc chống sốc nhiệt giữ hoa tươi nguyên bản bạn nhé! 🌸');
+      } else if (weatherState?.condition === 'storm') {
+        list.unshift('⛈️ Ngoài trời đang có giông bão, tiệm luôn đảm bảo hoa được giao an toàn bằng xe chuyên dụng nhé! 🌸');
+      }
     }
     return list;
-  }, [weatherState?.condition]);
+  }, [weatherState?.condition, isShowcaseMode]);
   const [inputText, setInputText] = useState('');
   const [isAiThinking, setIsAiThinking] = useState(false);
-  const [messages, setMessages] = useState<MascotMessage[]>([
+  const [messages, setMessages] = useState<MascotMessage[]>(() => [
     {
       id: 'msg-1',
       sender: 'mascot',
-      text: 'Chào bạn nha! Mình là Flori 🌸 - Trợ lý ảo của Tiệm Hoa V&V Florielle. Bạn cần mình tư vấn chọn mẫu hoa, thời gian giao hàng hay chính sách cọc đơn nè?',
+      text: !featureFlags.canUseCart
+        ? 'Chào bạn nha! Mình là Flori 🌸 - Trợ lý ảo của Tiệm Hoa V&V Florielle. Bạn cần mình tư vấn chọn mẫu hoa, ý nghĩa hoa hay liên hệ hỗ trợ nè?'
+        : 'Chào bạn nha! Mình là Flori 🌸 - Trợ lý ảo của Tiệm Hoa V&V Florielle. Bạn cần mình tư vấn chọn mẫu hoa, thời gian giao hàng hay chính sách cọc đơn nè?',
       time: 'Vừa xong'
     }
   ]);
 
-  // Initial draggable position (Fixed at exact vertical center on the left edge)
-  const getDefaultPos = () => ({
-    x: 12,
-    y: typeof window !== 'undefined' ? Math.round((window.innerHeight - 80) / 2) : 340,
-  });
+  const getMascotSize = (w: number) => (w >= 640 ? 80 : 64);
+
+  // Initial draggable position (Mid-left safe zone on < 1024px, left-center on Desktop)
+  const getDefaultPos = () => {
+    if (typeof window !== 'undefined') {
+      const h = window.innerHeight;
+      if (window.innerWidth < 1024) {
+        return {
+          x: 12,
+          y: Math.max(115, Math.min(Math.round(h * 0.48), h - 235)),
+        };
+      }
+      return {
+        x: 12,
+        y: Math.max(80, Math.round((h - 80) / 2)),
+      };
+    }
+    return { x: 12, y: 340 };
+  };
 
   const [pos, setPos] = useState(getDefaultPos);
   const [dimensions, setDimensions] = useState(() => ({
@@ -124,6 +173,7 @@ export const MascotAssistant: React.FC = () => {
   const [isDragging, setIsDragging] = useState(false);
   const isDraggingRef = useRef(false);
   const hasMovedRef = useRef(false);
+  const hasUserMovedRef = useRef(false);
   const lastToggleTimeRef = useRef(0);
   const dragStartRef = useRef({ mouseX: 0, mouseY: 0, initialX: 0, initialY: 0 });
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -135,25 +185,29 @@ export const MascotAssistant: React.FC = () => {
     }
   }, [messages, isOpen]);
 
-  // Keep mascot inside viewport on window resize
+  // Keep mascot cleanly positioned & inside viewport on window resize
   useEffect(() => {
     const handleResize = () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
+      const size = getMascotSize(w);
       setDimensions({ width: w, height: h });
-      setPos((prev) => ({
-        x: Math.max(10, Math.min(prev.x, w - 75)),
-        y: Math.max(65, Math.min(prev.y, h - 85)),
-      }));
+      if (!hasUserMovedRef.current) {
+        setPos(getDefaultPos());
+      } else {
+        setPos((prev) => ({
+          x: Math.max(10, Math.min(prev.x, Math.max(10, w - size - 10))),
+          y: Math.max(70, Math.min(prev.y, Math.max(70, h - size - 90))),
+        }));
+      }
     };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Speech bubble cycling: rotates every 14s, visible for 4.5s, hides on page scroll
+  // Speech bubble cycling: rotates every 14s on desktop storefront only (disabled on < 768px and /hoi-vien customer portal)
   useEffect(() => {
-    // Only auto-show tip bubble on desktop to prevent obscuring mobile content
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+    if ((currentView as string) === 'customer' || (typeof window !== 'undefined' && window.innerWidth < 768)) {
       setShowBubble(false);
       return;
     }
@@ -163,7 +217,7 @@ export const MascotAssistant: React.FC = () => {
     }, 4500);
 
     const cycleInterval = setInterval(() => {
-      if (!isOpen && (typeof window === 'undefined' || window.innerWidth >= 768)) {
+      if (!isOpen && (currentView as string) !== 'customer' && (typeof window === 'undefined' || window.innerWidth >= 768)) {
         setTipIndex((prev) => (prev + 1) % activeTips.length);
         setShowBubble(true);
         if (hideTimer) clearTimeout(hideTimer);
@@ -183,7 +237,7 @@ export const MascotAssistant: React.FC = () => {
       clearInterval(cycleInterval);
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [isOpen]);
+  }, [isOpen, currentView]);
 
   // Pointer drag event handler (Compatible with Mouse & Touch, matching phototiinlove)
   const handlePointerDown = (e: React.PointerEvent) => {
@@ -207,10 +261,12 @@ export const MascotAssistant: React.FC = () => {
 
       if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
         hasMovedRef.current = true;
+        hasUserMovedRef.current = true;
       }
 
-      const newX = Math.max(10, Math.min(window.innerWidth - 75, dragStartRef.current.initialX + dx));
-      const newY = Math.max(65, Math.min(window.innerHeight - 85, dragStartRef.current.initialY + dy));
+      const size = getMascotSize(window.innerWidth);
+      const newX = Math.max(10, Math.min(window.innerWidth - size - 10, dragStartRef.current.initialX + dx));
+      const newY = Math.max(70, Math.min(window.innerHeight - size - 90, dragStartRef.current.initialY + dy));
       setPos({ x: newX, y: newY });
     };
 
@@ -324,7 +380,7 @@ export const MascotAssistant: React.FC = () => {
 
       if (!replyText) {
         const lower = questionText.toLowerCase();
-        const matchedFaq = FAQ_CHIPS.find((f) =>
+        const matchedFaq = activeFaqs.find((f) =>
           lower.includes(f.q.toLowerCase().slice(0, 8)) ||
           (lower.includes('ship') && f.q.includes('ship')) ||
           (lower.includes('giao') && f.q.includes('bao lâu')) ||
@@ -342,7 +398,9 @@ export const MascotAssistant: React.FC = () => {
         } else if (lower.includes('hotline') || lower.includes('liên hệ') || lower.includes('sđt') || lower.includes('zalo')) {
           replyText = `Hotline và Zalo tư vấn 24/7 của tiệm là: ${settings.hotline}. Bạn có thể bấm gọi ngay hoặc nhắn tin để Florist hỗ trợ thiết kế mẫu riêng nha!`;
         } else {
-          replyText = `Cảm ơn bạn đã hỏi nè! Flori ghi nhận câu hỏi "${questionText}". Tiệm Hoa V&V Florielle luôn sẵn sàng hỗ trợ bạn giao hoa tươi hỏa tốc và tư vấn mẫu riêng qua Hotline: ${settings.hotline} nha! 💕`;
+          replyText = isShowcaseMode
+            ? `Cảm ơn bạn đã hỏi nè! Flori ghi nhận câu hỏi "${questionText}". Bạn có thể lưu mẫu yêu thích vào Bộ sưu tập hoặc liên hệ qua Hotline: ${settings.hotline} để được tư vấn thêm nha! 💕`
+            : `Cảm ơn bạn đã hỏi nè! Flori ghi nhận câu hỏi "${questionText}". Tiệm Hoa V&V Florielle luôn sẵn sàng hỗ trợ bạn giao hoa tươi hỏa tốc và tư vấn mẫu riêng qua Hotline: ${settings.hotline} nha! 💕`;
         }
       }
 
@@ -411,7 +469,7 @@ export const MascotAssistant: React.FC = () => {
         onClick={handleMascotClick}
       >
         {/* Floating Greeting Speech Bubble (Dynamic Left / Right depending on screen position) */}
-        {!isOpen && showBubble && (
+        {!isOpen && showBubble && (currentView as string) !== 'customer' && (
           <div
             onClick={handleMascotClick}
             className={`absolute top-1/2 -translate-y-1/2 w-64 p-3 rounded-2xl bg-white/95 backdrop-blur-xl border border-emerald-300 shadow-xl text-xs text-slate-800 cursor-pointer animate-in fade-in zoom-in-95 duration-200 group hover:border-emerald-500 z-10 ${
@@ -557,7 +615,7 @@ export const MascotAssistant: React.FC = () => {
                   <HelpCircle className="w-3 h-3 text-emerald-600" />
                   <span>Hỏi nhanh:</span>
                 </span>
-                {FAQ_CHIPS.map((chip, idx) => (
+                {activeFaqs.map((chip, idx) => (
                   <button
                     key={idx}
                     onClick={() => handleSendQuestion(chip.q, chip.a)}

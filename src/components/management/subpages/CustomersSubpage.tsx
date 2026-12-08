@@ -168,7 +168,7 @@ export const CustomersSubpage: React.FC<CustomersSubpageProps> = ({
               type="button"
               onClick={handleExportCustomersCsv}
               disabled={filteredCustomers.length === 0}
-              className={`btn-secondary text-xs py-1.5 sm:py-2 px-3 rounded-xl flex items-center gap-1.5 cursor-pointer text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-colors shadow-2xs font-bold ${
+              className={`btn-secondary text-xs py-1.5 sm:py-2 px-3 rounded-xl flex items-center gap-1.5 cursor-pointer text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-colors shadow-2xs font-bold whitespace-nowrap shrink-0 ${
                 filteredCustomers.length === 0 ? 'opacity-50 cursor-not-allowed' : ''
               }`}
               title="Xuất danh sách hội viên ra file CSV"

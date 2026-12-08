@@ -46,6 +46,44 @@ const getOrderItemsSummary = (ord: Order): string => {
   return ord.items.map((it) => `${it.productName || 'Hoa tươi'} (x${it.quantity})`).join(', ');
 };
 
+const formatOrderDateTime = (raw?: string): string => {
+  if (!raw) return 'Gần đây';
+  if (raw.includes('T') || raw.endsWith('Z')) {
+    const parsed = new Date(raw);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toLocaleString('vi-VN', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      });
+    }
+  }
+  return raw;
+};
+
+const extractOrderDateKey = (raw: string | undefined, fallbackDateKey: string): string => {
+  if (!raw) return fallbackDateKey;
+  if (raw.includes('T')) {
+    const parsed = new Date(raw);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
+    }
+    return raw.split('T')[0];
+  }
+  if (/^\d{4}-\d{2}-\d{2}/.test(raw)) {
+    return raw.substring(0, 10);
+  }
+  const vnMatch = raw.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  if (vnMatch) {
+    return `${vnMatch[3]}-${vnMatch[2]}-${vnMatch[1]}`;
+  }
+  return fallbackDateKey;
+};
+
 export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
   orders,
   customers,
@@ -88,14 +126,7 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
       if (ord.status === 'CANCELLED') return false;
 
       // Extract YYYY-MM-DD from order.createdAt or assume today if invalid
-      let ordDate = todayStr;
-      if (ord.createdAt) {
-        if (ord.createdAt.includes('T')) {
-          ordDate = ord.createdAt.split('T')[0];
-        } else if (ord.createdAt.match(/^\d{4}-\d{2}-\d{2}/)) {
-          ordDate = ord.createdAt.substring(0, 10);
-        }
-      }
+      const ordDate = extractOrderDateKey(ord.createdAt, todayStr);
 
       // Range check
       let inRange = true;
@@ -128,8 +159,12 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
         const matchId = ord.id.toLowerCase().includes(q);
-        const matchName = ord.recipientName.toLowerCase().includes(q);
-        const matchPhone = ord.recipientPhone.includes(q);
+        const matchName =
+          (ord.senderName || '').toLowerCase().includes(q) ||
+          (ord.recipientName || '').toLowerCase().includes(q);
+        const matchPhone =
+          (ord.senderPhone || '').includes(q) ||
+          (ord.recipientPhone || '').includes(q);
         const matchVoucher = ord.voucherCode?.toLowerCase().includes(q);
         if (!matchId && !matchName && !matchPhone && !matchVoucher) return false;
       }
@@ -173,7 +208,7 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
       totalPointsAwarded += pts;
 
       // Daily grouping
-      const dateKey = ord.createdAt?.substring(0, 10) || todayStr;
+      const dateKey = extractOrderDateKey(ord.createdAt, todayStr);
       if (!dailyMap[dateKey]) {
         dailyMap[dateKey] = { date: dateKey, count: 0, gross: 0, discount: 0, net: 0, points: 0 };
       }
@@ -212,8 +247,9 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
     const headers = [
       'Mã Đơn',
       'Ngày Giờ',
-      'Khách Hàng',
-      'Số Điện Thoại',
+      'Khách Đặt',
+      'SĐT Khách',
+      'Người Nhận',
       'Địa Chỉ',
       'Mẫu Hoa',
       'Số Lượng',
@@ -234,12 +270,15 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
       const qrVal = isQR ? (ord.depositAmount || Math.round(net * 0.5)) : 0;
       const codVal = Math.max(0, net - qrVal);
       const itemsList = getOrderItemsSummary(ord);
+      const buyerName = ord.senderName || ord.recipientName || '';
+      const buyerPhone = ord.senderPhone || ord.recipientPhone || '';
 
       return [
         ord.id,
-        ord.createdAt || 'Hôm nay',
-        `"${ord.recipientName.replace(/"/g, '""')}"`,
-        `'${ord.recipientPhone}`,
+        formatOrderDateTime(ord.createdAt),
+        `"${buyerName.replace(/"/g, '""')}"`,
+        `'${buyerPhone}`,
+        `"${(ord.recipientName || '').replace(/"/g, '""')}"`,
         `"${(ord.recipientAddress || '').replace(/"/g, '""')}"`,
         `"${itemsList.replace(/"/g, '""')}"`,
         ord.items?.reduce((s, i) => s + i.quantity, 0) || 1,
@@ -437,7 +476,7 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
             <Gift className="w-4 h-4 text-rose-600" />
           </div>
           <div className="text-xl font-black text-rose-700 mt-1 font-mono truncate">
-            -{formatPrice(totals.voucherDiscount)}
+            {totals.voucherDiscount > 0 ? `-${formatPrice(totals.voucherDiscount)}` : formatPrice(0)}
           </div>
           <div className="text-[11px] text-rose-600 mt-0.5">Khuyến mại &amp; điểm đổi</div>
         </div>
@@ -520,15 +559,25 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
                   const isQR = isVietQR(ord);
                   const itemsText = getOrderItemsSummary(ord);
 
+                  const buyerName = ord.senderName || ord.recipientName || 'Khách đặt hoa';
+                  const buyerPhone = ord.senderPhone || ord.recipientPhone || '';
+                  const hasSeparateRecipient =
+                    ord.recipientName &&
+                    ord.senderName &&
+                    ord.recipientName.trim() !== ord.senderName.trim();
+
                   return (
                     <tr key={ord.id} className="hover:bg-slate-50/70 transition-colors">
                       <td className="py-3 px-3.5 font-mono">
                         <span className="font-bold text-purple-800">#{ord.id}</span>
-                        <div className="text-[11px] text-slate-400">{ord.createdAt || 'Gần đây'}</div>
+                        <div className="text-[11px] text-slate-400">{formatOrderDateTime(ord.createdAt)}</div>
                       </td>
                       <td className="py-3 px-3.5">
-                        <div className="font-bold text-slate-800">{ord.recipientName}</div>
-                        <div className="text-[11px] text-slate-500 font-mono">{ord.recipientPhone}</div>
+                        <div className="font-bold text-slate-800">{buyerName}</div>
+                        <div className="text-[11px] text-slate-500 font-mono">{buyerPhone}</div>
+                        {hasSeparateRecipient && (
+                          <div className="text-[10px] text-emerald-700 mt-0.5">Nhận: {ord.recipientName}</div>
+                        )}
                       </td>
                       <td className="py-3 px-3.5 max-w-xs truncate" title={itemsText}>
                         <span className="font-medium text-slate-700">{itemsText}</span>
@@ -546,7 +595,7 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
                         )}
                       </td>
                       <td className="py-3 px-3.5 text-right font-mono text-rose-600 font-semibold">
-                        {discount ? `-${formatPrice(discount)}` : '0đ'}
+                        {discount > 0 ? `-${formatPrice(discount)}` : formatPrice(0)}
                       </td>
                       <td className="py-3 px-3.5 text-right font-mono font-black text-emerald-800 text-sm">
                         {formatPrice(ord.totalAmount)}
@@ -601,8 +650,8 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
                           {isQR ? 'VietQR' : 'COD'}
                         </span>
                       </div>
-                      <div className="font-bold text-slate-900 mt-0.5">{ord.recipientName}</div>
-                      <div className="text-[11px] text-slate-500 font-mono">{ord.recipientPhone}</div>
+                      <div className="font-bold text-slate-900 mt-0.5">{ord.senderName || ord.recipientName}</div>
+                      <div className="text-[11px] text-slate-500 font-mono">{ord.senderPhone || ord.recipientPhone}</div>
                     </div>
 
                     <div className="text-right">
@@ -620,7 +669,7 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
                   <div className="p-2 rounded-xl bg-slate-50 text-[11px] text-slate-600 space-y-1 border border-slate-100">
                     <div className="truncate">🌸 {itemsText}</div>
                     <div className="flex items-center justify-between text-slate-400 text-[10px]">
-                      <span>{ord.createdAt || 'Gần đây'}</span>
+                      <span>{formatOrderDateTime(ord.createdAt)}</span>
                       {ord.voucherCode && (
                         <span className="font-bold text-rose-700">Mã: {ord.voucherCode}</span>
                       )}

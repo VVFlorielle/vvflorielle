@@ -1,6 +1,84 @@
-import { Order, FlowerProduct } from '../types';
+import { Order, FlowerProduct, StoreCode, AdminAlertItem } from '../types';
+import { resolveAppAssetUrl } from '../utils/basePath';
 
-export const NEON_API_BASE = 'https://vvflorielle-api.onrender.com/api';
+export const NEON_API_BASE =
+  ((import.meta as any).env?.VITE_NEON_API_BASE as string | undefined) ||
+  'https://tiemnhovv-hoa-api.onrender.com/api';
+export const CURRENT_STORE_CODE: StoreCode = 'florielle';
+
+const SNACK_CATEGORY_IDS = new Set([
+  'my-cay',
+  'my-tron',
+  'lau-mini',
+  'an-vat-chien',
+  'tra-tra-sua',
+  'combo-nhom'
+]);
+const SNACK_ID_PREFIX_REGEX = /^(mc|mt|lm|av|du|cb|snack)-/i;
+const SNACK_ORDER_PREFIX_REGEX = /^(BM|AV)-?/i;
+
+function normalizeExplicitStore(raw: unknown): StoreCode | null {
+  if (raw === 'anvat' || raw === 'florielle') return raw;
+  return null;
+}
+
+/**
+ * Determine which storefront owns a raw product payload (defaults legacy rows to florielle).
+ */
+export function classifyProductStore(item: any): StoreCode {
+  if (!item || typeof item !== 'object') return 'florielle';
+  const explicit =
+    normalizeExplicitStore(item.storeCode) ||
+    normalizeExplicitStore(item.storeId) ||
+    normalizeExplicitStore(item.components?.storeCode);
+  if (explicit) return explicit;
+
+  const id = String(item.id || '').trim();
+  const cat = String(item.categoryId || item.category || '').trim();
+  if (SNACK_ID_PREFIX_REGEX.test(id) || SNACK_CATEGORY_IDS.has(cat)) {
+    return 'anvat';
+  }
+  return 'florielle';
+}
+
+/**
+ * Determine which storefront owns a raw order payload (defaults legacy rows to florielle).
+ */
+export function classifyOrderStore(item: any): StoreCode {
+  if (!item || typeof item !== 'object') return 'florielle';
+  const explicit =
+    normalizeExplicitStore(item.storeCode) ||
+    normalizeExplicitStore(item.storeId) ||
+    normalizeExplicitStore(item.card?.storeCode) ||
+    normalizeExplicitStore(item.customer?.storeCode);
+  if (explicit) return explicit;
+
+  const id = String(item.id || '').trim();
+  if (SNACK_ORDER_PREFIX_REGEX.test(id)) return 'anvat';
+
+  if (Array.isArray(item.items) && item.items.length > 0) {
+    const allSnackItems = item.items.every((it: any) =>
+      SNACK_ID_PREFIX_REGEX.test(String(it?.productId || '').trim())
+    );
+    if (allSnackItems) return 'anvat';
+  }
+
+  const singleProdId = String(item.productId || '').trim();
+  if (SNACK_ID_PREFIX_REGEX.test(singleProdId)) return 'anvat';
+
+  const note = String(item.note || '');
+  if (note.includes('[ANVAT]') || note.includes('khẩu vị riêng')) return 'anvat';
+
+  return 'florielle';
+}
+
+export function isProductForCurrentStore(item: any): boolean {
+  return classifyProductStore(item) === CURRENT_STORE_CODE;
+}
+
+export function isOrderForCurrentStore(item: any): boolean {
+  return classifyOrderStore(item) === CURRENT_STORE_CODE;
+}
 
 /**
  * Kiểm tra xem hiện tại có nằm trong Khung Giờ Mở Cửa của Tiệm Hoa hay không
@@ -82,10 +160,17 @@ export async function pushOrderToNeon(order: Order): Promise<{ success: boolean;
   try {
     const payload = {
       ...order,
+      storeCode: CURRENT_STORE_CODE,
+      storeId: CURRENT_STORE_CODE,
       // Ensure compatibility with backend schema
       customer: {
         name: order.senderName,
-        phone: order.senderPhone
+        phone: order.senderPhone,
+        storeCode: CURRENT_STORE_CODE
+      },
+      card: {
+        message: order.cardMessage,
+        storeCode: CURRENT_STORE_CODE
       },
       delivery: {
         receiverName: order.recipientName,
@@ -139,8 +224,10 @@ export async function fetchNeonOrders(): Promise<Order[]> {
     const rawList = await res.json();
     if (!Array.isArray(rawList)) return [];
 
-    // Normalize raw items to full Order interface
-    return rawList.map((item: any): Order => {
+    // Filter orders strictly for V&V Florielle (tách biệt doanh thu với Quán Ăn Vặt VV)
+    return rawList
+      .filter((item: any) => isOrderForCurrentStore(item))
+      .map((item: any): Order => {
       // Extract from item or nested delivery/customer
       const senderName = item.senderName || item.customer?.name || 'Khách đặt hoa';
       const senderPhone = item.senderPhone || item.customer?.phone || '0900000000';
@@ -149,6 +236,16 @@ export async function fetchNeonOrders(): Promise<Order[]> {
       const recipientAddress = item.recipientAddress || item.delivery?.address || '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội';
       const deliveryTimeSlot = item.deliveryTimeSlot || item.delivery?.timeSlot || 'Trong ngày';
       const totalAmount = Number(item.totalAmount || item.totalPrice || 0);
+
+      const rawStatus = String(item.status || 'PENDING').toUpperCase().trim();
+      const normalizedStatus =
+        rawStatus === 'PREPARING' || rawStatus === 'IN_PROGRESS' || rawStatus === 'PROCESSING'
+          ? 'ARRANGING'
+          : rawStatus === 'DELIVERING'
+          ? 'SHIPPING'
+          : rawStatus === 'DONE'
+          ? 'COMPLETED'
+          : rawStatus;
 
       return {
         id: item.id || `DH-VV${Math.floor(1000 + Math.random() * 9000)}`,
@@ -180,11 +277,12 @@ export async function fetchNeonOrders(): Promise<Order[]> {
         paymentType: item.paymentType || 'VIETQR_FULL',
         depositAmount: Number(item.depositAmount || totalAmount),
         remainingAmount: Number(item.remainingAmount || 0),
-        status: (item.status?.toUpperCase() || 'PENDING') as any,
+        status: normalizedStatus as any,
         depositStatus: item.depositStatus || (item.payment?.status === 'paid' ? 'APPROVED' : 'PENDING'),
         isDepositPaid: Boolean(item.isDepositPaid || item.payment?.status === 'paid'),
         paymentStatus: item.paymentStatus || (item.payment?.status === 'paid' ? 'PAID' : 'UNPAID'),
-        createdAt: item.createdAt || new Date().toLocaleString('vi-VN')
+        createdAt: item.createdAt || new Date().toLocaleString('vi-VN'),
+        storeCode: CURRENT_STORE_CODE
       };
     });
   } catch (err: any) {
@@ -207,14 +305,16 @@ export async function fetchNeonProducts(): Promise<FlowerProduct[]> {
     const list = await res.json();
     if (!Array.isArray(list)) return [];
 
-    return list.map((item: any): FlowerProduct => ({
+    return list
+      .filter((item: any) => isProductForCurrentStore(item) && !item?.isArchived && !item?.is_archived)
+      .map((item: any): FlowerProduct => ({
       id: item.id,
       name: item.name,
       categoryId: item.categoryId || item.category || 'sinh-nhat',
       price: Number(item.price || item.basePrice || 0),
       originalPrice: item.originalPrice ? Number(item.originalPrice) : undefined,
       tag: item.tag || item.badge,
-      imageUrl: item.imageUrl || (Array.isArray(item.images) && item.images[0]) || '/products/fl-01.webp',
+      imageUrl: resolveAppAssetUrl(item.imageUrl || (Array.isArray(item.images) && item.images[0]) || '/products/fl-01.webp'),
       flowerTypes: Array.isArray(item.flowerTypes) ? item.flowerTypes : [item.components?.mainFlowers || 'Hoa tươi chọn lọc'].filter(Boolean),
       description: item.description || '',
       meaning: item.meaning || item.description || '',
@@ -225,7 +325,8 @@ export async function fetchNeonProducts(): Promise<FlowerProduct[]> {
       },
       isAvailable: item.isAvailable !== false,
       rating: Number(item.rating || 5.0),
-      reviewCount: Number(item.reviewCount || item.reviewsCount || 10)
+      reviewCount: Number(item.reviewCount || item.reviewsCount || 10),
+      storeCode: CURRENT_STORE_CODE
     }));
   } catch (err: any) {
     console.warn('[Neon API] fetchNeonProducts failed:', err.message);
@@ -240,6 +341,8 @@ export async function pushProductToNeon(product: FlowerProduct): Promise<{ succe
   try {
     const payload = {
       id: product.id,
+      storeCode: CURRENT_STORE_CODE,
+      storeId: CURRENT_STORE_CODE,
       name: product.name,
       category: product.categoryId,
       basePrice: product.price,
@@ -252,7 +355,8 @@ export async function pushProductToNeon(product: FlowerProduct): Promise<{ succe
       rating: product.rating,
       reviewsCount: product.reviewCount,
       components: {
-        mainFlowers: product.flowerTypes.join(', ')
+        mainFlowers: product.flowerTypes.join(', '),
+        storeCode: CURRENT_STORE_CODE
       }
     };
 
@@ -270,5 +374,129 @@ export async function pushProductToNeon(product: FlowerProduct): Promise<{ succe
   } catch (err: any) {
     console.warn('[Neon API] Failed to sync product to Neon PostgreSQL:', err.message);
     return { success: false, error: err.message };
+  }
+}
+
+/**
+ * Permanently delete a single order from Neon PostgreSQL via Render API
+ */
+export async function deleteOrderFromNeon(orderId: string): Promise<{ success: boolean; error?: string }> {
+  try {
+    const cleanId = encodeURIComponent(orderId.trim());
+    const res = await fetch(`${NEON_API_BASE}/orders/${cleanId}?storeCode=${CURRENT_STORE_CODE}`, {
+      method: 'DELETE',
+      headers: { Accept: 'application/json' }
+    });
+    if (res.ok) {
+      return { success: true };
+    }
+    return { success: false, error: await res.text() };
+  } catch (err: any) {
+    console.warn('[Neon API] deleteOrderFromNeon failed:', err.message);
+    return { success: false, error: err.message };
+  }
+}
+
+/**
+ * Permanently delete multiple orders in bulk from Neon PostgreSQL via Render API
+ */
+export async function deleteOrdersBulkFromNeon(orderIds: string[]): Promise<{ success: boolean; error?: string }> {
+  if (!orderIds || orderIds.length === 0) return { success: true };
+  try {
+    const res = await fetch(`${NEON_API_BASE}/orders/bulk-delete`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids: orderIds, storeCode: CURRENT_STORE_CODE })
+    });
+    if (res.ok) {
+      return { success: true };
+    }
+    return { success: false, error: await res.text() };
+  } catch (err: any) {
+    console.warn('[Neon API] deleteOrdersBulkFromNeon failed:', err.message);
+    return { success: false, error: err.message };
+  }
+}
+
+/**
+ * Mark a product archived or permanently deleted on Neon PostgreSQL
+ */
+export async function deleteProductFromNeon(productId: string, hardDelete = false): Promise<{ success: boolean; error?: string }> {
+  try {
+    const cleanId = encodeURIComponent(productId.trim());
+    const res = await fetch(
+      `${NEON_API_BASE}/products/${cleanId}?storeCode=${CURRENT_STORE_CODE}${hardDelete ? '&hard=true' : ''}`,
+      {
+        method: 'DELETE',
+        headers: { Accept: 'application/json' }
+      }
+    );
+    if (res.ok) {
+      return { success: true };
+    }
+    return { success: false, error: await res.text() };
+  } catch (err: any) {
+    console.warn('[Neon API] deleteProductFromNeon failed:', err.message);
+    return { success: false, error: err.message };
+  }
+}
+
+export async function postAdminAlertToNeon(alert: {
+  id?: string;
+  orderId: string;
+  title: string;
+  message: string;
+  type?: 'WARNING' | 'INFO' | 'SUCCESS';
+}): Promise<boolean> {
+  try {
+    const res = await fetch(`${NEON_API_BASE}/admin-alerts`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...alert, storeCode: CURRENT_STORE_CODE })
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function fetchAdminAlertsFromNeon(): Promise<AdminAlertItem[]> {
+  try {
+    const res = await fetch(`${NEON_API_BASE}/admin-alerts?storeCode=${CURRENT_STORE_CODE}`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' }
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchStoreFeatureFlagsFromNeon(): Promise<Record<string, any> | null> {
+  try {
+    const res = await fetch(`${NEON_API_BASE}/store-config?storeCode=${CURRENT_STORE_CODE}`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' }
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data?.config && typeof data.config === 'object' ? data.config : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function pushStoreFeatureFlagsToNeon(config: Record<string, any>): Promise<boolean> {
+  try {
+    const res = await fetch(`${NEON_API_BASE}/store-config`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ storeCode: CURRENT_STORE_CODE, config })
+    });
+    return res.ok;
+  } catch {
+    return false;
   }
 }

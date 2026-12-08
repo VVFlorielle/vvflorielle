@@ -13,7 +13,9 @@ import {
   Sparkles,
   ImageOff,
   Share2,
-  Copy
+  Copy,
+  Heart,
+  MessageCircle
 } from 'lucide-react';
 import { PeachBlossomTag } from './PeachBlossomTag';
 import { useBodyScrollLock } from '../utils/scrollLock';
@@ -35,7 +37,7 @@ const QUICK_MESSAGES = [
 ];
 
 export const ProductDetailModal: React.FC = () => {
-  const { selectedProduct, setSelectedProduct, addToCart, setIsCartOpen, products, showToast } = useStore();
+  const { selectedProduct, setSelectedProduct, addToCart, setIsCartOpen, products, showToast, featureFlags, isProductInCollection, toggleProductInCollection, settings } = useStore();
   useBodyScrollLock(Boolean(selectedProduct));
 
   const [quantity, setQuantity] = useState(1);
@@ -159,7 +161,7 @@ export const ProductDetailModal: React.FC = () => {
               )}
 
               {/* Khung hoa đào trạng thái vận hành bên phải */}
-              {selectedProduct.fulfillmentType !== 'NONE' && (
+              {featureFlags.canUseCart && selectedProduct.fulfillmentType !== 'NONE' && (
                 <div className="absolute top-3 right-3 z-10 pointer-events-none">
                   {selectedProduct.fulfillmentType === 'SAN_GIAO' ? (
                     <PeachBlossomTag tag="Sẵn Giao" theme="emerald" size="sm" iconPosition="right" />
@@ -173,15 +175,23 @@ export const ProductDetailModal: React.FC = () => {
             <div className="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/60 space-y-2 text-xs text-slate-600">
               <div className="flex items-center gap-2">
                 <Truck className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Giao hỏa tốc chỉ từ 15 phút nội thành &amp; 60 phút ngoại thành Hà Nội</span>
+                <span>
+                  {featureFlags.canUseCart
+                    ? 'Giao hỏa tốc chỉ từ 15 phút nội thành & 60 phút ngoại thành Hà Nội'
+                    : 'Thiết kế tinh tế, cập nhật mẫu mới hằng ngày tại Hà Nội'}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <Camera className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Chụp hình mẫu hoa thật gửi Zalo trước khi giao</span>
+                <span>
+                  {featureFlags.canUseCart
+                    ? 'Chụp hình mẫu hoa thật gửi Zalo trước khi giao'
+                    : 'Hình ảnh thực tế chụp từ mẫu hoàn thiện tại V&V Florielle'}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <HeartHandshake className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Tặng kèm thiệp viết tay & banner in theo yêu cầu</span>
+                <span>Tặng kèm thiệp viết tay &amp; ruy băng lụa cao cấp</span>
               </div>
             </div>
           </div>
@@ -207,7 +217,7 @@ export const ProductDetailModal: React.FC = () => {
                 <span className="text-xl font-black text-[#ee4d2d] fixed-semantic product-price tracking-tight">
                   {formatPrice(selectedProduct.price)}
                 </span>
-                {selectedProduct.originalPrice && selectedProduct.originalPrice > selectedProduct.price && (
+                {featureFlags.canUseFlashSale && selectedProduct.originalPrice && selectedProduct.originalPrice > selectedProduct.price && (
                   <span className="text-xs text-slate-400 line-through">
                     {formatPrice(selectedProduct.originalPrice)}
                   </span>
@@ -215,7 +225,7 @@ export const ProductDetailModal: React.FC = () => {
               </div>
 
               {/* Thông tin quy cách chuẩn bị & thời gian hoàn thiện */}
-              {selectedProduct.fulfillmentType !== 'NONE' && (
+              {featureFlags.canUseCart && selectedProduct.fulfillmentType !== 'NONE' && (
                 <div className="mb-3.5">
                   {selectedProduct.fulfillmentType === 'SAN_GIAO' ? (
                     <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-emerald-50/90 border border-emerald-200/90 text-emerald-900 text-xs">
@@ -318,18 +328,19 @@ export const ProductDetailModal: React.FC = () => {
             </div>
 
             {/* Quantity and Actions */}
-            <div className="pt-3 border-t border-slate-200 flex items-center gap-3">
-              <div className="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white">
+            {featureFlags.canUseCart ? (
+            <div className="pt-3 border-t border-slate-200 flex items-center gap-2 sm:gap-3">
+              <div className="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white shrink-0">
                 <button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="p-2 text-slate-500 hover:bg-slate-100 transition-colors"
+                  className="p-1.5 sm:p-2 text-slate-500 hover:bg-slate-100 transition-colors"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
-                <span className="px-3 text-xs font-bold text-slate-800">{quantity}</span>
+                <span className="px-2 sm:px-3 text-xs font-bold text-slate-800">{quantity}</span>
                 <button
                   onClick={() => setQuantity(quantity + 1)}
-                  className="p-2 text-slate-500 hover:bg-slate-100 transition-colors"
+                  className="p-1.5 sm:p-2 text-slate-500 hover:bg-slate-100 transition-colors"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
@@ -338,21 +349,21 @@ export const ProductDetailModal: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleAddToCart(false)}
-                className="btn-add-cart text-xs py-2 px-3 flex-1 flex items-center justify-center gap-1.5 rounded-xl transition-all cursor-pointer font-bold shadow-2xs border"
+                className="btn-add-cart text-[11px] sm:text-xs py-2 px-2.5 sm:px-3 flex-1 flex items-center justify-center gap-1 sm:gap-1.5 rounded-xl transition-all cursor-pointer font-bold shadow-2xs border whitespace-nowrap"
                 style={{
                   borderColor: 'var(--primary-border, rgba(16, 185, 129, 0.35))',
                   backgroundColor: 'var(--primary-light, #ecfdf5)',
                   color: 'var(--primary-color, #059669)',
                 }}
               >
-                <ShoppingBag className="w-3.5 h-3.5" style={{ color: 'var(--primary-color, #059669)' }} />
+                <ShoppingBag className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--primary-color, #059669)' }} />
                 <span>Thêm vào giỏ</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => handleAddToCart(true)}
-                className="btn-primary text-xs py-2 px-4 flex-1 flex items-center justify-center gap-1.5 shadow-md rounded-xl font-bold cursor-pointer transition-all active:scale-95"
+                className="btn-primary text-[11px] sm:text-xs py-2 px-3 sm:px-4 flex-1 flex items-center justify-center gap-1.5 shadow-md rounded-xl font-bold cursor-pointer transition-all active:scale-95 whitespace-nowrap"
                 style={{
                   background: 'linear-gradient(135deg, var(--primary-color, #059669) 0%, var(--primary-hover, #047857) 100%)',
                   boxShadow: '0 4px 14px var(--primary-glow, rgba(16, 185, 129, 0.25))',
@@ -360,7 +371,50 @@ export const ProductDetailModal: React.FC = () => {
               >
                 <span>Mua ngay</span>
               </button>
+
+              {featureFlags.canUseCollection && (
+                <button
+                  type="button"
+                  onClick={() => toggleProductInCollection(selectedProduct.id)}
+                  title={isProductInCollection(selectedProduct.id) ? 'Đã lưu trong Bộ sưu tập' : 'Lưu vào Bộ sưu tập'}
+                  className={`p-2 rounded-xl border transition-all cursor-pointer shrink-0 ${
+                    isProductInCollection(selectedProduct.id)
+                      ? 'bg-rose-50 border-rose-300 text-rose-600'
+                      : 'bg-white border-slate-200 text-slate-500 hover:text-rose-600'
+                  }`}
+                >
+                  <Heart className={`w-4 h-4 ${isProductInCollection(selectedProduct.id) ? 'fill-rose-600' : ''}`} />
+                </button>
+              )}
             </div>
+            ) : (
+            <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center gap-2 sm:gap-3">
+              {featureFlags.canUseCollection && (
+                <button
+                  type="button"
+                  onClick={() => toggleProductInCollection(selectedProduct.id)}
+                  className={`text-[11px] sm:text-xs py-2.5 px-3 sm:px-4 flex-1 flex items-center justify-center gap-1.5 rounded-xl transition-all cursor-pointer font-bold border whitespace-nowrap ${
+                    isProductInCollection(selectedProduct.id)
+                      ? 'bg-rose-50 text-rose-700 border-rose-300'
+                      : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+                  }`}
+                >
+                  <Heart className={`w-4 h-4 shrink-0 ${isProductInCollection(selectedProduct.id) ? 'fill-rose-600 text-rose-600' : 'text-rose-500'}`} />
+                  <span>{isProductInCollection(selectedProduct.id) ? 'Đã lưu Bộ sưu tập' : 'Lưu vào Bộ sưu tập'}</span>
+                </button>
+              )}
+
+              <a
+                href={`https://zalo.me/${(settings.hotline || '').replace(/[^0-9]/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] sm:text-xs py-2.5 px-4 flex-1 flex items-center justify-center gap-1.5 shadow-md rounded-xl font-bold transition-all active:scale-95 whitespace-nowrap bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" />
+                <span>Tư Vấn Mẫu Qua Zalo</span>
+              </a>
+            </div>
+            )}
 
             {/* Quick Social Share Bar */}
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">

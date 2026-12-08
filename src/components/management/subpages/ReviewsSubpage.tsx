@@ -194,7 +194,7 @@ export const ReviewsSubpage: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold mb-2">
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-              <span>Hệ Thống Đánh Giá & Vote Sao Chuẩn Phototiinlove</span>
+              <span>Hệ Thống Đánh Giá & Vote Sao Khách Hàng</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight flex items-center gap-2">
               Quản Lý Đánh Giá Khách Hàng

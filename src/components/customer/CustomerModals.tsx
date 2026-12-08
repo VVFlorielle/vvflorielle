@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { CustomerUser, SavedAddress } from '../../types';
 import { useBodyScrollLock } from '../../utils/scrollLock';
+import { useStore } from '../../context/StoreContext';
 import {
   X,
   User,
@@ -61,6 +62,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
   onOpenChangePhone,
   onOpenChangeEmail
 }) => {
+  const { featureFlags } = useStore();
   useBodyScrollLock(isOpen);
 
   useEffect(() => {
@@ -124,7 +126,9 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                 <label className="text-xs font-semibold text-slate-700 block mb-1 flex items-center gap-1">
                   <Cake className="w-3.5 h-3.5 text-pink-500" />
                   <span>Ngày sinh nhật</span>
-                  <span className="text-[10px] text-slate-400 font-normal ml-auto">(Quà &amp; freeship)</span>
+                  {featureFlags.canUseVouchers && (
+                    <span className="text-[10px] text-slate-400 font-normal ml-auto">(Quà &amp; freeship)</span>
+                  )}
                 </label>
                 {customer.birthday ? (
                   <div className="space-y-1.5">
@@ -154,7 +158,9 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                       </select>
                     </div>
                     <p className="text-[10px] text-amber-800/90 italic">
-                      🔒 Để bảo vệ ưu đãi sinh nhật hàng năm, ngày &amp; tháng sinh được khóa cố định. Để thay đổi, vui lòng liên hệ tiệm.
+                      {featureFlags.canUseVouchers
+                        ? '🔒 Để bảo vệ ưu đãi sinh nhật hàng năm, ngày & tháng sinh được khóa cố định. Để thay đổi, vui lòng liên hệ tiệm.'
+                        : '🔒 Ngày & tháng sinh được bảo mật cố định trên hồ sơ. Để thay đổi, vui lòng liên hệ hỗ trợ.'}
                     </p>
                   </div>
                 ) : (
@@ -166,7 +172,9 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                       className="glass-input w-full text-xs py-2 px-3 rounded-xl text-slate-700"
                     />
                     <p className="text-[10px] text-slate-400 mt-1 italic">
-                      * Lưu ý: Ngày &amp; tháng sinh sau khi lưu sẽ được khóa cố định để cấp ưu đãi hàng năm.
+                      {featureFlags.canUseVouchers
+                        ? '* Lưu ý: Ngày & tháng sinh sau khi lưu sẽ được khóa cố định để cấp ưu đãi hàng năm.'
+                        : '* Lưu ý: Ngày & tháng sinh sau khi lưu sẽ được khóa bảo mật trên hồ sơ.'}
                     </p>
                   </div>
                 )}
@@ -276,6 +284,7 @@ export const AddressBookModal: React.FC<AddressBookModalProps> = ({
   onDeleteAddress,
   onOpenAddAddress
 }) => {
+  const { featureFlags } = useStore();
   useBodyScrollLock(isOpen);
 
   useEffect(() => {
@@ -302,10 +311,12 @@ export const AddressBookModal: React.FC<AddressBookModalProps> = ({
             </div>
             <div>
               <h3 className="font-bold text-sm sm:text-base text-slate-900 leading-tight">
-                Sổ Địa Chỉ Người Nhận ({savedAddresses.length}/3)
+                Sổ Địa Chỉ Người Nhận ({savedAddresses.length}/5)
               </h3>
               <p className="text-[11px] text-slate-500">
-                Chọn nhanh người nhận khi đặt hoa hoặc gửi hoa giấu tên bí mật
+                {featureFlags.canUseCart
+                  ? 'Chọn nhanh người nhận khi đặt hoa hoặc gửi hoa giấu tên bí mật'
+                  : 'Quản lý danh sách địa chỉ đã lưu trong hồ sơ cá nhân'}
               </p>
             </div>
           </div>
@@ -397,13 +408,13 @@ export const AddressBookModal: React.FC<AddressBookModalProps> = ({
         </div>
 
         <div className="glass-modal-footer justify-between">
-          <span className="text-[11px] text-slate-500">Tối đa được lưu 3 địa chỉ</span>
+          <span className="text-[11px] text-slate-500">Tối đa được lưu 5 địa chỉ</span>
           <button
             type="button"
             onClick={onOpenAddAddress}
-            disabled={savedAddresses.length >= 3}
+            disabled={savedAddresses.length >= 5}
             className={`py-2 px-3.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
-              savedAddresses.length >= 3
+              savedAddresses.length >= 5
                 ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
                 : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer'
             }`}
@@ -1097,6 +1108,7 @@ export const AccountErasureModal: React.FC<AccountErasureModalProps> = ({
   onRequestOtp,
   onConfirmErasure
 }) => {
+  const { featureFlags } = useStore();
   useBodyScrollLock(isOpen);
 
   useEffect(() => {
@@ -1171,8 +1183,14 @@ export const AccountErasureModal: React.FC<AccountErasureModalProps> = ({
             </p>
             <ul className="list-disc pl-4 space-y-1 text-[11px] text-slate-700 leading-relaxed">
               <li>Toàn bộ <strong>Họ tên, SĐT, Email</strong> sẽ được ẩn danh hóa vĩnh viễn trên hệ thống.</li>
-              <li>Toàn bộ <strong>Điểm tích lũy</strong> và <strong>Voucher đặc quyền</strong> sẽ bị hủy bỏ ngay lập tức.</li>
-              <li>Lịch sử đơn hàng sẽ được lưu trữ dưới mã ẩn danh phục vụ nghĩa vụ lưu trữ chứng từ kế toán theo luật Thuế Việt Nam.</li>
+              {featureFlags.canUseVouchers ? (
+                <li>Toàn bộ <strong>Điểm tích lũy</strong> và <strong>Voucher đặc quyền</strong> sẽ bị hủy bỏ ngay lập tức.</li>
+              ) : (
+                <li>Toàn bộ <strong>Bộ sưu tập đã lưu</strong> và sổ địa chỉ cá nhân sẽ bị xóa bỏ.</li>
+              )}
+              {featureFlags.canUseCart && (
+                <li>Lịch sử đơn hàng sẽ được lưu trữ dưới mã ẩn danh phục vụ nghĩa vụ lưu trữ chứng từ kế toán theo luật Thuế Việt Nam.</li>
+              )}
             </ul>
           </div>
 

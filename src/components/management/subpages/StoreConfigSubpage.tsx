@@ -47,7 +47,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
 }) => {
   const [editSettings, setEditSettings] = useState<ShopSettings>(settings);
   const [channelToDelete, setChannelToDelete] = useState<ContactChannel | null>(null);
-  const { products, showToast } = useStore();
+  const { products, showToast, featureFlags } = useStore();
 
   const handleExportSitemap = () => {
     const domain = (editSettings.customDomain || window.location.origin).replace(/\/+$/, '');
@@ -204,10 +204,10 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
             </div>
           </div>
 
-          {/* Nhóm 4: Địa chỉ Showroom & Trạng thái hoạt động */}
+          {/* Nhóm 4: Địa chỉ / Khu vực & Trạng thái hoạt động */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4">
             <div className="sm:col-span-2">
-              <label className="text-[11px] font-semibold text-slate-600 block mb-1">Địa chỉ Showroom (Trụ sở chính)</label>
+              <label className="text-[11px] font-semibold text-slate-600 block mb-1">Địa chỉ Tiệm / Khu vực hoạt động</label>
               <input
                 type="text"
                 value={editSettings.address}
@@ -232,6 +232,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
           </div>
 
           {/* Protected Bank & VietQR Redirection Notice */}
+          {!featureFlags.isCatalogueMode && (
           <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 via-rose-500/10 to-emerald-500/10 border border-amber-300/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-xs font-bold text-amber-900">
@@ -243,9 +244,10 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
               </p>
             </div>
             <div className="text-[11px] font-mono text-emerald-800 bg-emerald-100/90 px-3 py-2 rounded-xl shrink-0 font-bold border border-emerald-300 shadow-2xs">
-              {settings.bankName || 'Ngân hàng'} • {settings.bankAccount || 'Chưa thiết lập'}
+              {settings.bankName || 'Ngân hàng'} • {settings.bankAccount ? `••••••${settings.bankAccount.slice(-4)}` : 'Chưa thiết lập'}
             </div>
           </div>
+          )}
 
           {/* Advanced Store Settings: Domain, Distance Shipping & Assistant (2 CỘT GỌN GÀNG) */}
           <div className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3">
@@ -355,6 +357,8 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
             </div>
 
             {/* Deposit Policy & Financial Risk Controls */}
+            {!featureFlags.isCatalogueMode && (
+            <>
             <div className="pt-4 border-t border-slate-200/60 space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div>
@@ -612,7 +616,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
               </div>
 
               {/* Point Earning Configuration */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-amber-50/50 border border-amber-200/70">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-2xl bg-amber-50/50 border border-amber-200/70">
                 <div>
                   <label className="text-[11px] font-bold text-amber-950 flex items-center gap-1 mb-1">
                     <Coins className="w-3.5 h-3.5 text-amber-600" />
@@ -621,12 +625,31 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                   <input
                     type="number"
                     step={1000}
+                    min={1000}
                     value={editSettings.pointsPerAmount ?? 10000}
                     onChange={(e) => setEditSettings({ ...editSettings, pointsPerAmount: Number(e.target.value) })}
                     className="glass-input w-full text-xs py-2 rounded-xl font-mono bg-white"
                   />
                   <span className="text-[10px] text-slate-500 mt-1 block">
-                    Mặc định 10.000đ = 1 điểm. Đơn 500.000đ tích được 50 điểm (~50.000đ khi đổi voucher).
+                    Mặc định 10.000đ = 1 điểm. Đơn 500.000đ tích được 50 điểm.
+                  </span>
+                </div>
+
+                <div>
+                  <label className="text-[11px] font-bold text-amber-950 flex items-center gap-1 mb-1">
+                    <Coins className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Giá trị quy đổi 1 điểm (đ)</span>
+                  </label>
+                  <input
+                    type="number"
+                    step={100}
+                    min={100}
+                    value={editSettings.pointValueVnd ?? 1000}
+                    onChange={(e) => setEditSettings({ ...editSettings, pointValueVnd: Math.max(1, Number(e.target.value)) })}
+                    className="glass-input w-full text-xs py-2 rounded-xl font-mono bg-white"
+                  />
+                  <span className="text-[10px] text-slate-500 mt-1 block">
+                    Mặc định 1 điểm = 1.000₫ khi trừ trực tiếp trong giỏ hàng (tối đa 50% tiền hoa).
                   </span>
                 </div>
 
@@ -660,6 +683,8 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                 </div>
               </div>
             </div>
+            </>
+            )}
 
             <div className="pt-2 flex items-center gap-2">
               <input

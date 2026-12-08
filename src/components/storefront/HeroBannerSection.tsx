@@ -6,6 +6,7 @@ import {
   FloatingPetals
 } from '../FloralHeroOrnaments';
 import { ShopSettings, HeroBannerConfig } from '../../types';
+import { useStore } from '../../context/StoreContext';
 
 interface HeroBannerSectionProps {
   heroConfig: HeroBannerConfig;
@@ -18,6 +19,16 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
   settings,
   onExploreClick
 }) => {
+  const { featureFlags } = useStore();
+  const isCatalogue = !featureFlags.canUseCart;
+  const displayCtaText =
+    isCatalogue && /đặt/i.test(heroConfig.ctaText || '')
+      ? 'Khám Phá Mẫu Hoa Mới'
+      : heroConfig.ctaText;
+  const displayCtaSecondary =
+    isCatalogue && /đặt/i.test(heroConfig.ctaSecondaryText || '')
+      ? 'Hotline Tư Vấn'
+      : heroConfig.ctaSecondaryText;
   return (
     <section className="container pt-4 sm:pt-6">
       <div className="glass-panel p-6 sm:p-12 relative overflow-hidden bg-gradient-to-br from-white/95 via-emerald-50/50 to-rose-50/30 backdrop-blur-2xl rounded-[32px] sm:rounded-[40px] border border-emerald-200/80 shadow-[0_25px_60px_-15px_rgba(5,150,105,0.16),inset_0_1.5px_2px_rgba(255,255,255,1),inset_0_0_24px_rgba(16,185,129,0.05)] text-center transition-all duration-300">
@@ -67,7 +78,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
               onClick={onExploreClick}
               className="btn-primary text-xs py-3 px-6 rounded-2xl shadow-lg shadow-emerald-700/20 flex items-center gap-2 transition-transform hover:scale-105 cursor-pointer"
             >
-              <span>{heroConfig.ctaText}</span>
+              <span>{displayCtaText}</span>
               <ChevronRight className="w-4 h-4" />
             </button>
             <a
@@ -75,7 +86,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
               className="btn-secondary text-xs py-3 px-6 rounded-2xl border border-slate-300/80 hover:bg-white flex items-center gap-2 transition-transform hover:scale-105"
             >
               <PhoneCall className="w-3.5 h-3.5 text-emerald-600" />
-              <span>{heroConfig.ctaSecondaryText}: {settings.hotline}</span>
+              <span>{displayCtaSecondary}: {settings.hotline}</span>
             </a>
           </div>
 
@@ -87,11 +98,11 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
             </div>
             <div className="flex items-center gap-1.5">
               <Truck className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>Giao hỏa tốc chỉ từ 15P - 60P Hà Nội</span>
+              <span>{isCatalogue ? 'Thiết kế tinh tế, cập nhật mẫu mới mỗi ngày' : 'Giao hỏa tốc chỉ từ 15P - 60P Hà Nội'}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <Heart className="w-4 h-4 text-rose-500 shrink-0" />
-              <span>Chụp ảnh gửi mẫu hoàn thiện qua Zalo</span>
+              <span>{isCatalogue ? 'Lưu mẫu yêu thích vào Bộ sưu tập cá nhân' : 'Chụp ảnh gửi mẫu hoàn thiện qua Zalo'}</span>
             </div>
           </div>
         </div>

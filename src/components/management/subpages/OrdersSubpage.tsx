@@ -31,10 +31,14 @@ import {
   Lock,
   KeyRound,
   ShieldCheck,
-  FileText
+  FileText,
+  Timer,
+  Archive
 } from 'lucide-react';
 import { Order, OrderStatus } from '../../../types';
 import { ActionConfirmModal } from '../ManagementModals';
+import { OrderDraftsTrashView } from './OrderDraftsTrashView';
+import { formatCountdownClock } from '../../../utils/orderLifecycle';
 
 interface OrdersSubpageProps {
   orders: Order[];
@@ -78,11 +82,15 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
     deleteCancelledOrders,
     clearAllCancelledOrders,
     markDeliveryFailed,
+    promoteDraftOrderToPending,
+    markOrderRefunded,
     verifyAdminPin
   } = useStore();
 
   const [orderSearch, setOrderSearch] = useState(initialSearch);
   const [orderStatusFilter, setOrderStatusFilter] = useState<'ALL' | OrderStatus>('ALL');
+  const [subViewMode, setSubViewMode] = useState<'OPERATIONS' | 'DRAFTS' | 'TRASH'>('OPERATIONS');
+  const [nowMs, setNowMs] = useState(() => Date.now());
   const [depositFilter, setDepositFilter] = useState<'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED'>('ALL');
   const [orderToPrint, setOrderToPrint] = useState<Order | null>(null);
   const [viewMode, setViewMode] = useState<'LIST' | 'CALENDAR'>('LIST');
@@ -152,8 +160,13 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
   );
 
   // Tính số lượng thống kê chuẩn xác cho từng tab
-  const totalOrdersCount = orders.length;
-  const pendingCount = orders.filter((o) => o.status === 'PENDING').length;
+  const draftOrders = orders.filter((o) => o.status === 'DRAFT' || Boolean(o.isUnpaidFullDraft));
+  const draftCount = draftOrders.length;
+  const activeOperationalOrders = orders.filter(
+    (o) => o.status !== 'CANCELLED' && o.status !== 'DRAFT' && !o.isUnpaidFullDraft
+  );
+  const totalOrdersCount = activeOperationalOrders.length;
+  const pendingCount = orders.filter((o) => o.status === 'PENDING' && !o.isUnpaidFullDraft).length;
   const waitingDepositCount = orders.filter((o) => o.status === 'WAITING_DEPOSIT').length;
   const arrangingCount = orders.filter((o) => o.status === 'ARRANGING').length;
   const shippingCount = orders.filter((o) => o.status === 'SHIPPING').length;
@@ -161,8 +174,14 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
   const cancelledOrders = orders.filter((o) => o.status === 'CANCELLED');
   const cancelledCount = cancelledOrders.length;
 
-  // Lọc cọc: Tính số lượng cọc cho các đơn chưa hủy
-  const activeOrders = orders.filter((o) => o.status !== 'CANCELLED');
+  useEffect(() => {
+    if (draftCount === 0 && orderStatusFilter !== 'DRAFT') return;
+    const t = setInterval(() => setNowMs(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [draftCount, orderStatusFilter]);
+
+  // Lọc cọc: Tính số lượng cọc cho các đơn vận hành (không tính nháp chưa thanh toán / đã hủy)
+  const activeOrders = activeOperationalOrders;
   const depositPendingCount = activeOrders.filter((o) => !o.isDepositPaid && o.depositStatus !== 'REJECTED').length;
   const depositApprovedCount = activeOrders.filter((o) => o.isDepositPaid || o.depositStatus === 'APPROVED').length;
   const depositRejectedCount = orders.filter((o) => o.depositStatus === 'REJECTED').length;
@@ -200,7 +219,11 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
       o.recipientName.toLowerCase().includes(orderSearch.toLowerCase());
 
     if (o.status === 'CANCELLED') {
-      return matchSearch && (orderStatusFilter === 'ALL' || orderStatusFilter === 'CANCELLED');
+      return matchSearch && orderStatusFilter === 'CANCELLED';
+    }
+
+    if (o.status === 'DRAFT' || o.isUnpaidFullDraft) {
+      return matchSearch && orderStatusFilter === 'DRAFT';
     }
 
     const matchStatus = orderStatusFilter === 'ALL' || o.status === orderStatusFilter;
@@ -476,6 +499,17 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
 
         {/* Status updater dropdown & Print button & Force Delete */}
         <div className="flex items-center gap-2">
+          {(order.status === 'DRAFT' || order.isUnpaidFullDraft) && (
+            <button
+              type="button"
+              onClick={() => promoteDraftOrderToPending(order.id)}
+              className="py-1 px-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
+              title="Kích hoạt đơn nháp sang Chờ duyệt vận hành"
+            >
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>Kích hoạt đơn</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setOrderToPrint(order)}
@@ -536,6 +570,22 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
           )}
         </div>
       </div>
+
+      {/* Đồng hồ đếm ngược đặt ngay bên dưới mã đơn cho đơn nháp chờ TT 100% */}
+      {order.isUnpaidFullDraft && order.draftExpiresAtMs && (
+        <div className="flex items-center justify-between gap-2 flex-wrap px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-900">
+          <span className="flex items-center gap-1.5">
+            <Timer className="w-3.5 h-3.5 text-amber-600 animate-pulse shrink-0" />
+            <span>
+              Đơn nháp chờ TT 100% — Tự hủy sau:{' '}
+              <span className="font-mono text-rose-700">{formatCountdownClock(order.draftExpiresAtMs - nowMs)}</span>
+            </span>
+          </span>
+          {order.draftExpiryLabel && (
+            <span className="text-[10px] font-semibold text-amber-700">({order.draftExpiryLabel})</span>
+          )}
+        </div>
+      )}
 
       {/* Customer details */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600 bg-slate-50/70 p-3 rounded-xl">
@@ -1013,6 +1063,21 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
     );
   };
 
+  if (subViewMode !== 'OPERATIONS') {
+    return (
+      <OrderDraftsTrashView
+        orders={orders}
+        initialTab={subViewMode === 'TRASH' ? 'TRASH' : 'DRAFTS'}
+        formatPrice={formatPrice}
+        onBack={() => setSubViewMode('OPERATIONS')}
+        onPromoteDraft={promoteDraftOrderToPending}
+        onMarkRefunded={markOrderRefunded}
+        onDeleteOrder={deleteOrder}
+        onDeleteMultiple={deleteCancelledOrders}
+      />
+    );
+  }
+
   return (
     <div className="glass-panel p-5 sm:p-6 space-y-4 rounded-[28px] animate-in fade-in duration-200">
       {/* 1. Header căn giữa chuẩn Phototiinlove kèm nút Trở về Bàn Làm Việc (Icon gọn gàng) */}
@@ -1052,7 +1117,18 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0 flex-wrap">
+            <button
+              type="button"
+              onClick={() => setSubViewMode('DRAFTS')}
+              className="btn-secondary py-1.5 px-3 text-xs rounded-xl flex items-center gap-1.5 cursor-pointer text-amber-900 bg-amber-50/90 border border-amber-200/90 hover:bg-amber-100 transition-colors shadow-2xs font-bold"
+              title="Mở trang quản lý riêng Đơn Nháp & Thùng Rác Đơn Hủy (có tìm kiếm & đối soát cọc)"
+            >
+              <Archive className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+              <span className="hidden sm:inline">Đơn Nháp &amp; Đã Hủy ({draftCount + cancelledCount})</span>
+              <span className="sm:hidden">Nháp/Hủy ({draftCount + cancelledCount})</span>
+            </button>
+
             <button
               type="button"
               onClick={handleExportOrdersCsv}
@@ -1105,6 +1181,17 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
             }`}
           >
             Chờ duyệt kho ({pendingCount})
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSelectOrderStatus('DRAFT')}
+            className={`px-2.5 sm:px-3 py-1.5 rounded-xl whitespace-nowrap transition-all cursor-pointer font-medium text-center justify-center flex items-center ${
+              orderStatusFilter === 'DRAFT'
+                ? 'bg-amber-600 text-white font-semibold shadow-sm'
+                : 'bg-amber-50 text-amber-900 border border-amber-200/80 hover:bg-amber-100'
+            }`}
+          >
+            Chờ TT 100% ({draftCount})
           </button>
           <button
             type="button"

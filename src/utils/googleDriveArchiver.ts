@@ -1,27 +1,44 @@
 import { Order, ShopSettings, FlowerProduct, ArchivedFlowerProduct } from '../types';
 
 export const GOOGLE_APPS_SCRIPT_TEMPLATE = `/**
- * GOOGLE APPS SCRIPT: TỰ ĐỘNG ĐỒNG BỘ ẢNH BIÊN LAI V&V FLORIELLE LÊN GOOGLE DRIVE
+ * GOOGLE APPS SCRIPT: TỰ ĐỘNG ĐỒNG BỘ ẢNH BIÊN LAI, EMAIL 2FA & NHẮC THANH TOÁN V&V FLORIELLE
  * 
  * Hướng dẫn cài đặt 60 giây (Hoàn toàn miễn phí, an toàn tuyệt đối):
  * 1. Mở trang https://script.google.com/ và đăng nhập Gmail tiệm hoa.
  * 2. Bấm "Dự án mới" (New project), xóa hết nội dung cũ và dán toàn bộ đoạn mã này vào.
  * 3. Bấm "Triển khai" (Deploy) -> "Tùy chọn triển khai mới" (New deployment).
- * 4. Chọn loại: "Ứng dụng web" (Web app).
- * 5. Thiết lập:
- *    - Thực thi dưới dạng (Execute as): "Tôi" (Me)
- *    - Ai có quyền truy cập (Who has access): "Bất kỳ ai" (Anyone)
- * 6. Bấm "Triển khai", cấp quyền truy cập Google Drive của bạn khi được hỏi.
- * 7. Sao chép "URL ứng dụng web" (dạng: https://script.google.com/macros/s/.../exec) 
- *    và dán vào ô "URL Webhook Google Drive" trong Cài Đặt Lưu Trữ của Tiệm.
+ * 4. Chọn loại: "Ứng dụng web" (Web app) | Thực thi: "Tôi" | Quyền truy cập: "Bất kỳ ai" (Anyone).
+ * 5. Vào mục "Trình kích hoạt" (Triggers) -> Thêm trình kích hoạt cho hàm pingRenderHousekeeping
+ *    (Theo thời gian -> Đồng hồ bấm giờ theo phút -> Mỗi 15 phút).
  */
+
+var RENDER_HOUSEKEEPING_URL = "https://tiemnhovv-hoa-api.onrender.com/api/cron/housekeeping";
+
+function pingRenderHousekeeping() {
+  try {
+    UrlFetchApp.fetch(RENDER_HOUSEKEEPING_URL, {
+      method: "post",
+      contentType: "application/json",
+      payload: JSON.stringify({ triggerSource: "apps_script", storeCode: "florielle" }),
+      muteHttpExceptions: true
+    });
+  } catch (err) {
+    Logger.log("pingRenderHousekeeping error: " + err);
+  }
+}
+
+function formatVndSimple(amount) {
+  var num = Number(amount || 0);
+  if (!num) return "0đ";
+  return num.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, ".") + "đ";
+}
 
 function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
 
     // =========================================================================
-    // XỬ LÝ 1: TỰ ĐỘNG GỬI EMAIL MÃ OTP BẢO MẬT 2FA (QUA GMAIL TIỆM)
+    // XỬ LÝ 1: TỰ ĐỘNG GỬI EMAIL MÃ OTP BẢO MẬT 2FA (QUA GMAIL TIỆM HOA)
     // =========================================================================
     if (data.action === "SEND_EMAIL_OTP") {
       var recipient = data.recipient || "traivuho@gmail.com";
@@ -29,16 +46,16 @@ function doPost(e) {
       var otpCode = data.otpCode || "";
       var purpose = data.purpose || "Xác thực bảo mật tài khoản tiệm";
       var storeName = data.storeName || "V&V Florielle Boutique";
-      var storeHotline = data.storeHotline || "0906.721.442";
+      var storeHotline = data.storeHotline || "0829.440.654";
       var storeAddress = data.storeAddress || "105 Doãn Kế Thiện, Cầu Giấy, Hà Nội";
-      var storeDomain = data.storeDomain || "https://vvflorielle.pages.dev";
+      var storeDomain = data.storeDomain || "https://vvflorielle.pages.dev/";
       var storeLogo = data.storeLogo || "https://vvflorielle.pages.dev/logo.png";
-      var cleanStoreName = (data.storeName || "V&V Florielle").replace(/[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '').trim() || "V&V Florielle";
+      var cleanStoreName = (data.storeName || "V&V Florielle").replace(/[\\u{1F300}-\\u{1F9FF}\\u{2600}-\\u{26FF}\\u{2700}-\\u{27BF}]/gu, '').trim() || "V&V Florielle";
 
       var htmlBody = ""
         + "<div style='font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px; background-color: #ffffff;'>"
         + "  <div style='text-align: center; margin-bottom: 20px;'>"
-        + "    <img src='" + storeLogo + "' alt='V&V Florielle' width='64' height='64' border='0' style='width: 64px; height: 64px; border-radius: 16px; object-fit: cover; display: inline-block; margin-bottom: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(4,120,87,0.12);' />"
+        + "    <img src='" + storeLogo + "' alt='V&V Florielle' width='64' height='64' border='0' style='width: 64px; height: 64px; border-radius: 16px; object-fit: cover; display: inline-block; margin-bottom: 12px; border: 1px solid #e2e8f0;' />"
         + "    <h2 style='color: #047857; margin: 0; font-size: 20px; font-weight: bold;'>" + cleanStoreName + "</h2>"
         + "    <p style='color: #64748b; font-size: 13px; margin-top: 4px;'>Tiệm Hoa Nghệ Thuật & Thiết Kế Cao Cấp Hà Nội</p>"
         + "  </div>"
@@ -63,6 +80,90 @@ function doPost(e) {
       return ContentService.createTextOutput(JSON.stringify({
         success: true,
         message: "Đã gửi email OTP thành công qua Gmail"
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // =========================================================================
+    // XỬ LÝ 2: EMAIL NHẮC THANH TOÁN ĐƠN NHÁP MỖI 6 GIỜ & THÔNG BÁO HẾT HẠN
+    // =========================================================================
+    if (data.action === "SEND_ORDER_REMINDER_EMAIL") {
+      var custEmail = String(data.recipient || "").trim();
+      if (!custEmail) {
+        return ContentService.createTextOutput(JSON.stringify({ success: false, error: "Thiếu email khách hàng" })).setMimeType(ContentService.MimeType.JSON);
+      }
+      var orderId = String(data.orderId || "").trim();
+      var custName = data.customerName || "Quý khách";
+      var reminderType = data.reminderType || "REMINDER_6H";
+      var totalText = formatVndSimple(data.totalAmount);
+      var remainingText = data.remainingText || "ít phút nữa";
+      var sName = data.storeName || "V&V Florielle";
+      var sHotline = data.storeHotline || "0829.440.654";
+      var sAddress = data.storeAddress || "105 Doãn Kế Thiện, Cầu Giấy, Hà Nội";
+      var sDomain = data.storeDomain || "https://vvflorielle.pages.dev/";
+      var sLogo = data.storeLogo || "https://vvflorielle.pages.dev/logo.png";
+
+      var isExpired = reminderType === "EXPIRED_AUTO_CANCEL";
+      var mailSubject = isExpired
+        ? ("🔔 [" + sName + "] Đơn hàng #" + orderId + " đã tự động hủy do quá hạn thanh toán")
+        : ("⏳ [" + sName + "] Nhắc nhẹ thanh toán đơn hàng #" + orderId + " (còn " + remainingText + ")");
+
+      var boxBg = isExpired ? "#fff1f2" : "#f0fdf4";
+      var boxBorder = isExpired ? "#fecdd3" : "#bbf7d0";
+      var titleColor = isExpired ? "#be123c" : "#047857";
+      var boxTitle = isExpired
+        ? "Đơn hàng #" + orderId + " đã hết thời hạn giữ chỗ thanh toán"
+        : "Đơn hàng #" + orderId + " đang chờ bạn hoàn tất thanh toán 100%";
+      var boxDesc = isExpired
+        ? "Vì đã quá thời hạn thanh toán, đơn hàng đã tự động chuyển về mục Đã hủy (Hoa Xu và Voucher còn hạn áp dụng đã được hoàn trả lại tài khoản của bạn). Bạn có thể mở website và bấm Mua lại bất cứ lúc nào."
+        : "Cảm ơn " + custName + " đã tin tưởng chọn " + sName + ". Đơn hàng trị giá <strong>" + totalText + "</strong> của bạn hiện còn <strong>" + remainingText + "</strong> để hoàn tất thanh toán VietQR trước khi tự động hủy.";
+
+      var reminderHtml = ""
+        + "<div style='font-family: Arial, sans-serif; max-width: 540px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px; background-color: #ffffff;'>"
+        + "  <div style='text-align: center; margin-bottom: 18px;'>"
+        + "    <img src='" + sLogo + "' alt='" + sName + "' width='58' height='58' style='width:58px;height:58px;border-radius:14px;object-fit:cover;border:1px solid #e2e8f0;' />"
+        + "    <h2 style='color: #047857; margin: 10px 0 4px 0; font-size: 19px;'>" + sName + "</h2>"
+        + "  </div>"
+        + "  <div style='background-color: " + boxBg + "; border: 1px solid " + boxBorder + "; border-radius: 14px; padding: 18px; margin-bottom: 18px;'>"
+        + "    <h3 style='color: " + titleColor + "; margin: 0 0 8px 0; font-size: 15px;'>" + boxTitle + "</h3>"
+        + "    <p style='color: #334155; font-size: 13px; line-height: 1.6; margin: 0;'>" + boxDesc + "</p>"
+        + "  </div>"
+        + "  <div style='text-align: center; margin-bottom: 18px;'>"
+        + "    <a href='" + sDomain + "' style='display: inline-block; background-color: #047857; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 13px; padding: 11px 22px; border-radius: 10px;'>Mở Website Xem Đơn #" + orderId + "</a>"
+        + "  </div>"
+        + "  <div style='padding-top: 14px; border-top: 1px dashed #cbd5e1; font-size: 11px; color: #64748b; text-align: center; line-height: 1.6;'>"
+        + "    <strong>" + sName + "</strong> • Hotline hỗ trợ: " + sHotline + "<br/>" + sAddress
+        + "  </div>"
+        + "</div>";
+
+      GmailApp.sendEmail(custEmail, mailSubject, boxTitle + " - Tổng: " + totalText, {
+        htmlBody: reminderHtml,
+        name: sName
+      });
+
+      return ContentService.createTextOutput(JSON.stringify({
+        success: true,
+        message: "Đã gửi email nhắc đơn hàng thành công"
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // =========================================================================
+    // XỬ LÝ 3: SAO LƯU KHO SẢN PHẨM ĐÃ XÓA (JSON) LÊN GOOGLE DRIVE
+    // =========================================================================
+    if (data.action === "BACKUP_TRASH_PRODUCTS" && data.archivedProducts) {
+      var bFolderId = data.targetFolderId || "1icGtru1WHHVF48k9M1wL9Fei-wLsg4Bq";
+      var bFolder = null;
+      try { bFolder = DriveApp.getFolderById(bFolderId); } catch (eB) { bFolder = null; }
+      if (!bFolder) {
+        var bFolders = DriveApp.getFoldersByName("V&V Florielle - Kho Biên Lai Cọc");
+        bFolder = bFolders.hasNext() ? bFolders.next() : DriveApp.createFolder("V&V Florielle - Kho Biên Lai Cọc");
+      }
+      var bNow = new Date();
+      var bFileName = "Backup_KhoMauHoa_" + Utilities.formatDate(bNow, "GMT+7", "yyyyMMdd_HHmm") + ".json";
+      var bFile = bFolder.createFile(bFileName, JSON.stringify(data.archivedProducts, null, 2), MimeType.PLAIN_TEXT);
+      return ContentService.createTextOutput(JSON.stringify({
+        success: true,
+        fileId: bFile.getId(),
+        fileUrl: "https://drive.google.com/file/d/" + bFile.getId() + "/view?usp=sharing"
       })).setMimeType(ContentService.MimeType.JSON);
     }
 

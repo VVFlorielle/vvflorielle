@@ -23,7 +23,7 @@ import {
 type FilterType = 'ALL' | '5_STAR' | '4_STAR' | '3_STAR' | '2_STAR' | '1_STAR' | 'HAS_PHOTO' | 'PINNED';
 
 export const CustomerReviewsSection: React.FC = () => {
-  const { reviews, openReviewModalForCustomer } = useStore();
+  const { reviews, openReviewModalForCustomer, featureFlags } = useStore();
 
   const [activeFilter, setActiveFilter] = useState<FilterType>('ALL');
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
@@ -43,24 +43,20 @@ export const CustomerReviewsSection: React.FC = () => {
   const [canScrollRight, setCanScrollRight] = useState(true);
   const [activeCardIndex, setActiveCardIndex] = useState(0);
 
-  // Filter pills horizontal scroll controls & cues
+  // Filter pills ref (all pills now wrap cleanly cleanly via flex-wrap)
   const filterScrollRef = useRef<HTMLDivElement>(null);
-  const [canFilterScrollLeft, setCanFilterScrollLeft] = useState(false);
-  const [canFilterScrollRight, setCanFilterScrollRight] = useState(false);
-
-  const checkFilterScroll = useCallback(() => {
-    if (!filterScrollRef.current) return;
-    const { scrollLeft, scrollWidth, clientWidth } = filterScrollRef.current;
-    setCanFilterScrollLeft(scrollLeft > 6);
-    setCanFilterScrollRight(scrollLeft < scrollWidth - clientWidth - 6);
-  }, []);
 
   // 1. Tất cả đánh giá ĐÃ DUYỆT VÀ CÓ PHẢN HỒI (dùng làm nguồn dữ liệu chuẩn cho toàn bộ hệ thống)
   const allApprovedReviews = useMemo(() => {
-    return reviews.filter(
-      (r) => r.status === 'APPROVED' && Boolean(r.adminReply && r.adminReply.trim())
-    );
-  }, [reviews]);
+    return reviews.filter((r) => {
+      if (r.status !== 'APPROVED' || !r.adminReply || !r.adminReply.trim()) return false;
+      if (!featureFlags.canUseCart) {
+        const text = `${r.title || ''} ${r.comment || ''} ${r.adminReply || ''}`.toLowerCase();
+        if (/vietqr|duyệt cọc|bill cọc|chuyển khoản/.test(text)) return false;
+      }
+      return true;
+    });
+  }, [reviews, featureFlags.canUseCart]);
 
   // 2. Thống kê toàn bộ cửa hàng (Dùng hiển thị số lượng ở cả hàng nút lọc bên ngoài trang chủ VÀ trong Popup)
   // USER REQUIREMENT (Ảnh 1): Thông số trên hàng nút lọc bên ngoài là thông số của TỔNG toàn bộ đánh giá, không phải của riêng 4 cái ghim!
@@ -182,11 +178,8 @@ export const CustomerReviewsSection: React.FC = () => {
   }, [limitedReviews]);
 
   useEffect(() => {
-    checkFilterScroll();
-    const handleResize = () => checkFilterScroll();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [checkFilterScroll, stats]);
+    // Kept empty intentionally; filter pills use flex-wrap cleanly
+  }, [stats]);
 
   const scrollPrev = () => {
     if (!scrollContainerRef.current) return;
@@ -264,15 +257,21 @@ export const CustomerReviewsSection: React.FC = () => {
                 <Camera className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
               </div>
               <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">Chụp Ảnh Mẫu</div>
-              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">Duyệt trước khi ship</div>
+              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">
+                {featureFlags.canUseCart ? 'Duyệt trước khi ship' : 'Ảnh thật tại tiệm'}
+              </div>
             </div>
 
             <div className="p-2 sm:p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex flex-col items-center text-center">
               <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-1.5 shadow-2xs">
                 <Truck className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
               </div>
-              <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">Giao Siêu Tốc</div>
-              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">15-60p Hà Nội</div>
+              <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">
+                {featureFlags.canUseCart ? 'Giao Siêu Tốc' : 'Tư Vấn Tận Tâm'}
+              </div>
+              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">
+                {featureFlags.canUseCart ? '15-60p Hà Nội' : 'Khu vực Hà Nội'}
+              </div>
             </div>
           </div>
 
@@ -287,7 +286,9 @@ export const CustomerReviewsSection: React.FC = () => {
               <span>Gửi Đánh Giá Của Bạn</span>
             </button>
             <p className="text-[10.5px] text-slate-500 mt-1.5 text-center lg:text-right">
-              🌸 Dành riêng cho quý khách đã từng đặt hoa tại tiệm
+              {featureFlags.canUseCart
+                ? '🌸 Dành riêng cho quý khách đã từng đặt hoa tại tiệm'
+                : '🌸 Đánh giá thực tế từ khách hàng tham quan & trải nghiệm'}
             </p>
           </div>
         </div>
@@ -298,7 +299,6 @@ export const CustomerReviewsSection: React.FC = () => {
         <div className="bg-white/80 backdrop-blur-md rounded-2xl p-1 sm:p-1.5 border border-emerald-100/90 shadow-2xs">
           <div
             ref={filterScrollRef}
-            onScroll={checkFilterScroll}
             className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 py-0.5 px-0.5"
           >
             {/* Tất cả */}
@@ -423,28 +423,6 @@ export const CustomerReviewsSection: React.FC = () => {
             )}
           </div>
         </div>
-
-        {/* Khung thể hiện cuộn ngang: Chỉ báo mờ dần + mũi tên trượt sang phải khi có nút bị khuất */}
-        {canFilterScrollRight && (
-          <div
-            onClick={() => filterScrollRef.current?.scrollBy({ left: 100, behavior: 'smooth' })}
-            className="absolute right-0 top-0 bottom-0 w-8 rounded-r-2xl bg-gradient-to-l from-white via-white/80 to-transparent flex items-center justify-end pr-1 text-emerald-700 sm:hidden cursor-pointer"
-            title="Cuộn ngang xem thêm bộ lọc"
-          >
-            <ChevronRight className="w-4 h-4 animate-pulse stroke-[2.5]" />
-          </div>
-        )}
-
-        {/* Chỉ báo cuộn sang trái khi đã cuộn */}
-        {canFilterScrollLeft && (
-          <div
-            onClick={() => filterScrollRef.current?.scrollBy({ left: -100, behavior: 'smooth' })}
-            className="absolute left-0 top-0 bottom-0 w-8 rounded-l-2xl bg-gradient-to-r from-white via-white/80 to-transparent flex items-center justify-start pl-1 text-emerald-700 sm:hidden cursor-pointer"
-            title="Cuộn ngang về trước"
-          >
-            <ChevronLeft className="w-4 h-4 animate-pulse stroke-[2.5]" />
-          </div>
-        )}
       </div>
 
       {/* 4. Framed Reviews Carousel: Exactly 3 Columns in 1 Row on Desktop, Horizontal Scroll (Max 9 Reviews) */}
@@ -582,7 +560,7 @@ export const CustomerReviewsSection: React.FC = () => {
                           </span>
                         )}
                         <span className="text-[9.5px] font-semibold text-emerald-700 bg-emerald-50/60 px-1.5 py-0.5 rounded-md border border-emerald-100/60">
-                          ✓ Đã mua hoa
+                          {featureFlags.canUseCart ? '✓ Đã mua hoa' : '✓ Khách hàng thực tế'}
                         </span>
                       </div>
 
@@ -737,7 +715,7 @@ export const CustomerReviewsSection: React.FC = () => {
                     ))}
                   </div>
                   <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
-                    ✓ Đã mua hoa tại tiệm
+                    {featureFlags.canUseCart ? '✓ Đã mua hoa tại tiệm' : '✓ Khách hàng thực tế'}
                   </span>
                 </div>
               </div>
@@ -746,7 +724,7 @@ export const CustomerReviewsSection: React.FC = () => {
               {selectedReviewDetail.productName && (
                 <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2 text-xs text-slate-700">
                   <Flower2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span className="font-bold">Mẫu hoa đã đặt:</span>
+                  <span className="font-bold">{featureFlags.canUseCart ? 'Mẫu hoa đã đặt:' : 'Mẫu hoa quan tâm:'}</span>
                   <span className="text-slate-600 font-medium">{selectedReviewDetail.productName}</span>
                 </div>
               )}

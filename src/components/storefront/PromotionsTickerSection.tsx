@@ -5,6 +5,7 @@ import { useStore } from '../../context/StoreContext';
 import { useBodyScrollLock } from '../../utils/scrollLock';
 import { useFlashSaleTimer } from '../../hooks/useFlashSaleTimer';
 import { isVoucherVisibleOnStorefront, isDoubleDayToday } from '../../utils/voucherVisibility';
+import { isVoucherCurrentlyActive } from '../../utils/orderLifecycle';
 
 interface PromotionsTickerSectionProps {
   promotions: PromotionItem[];
@@ -28,9 +29,11 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
     isDoubleDaySimulated,
     isFlashSaleSimulated,
     isHolidaySimulated,
+    lockedVoucherCodes,
     searchQuery,
     pendingVoucherToApply,
-    setPendingVoucherToApply
+    setPendingVoucherToApply,
+    featureFlags
   } = useStore();
 
   const [isAllVouchersModalOpen, setIsAllVouchersModalOpen] = useState(false);
@@ -48,14 +51,25 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
 
   // Filter vouchers that are currently eligible for display according to calendar & real-time rules
   const visiblePromotions = useMemo(() => {
-    return promotions.filter((p) =>
-      isVoucherVisibleOnStorefront(p, {
-        isDoubleDaySimulated,
-        isFlashSaleSimulated,
-        isHolidaySimulated
-      })
-    );
-  }, [promotions, isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated]);
+    const simConfig = {
+      isDoubleDaySimulated,
+      isFlashSaleSimulated,
+      isHolidaySimulated
+    };
+    return promotions.filter((p) => {
+      if (!isVoucherVisibleOnStorefront(p, simConfig)) return false;
+      if (!isVoucherCurrentlyActive(p, simConfig)) return false;
+      if (customer) {
+        const codeUpper = p.code.toUpperCase();
+        const unusedCount = (customer.userVouchers || []).filter(
+          (v) => v.code.toUpperCase() === codeUpper && !v.isUsed
+        ).length;
+        if (unusedCount === 0 && lockedVoucherCodes.has(codeUpper)) return false;
+        if (unusedCount === 0 && p.usedByCustomerIds?.includes(customer.id)) return false;
+      }
+      return true;
+    });
+  }, [promotions, customer, lockedVoucherCodes, isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated]);
 
   // Dynamic 4 Flash Deal Products personalized to customer preferences & viewing/search history
   const flashDealProducts = useMemo(() => {
@@ -228,11 +242,13 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
     };
   };
 
-  // Check if current user has saved this voucher
-  const isVoucherSaved = (code: string) => {
-    if (!customer?.userVouchers) return false;
-    return customer.userVouchers.some((v) => v.code === code && !v.isUsed);
+  const getSavedVoucherCount = (code: string) => {
+    if (!customer?.userVouchers) return 0;
+    return customer.userVouchers.filter((v) => v.code.toUpperCase() === code.toUpperCase() && !v.isUsed).length;
   };
+
+  // Check if current user has saved this voucher
+  const isVoucherSaved = (code: string) => getSavedVoucherCount(code) > 0;
 
   // Handle saving voucher into customer's wallet
   const handleSaveVoucher = (promo: PromotionItem) => {
@@ -281,6 +297,7 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
       {/* ========================================================================= */}
       {/* 1. KHU VỰC GIỜ VÀNG FLASH SALE VỚI ĐỒNG HỒ ĐẾM NGƯỢC & SẢN PHẨM DEAL VỪA PHẢI */}
       {/* ========================================================================= */}
+      {featureFlags.canUseFlashSale && (
       <div className="relative overflow-hidden rounded-[32px] p-[2px] bg-gradient-to-r from-orange-500 via-rose-500 to-amber-500 shadow-xl shadow-orange-500/10">
         <div className="bg-gradient-to-br from-amber-50/90 via-white to-rose-50/90 backdrop-blur-xl p-4 sm:p-7 rounded-[30px] space-y-5">
           {/* Header Flash Sale với Đồng Hồ Đếm Ngược */}
@@ -530,10 +547,12 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
           )}
         </div>
       </div>
+      )}
 
       {/* ========================================================================= */}
       {/* 2. KHỐI VOUCHER THƯỜNG NHẬT & SỰ KIỆN HỢP LỆ (GỌN GÀNG, ĐÚNG NGÀY ĐÚNG LỊCH) */}
       {/* ========================================================================= */}
+      {featureFlags.canUseVouchers && (
       <div className="glass-panel p-5 sm:p-8 rounded-[32px] border border-white/80 bg-gradient-to-r from-rose-50/70 via-white/80 to-amber-50/70 space-y-5 shadow-xs">
         {/* Header Section */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-rose-100/80">
@@ -570,12 +589,21 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
             const cat = getVoucherCategory(promo);
             const CatIcon = cat.icon;
             const saved = isVoucherSaved(promo.code);
+            const savedCount = getSavedVoucherCount(promo.code);
 
             return (
               <div
                 key={promo.id}
                 className={`p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border ${cat.cardBorder} shadow-2xs hover:shadow-md transition-all flex flex-col justify-between space-y-2 sm:space-y-3 relative overflow-hidden backdrop-blur-xs`}
               >
+                {savedCount > 0 && (
+                  <span
+                    className="absolute top-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded-md bg-slate-900 text-amber-300 text-[9px] font-black shadow-xs"
+                    title={`Trong ví của bạn có ${savedCount} lượt mã này`}
+                  >
+                    x{savedCount}
+                  </span>
+                )}
                 {/* Category Badge & Expiry */}
                 <div className="flex items-center justify-between gap-1 text-[9px] sm:text-[10px] font-bold">
                   <span className={`inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 rounded-full border ${cat.badgeBg} truncate max-w-[65%]`}>
@@ -676,9 +704,10 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
           </div>
         )}
       </div>
+      )}
 
       {/* POPUP NỔI TOÀN BỘ VOUCHER (Chuẩn thiết kế căn giữa & Lọc đúng lịch) */}
-      {isAllVouchersModalOpen && (
+      {featureFlags.canUseVouchers && isAllVouchersModalOpen && (
         <div
           className="fixed inset-0 z-[100000] flex items-center justify-center p-3 sm:p-5 bg-slate-900/25 backdrop-blur-sm select-none animate-in fade-in duration-200"
           onClick={(e) => {

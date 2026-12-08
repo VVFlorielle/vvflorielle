@@ -337,7 +337,9 @@ export const PromotionsSubpage: React.FC<PromotionsSubpageProps> = ({
                   <div className="mt-2.5 pt-2 border-t border-slate-100 space-y-1 text-xs text-slate-600">
                     <div className="flex justify-between">
                       <span>Mức giảm:</span>
-                      <strong className="text-rose-700 font-extrabold">{formatPrice(promo.discountAmount)}</strong>
+                      <strong className="text-rose-700 font-extrabold">
+                        {promo.discountType === 'PERCENT' ? `${promo.discountAmount}%` : formatPrice(promo.discountAmount)}
+                      </strong>
                     </div>
                     <div className="flex justify-between">
                       <span>Đơn tối thiểu:</span>

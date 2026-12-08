@@ -19,8 +19,10 @@ import {
   RefreshCw
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { CURRENT_STORE_CODE } from '../services/neonService';
 import { Order, OrderStatus } from '../types';
 import { useBodyScrollLock } from '../utils/scrollLock';
+import { formatCountdownClock, getSelfCancelPolicyState } from '../utils/orderLifecycle';
 
 interface OrderLookupModalProps {
   isOpen: boolean;
@@ -34,7 +36,22 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
   initialOrderId = ''
 }) => {
   useBodyScrollLock(isOpen);
-  const { orders, products } = useStore();
+  const {
+    orders,
+    products,
+    customerCancelOrder,
+    showToast
+  } = useStore();
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const [showPublicCancelForm, setShowPublicCancelForm] = useState(false);
+  const [phoneLast4Input, setPhoneLast4Input] = useState('');
+  const [cancelReason, setCancelReason] = useState('Đổi ý / Muốn đặt lại đơn khác');
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const t = setInterval(() => setNowMs(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [isOpen]);
 
   const formatPrice = (amount: number) =>
     new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
@@ -274,6 +291,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
 
   const getStepIndex = (status: OrderStatus) => {
     switch (status) {
+      case 'DRAFT':
       case 'PENDING':
         return 0;
       case 'WAITING_DEPOSIT':
@@ -477,6 +495,21 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
                 </div>
               </div>
 
+              {searchedOrder.isUnpaidFullDraft && searchedOrder.draftExpiresAtMs && (
+                <div className="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-900 flex items-center justify-between gap-2 flex-wrap">
+                  <span className="flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-amber-600 animate-pulse" />
+                    <span>
+                      Đơn nháp chờ TT 100% — Tự hủy sau:{' '}
+                      <span className="font-mono text-rose-700">{formatCountdownClock(searchedOrder.draftExpiresAtMs - nowMs)}</span>
+                    </span>
+                  </span>
+                  {searchedOrder.draftExpiryLabel && (
+                    <span className="text-[10px] font-medium text-amber-700">({searchedOrder.draftExpiryLabel})</span>
+                  )}
+                </div>
+              )}
+
               {/* Stepper Timeline */}
               {searchedOrder.status !== 'CANCELLED' ? (
                 <div className="py-2">
@@ -635,6 +668,99 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
                 )}
               </div>
             </div>
+
+            {/* Tự hủy đơn công khai có xác minh 4 số cuối SĐT người đặt */}
+            {(() => {
+              const policy = getSelfCancelPolicyState(searchedOrder, CURRENT_STORE_CODE, nowMs);
+              const digitsOnly = (searchedOrder.senderPhone || '').replace(/\D/g, '');
+              const expectedLast4 = digitsOnly.slice(-4);
+
+              if (!policy.canCancel) {
+                if (policy.reasonBlocked && searchedOrder.status !== 'COMPLETED' && searchedOrder.status !== 'CANCELLED') {
+                  return (
+                    <div className="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-[11px] text-slate-500">
+                      ℹ️ {policy.reasonBlocked}
+                    </div>
+                  );
+                }
+                return null;
+              }
+
+              return (
+                <div className="p-3.5 rounded-2xl bg-rose-50/90 border border-rose-200 space-y-2.5 text-xs">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span className="font-bold text-rose-900">
+                      {policy.isDraft
+                        ? 'Đơn nháp chưa thanh toán — Bạn có thể tự hủy ngay'
+                        : `Đơn chưa cọc — Được phép tự hủy (còn ${Math.max(1, Math.ceil(policy.remainingCancelMs / 60000))} phút)`}
+                    </span>
+                    {!showPublicCancelForm && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowPublicCancelForm(true);
+                          setPhoneLast4Input('');
+                        }}
+                        className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] cursor-pointer"
+                      >
+                        Tự hủy đơn này
+                      </button>
+                    )}
+                  </div>
+
+                  {showPublicCancelForm && (
+                    <div className="space-y-2 pt-1 border-t border-rose-200/80">
+                      <label className="block text-[11px] font-semibold text-rose-900">
+                        Nhập 4 số cuối SĐT người đặt để xác nhận hủy:
+                      </label>
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          maxLength={4}
+                          placeholder="VD: 5678"
+                          value={phoneLast4Input}
+                          onChange={(e) => setPhoneLast4Input(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                          className="glass-input w-28 text-xs font-mono py-1.5 px-2.5 rounded-xl bg-white"
+                        />
+                        <input
+                          type="text"
+                          placeholder="Lý do hủy đơn..."
+                          value={cancelReason}
+                          onChange={(e) => setCancelReason(e.target.value)}
+                          className="glass-input flex-1 text-xs py-1.5 px-2.5 rounded-xl bg-white"
+                        />
+                      </div>
+                      <div className="flex justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setShowPublicCancelForm(false)}
+                          className="px-3 py-1.5 rounded-xl bg-white text-slate-600 border border-slate-200 text-xs font-semibold cursor-pointer"
+                        >
+                          Đóng
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (phoneLast4Input.trim() !== expectedLast4) {
+                              showToast('4 số cuối SĐT người đặt chưa khớp!', 'error');
+                              return;
+                            }
+                            if (customerCancelOrder(searchedOrder.id, cancelReason || 'Khách tự hủy qua tra cứu đơn')) {
+                              setSearchedOrder(null);
+                              setShowPublicCancelForm(false);
+                              setSearchError('Đơn hàng đã được hủy thành công & hoàn lại ưu đãi (nếu có).');
+                            }
+                          }}
+                          className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer"
+                        >
+                          Xác nhận Hủy Đơn
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
 
             {/* Support hotline */}
             <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between text-xs">

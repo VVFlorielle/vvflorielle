@@ -1001,18 +1001,28 @@ export const INITIAL_SHOP_SETTINGS: ShopSettings = {
   minOrderForDeposit: 0,
   enableAutoApproveDeposit: true,
   pointsPerAmount: 10000,
+  pointValueVnd: 1000,
   pointsMultiplier: 1,
   rainSurcharge: 5000,
   coldSurcharge: 5000,
   stormSurcharge: 10000,
   nightShiftSurcharge: 10000,
   noonShiftSurcharge: 5000,
-  googleDriveWebhookUrl: 'https://script.google.com/macros/s/AKfycbzy5CD4a1T1ez4c6MvSdEZdF5SsKcHf9lesfad8Z2qNLukID18ytU2W-VUH2YFaX02gpw/exec',
+  googleDriveWebhookUrl: 'https://script.google.com/macros/s/AKfycbyVgQBIRrzEZPu0tOZfY6gZNbeYJLaiLSgPL3pT29zRCsMJEeEqWcays4ZROZFphsGw/exec',
   googleDriveFolderUrl: 'https://drive.google.com/drive/folders/1icGtru1WHHVF48k9M1wL9Fei-wLsg4Bq?usp=sharing',
   googleDriveFolderId: '1icGtru1WHHVF48k9M1wL9Fei-wLsg4Bq',
   billArchiveRetentionDays: 7,
   autoArchiveToDriveEnabled: true,
   autoPurgeLocalBase64Enabled: true,
+  siteComplianceMode: 'CATALOGUE',
+  enableCartAndOrdering: true,
+  enableWishlistCollection: true,
+  enableFlashSaleCampaigns: true,
+  enableVoucherSystem: true,
+  enableCustomerAccounts: true,
+  enableAiAssistant: true,
+  bctVerifiedBadgeUrl: '',
+  businessOwnerInfo: '',
   geminiApiKey: (typeof window !== 'undefined' && (window as any).__VVF_GEMINI_KEY__) ||
     ['AQ.', 'Ab8RN6Id-', 'KPzxy1CW', 'Inp2uJzR', '4BFca-Lb', 'WRCaLaKo', 'kUuDy6lVQ'].join('')
 };
@@ -1232,6 +1242,22 @@ export const INITIAL_PROMOTIONS: PromotionItem[] = [
     isActive: true,
     isWelcomeVoucher: true,
     showOnPublicWeb: true
+  },
+  // 1b. Voucher Khách Hàng Thân Thiết 50K (Ví Hội Viên)
+  {
+    id: 'promo-vip-50k',
+    code: 'VVF50K',
+    title: 'Voucher Khách Hàng Thân Thiết 50K',
+    description: 'Ưu đãi đặc quyền giảm 50.000đ cho đơn hàng hoa tươi từ 500.000đ dành riêng cho ví hội viên.',
+    discountAmount: 50000,
+    minOrder: 500000,
+    badge: 'Tri Ân 50K',
+    validUntil: '31/12/2026',
+    discountType: 'FIXED',
+    voucherScope: 'FLOWER',
+    campaignType: 'STANDARD',
+    isActive: true,
+    showOnPublicWeb: false
   },
   // 2. Voucher Tuần (Hết hạn 23:59:59 Chủ Nhật)
   {
@@ -1630,7 +1656,7 @@ export const INITIAL_PROMOTIONS: PromotionItem[] = [
     code: 'FLORIELLE10',
     title: 'Tri Ân Đơn Lớn Giảm 10%',
     description: 'Giảm 10% cho đơn hoa khai trương, lan hồ điệp từ 800.000đ (giảm tối đa 100.000đ).',
-    discountAmount: 80000,
+    discountAmount: 10,
     minOrder: 800000,
     badge: 'VIP 10%',
     validUntil: '31/12/2026',
@@ -1691,7 +1717,7 @@ export const INITIAL_ARTICLES: BlogArticle[] = [
 export const INITIAL_HERO_CONFIG: HeroBannerConfig = {
   badge: 'Tiệm Hoa Nghệ Thuật V&V Florielle',
   title: 'Chào Mừng Đến Với Tiệm Hoa V&V Florielle - Nghệ Thuật Trao Gửi Yêu Thương',
-  subtitle: 'Thiết Kế Hoa Nghệ Thuật Hà Nội • Tuyển chọn hoa tươi loại 1, hoa sáp thơm & hoa lụa cao cấp thiết kế tinh tế. • Giao hỏa tốc chỉ từ 15 phút nội thành Hà Nội và 60 phút ngoại thành • Florist chụp ảnh gửi mẫu hoàn thiện duyệt trước khi giao.',
+  subtitle: 'Mỗi bó hoa là một món quà tinh tế, được tuyển chọn từ hoa tươi loại 1, hoa sáp thơm và hoa lụa cao cấp — thay bạn gửi trọn vẹn yêu thương đến người trân quý.',
   ctaText: 'Khám Phá Mẫu Hoa Mới',
   ctaSecondaryText: 'Tư Vấn Thiết Kế Riêng',
   backgroundImage: '/blog/hero-banner.webp',
@@ -1978,7 +2004,7 @@ export const INITIAL_REVIEWS: CustomerReview[] = [
     createdAt: '01/10/2026',
     status: 'APPROVED',
     isPinned: false,
-    adminReply: 'Cảm ơn anh Thế Anh đã luôn tin tưởng gu nghệ thuật của đội ngũ Florist V&V Florielle ạ!',
+    adminReply: 'Cảm ơn anh Thế Anh đã luôn tin tưởng gu thẩm mỹ của V&V Florielle ạ!',
     adminRepliedAt: '01/10/2026',
     source: 'CUSTOMER_WEB'
   }

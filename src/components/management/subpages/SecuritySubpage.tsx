@@ -26,13 +26,30 @@ import {
   ArrowLeft,
   Bot,
   Sparkles,
-  Cpu
+  Cpu,
+  Trash2,
+  Infinity as InfinityIcon
 } from 'lucide-react';
 import { useStore } from '../../../context/StoreContext';
 import { ShopSettings } from '../../../types';
 import { VIETNAMESE_BANKS } from '../../../data/mockData';
 import { compressImage } from '../../../utils/imageCompressor';
 import { useBodyScrollLock } from '../../../utils/scrollLock';
+import { maskEmail } from '../../../utils/formatters';
+import {
+  clearAllTrustedDevices,
+  ensureCurrentDeviceTrusted,
+  getDeviceDefaultLabel,
+  getDeviceFingerprint,
+  isDevice2FaEnabled,
+  listTrustedDevices,
+  removeTrustedDevice,
+  setDevice2FaEnabled,
+  trustCurrentDevice,
+  TrustedDeviceDuration,
+  TrustedDeviceView,
+  updateTrustedDeviceDuration
+} from '../../../utils/security';
 
 interface SecuritySubpageProps {
   onBackToDashboard: () => void;
@@ -267,8 +284,73 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
     showToast('Đã xuất file nhật ký an ninh CSV thành công!', 'success');
   };
 
+  const [device2FaEnabled, setDevice2FaEnabledState] = useState<boolean>(() => isDevice2FaEnabled());
+  const [trustedDevices, setTrustedDevices] = useState<TrustedDeviceView[]>(() => listTrustedDevices());
+  const [currentDeviceNameInput, setCurrentDeviceNameInput] = useState('');
+  const currentFingerprint = getDeviceFingerprint();
+  const currentTrustedDevice = trustedDevices.find((d) => d.isCurrent);
+
+  const refreshTrustedDevices = () => {
+    setTrustedDevices(listTrustedDevices());
+    setDevice2FaEnabledState(isDevice2FaEnabled());
+  };
+
+  useEffect(() => {
+    if (isSecurityUnlocked) {
+      ensureCurrentDeviceTrusted(getDeviceDefaultLabel('Máy Quản Trị'));
+      refreshTrustedDevices();
+    }
+  }, [isSecurityUnlocked]);
+
+  const handleToggleDevice2Fa = () => {
+    const next = !device2FaEnabled;
+    setDevice2FaEnabled(next);
+    refreshTrustedDevices();
+    if (next) {
+      showToast(
+        'Đã BẬT xác thực OTP 2FA cho thiết bị lạ và tự động lưu tin cậy 90 ngày cho thiết bị này!',
+        'success'
+      );
+    } else {
+      showToast(
+        'Đã TẮT yêu cầu OTP 2FA thiết bị mới (đăng nhập trực tiếp bằng Tài khoản + Mật khẩu + PIN).',
+        'info'
+      );
+    }
+  };
+
+  const handleTrustCurrentDeviceAs = (duration: TrustedDeviceDuration) => {
+    const label =
+      currentDeviceNameInput.trim() ||
+      currentTrustedDevice?.deviceName ||
+      getDeviceDefaultLabel('Máy Quản Trị');
+    trustCurrentDevice(duration, label);
+    setCurrentDeviceNameInput('');
+    refreshTrustedDevices();
+    showToast(
+      `Đã lưu tin cậy 2FA cho "${label}" (${duration === 'permanent' ? 'Vĩnh viễn' : `${duration} ngày`}, đồng bộ V&V Hoa & Quán Ăn Vặt)!`,
+      'success'
+    );
+  };
+
+  const handleChangeDeviceDuration = (fingerprint: string, duration: TrustedDeviceDuration) => {
+    updateTrustedDeviceDuration(fingerprint, duration);
+    refreshTrustedDevices();
+    showToast(
+      `Đã đổi thời hạn tin cậy 2FA thành ${duration === 'permanent' ? 'Vĩnh viễn' : `${duration} ngày`} (đồng bộ cả 2 web)!`,
+      'success'
+    );
+  };
+
+  const handleRemoveSingleDevice = (fingerprint: string) => {
+    removeTrustedDevice(fingerprint);
+    refreshTrustedDevices();
+    showToast('Đã gỡ quyền tin cậy 2FA của thiết bị này.', 'info');
+  };
+
   const handleRevokeTrustedDevices = () => {
-    localStorage.removeItem('vvf_trusted_device');
+    clearAllTrustedDevices();
+    refreshTrustedDevices();
     showToast('Đã thu hồi mọi thiết bị tin cậy! Mọi phiên đăng nhập sau sẽ bắt buộc xác thực OTP 2FA.', 'success');
   };
 
@@ -359,10 +441,14 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
   };
 
   const demoMemo = 'VVF 849201 0906721442';
-  const autoVietQrPreviewUrl = `https://img.vietqr.io/image/${bankId}-${bankAccount.trim() || '1029384756'}-compact2.png?amount=${testAmount}&addInfo=${encodeURIComponent(
-    demoMemo
-  )}&accountName=${encodeURIComponent(bankHolder.trim() || 'V&V FLORIELLE')}`;
-  const currentQrPreview = !useAutoVietQr && bankQrImageUrl ? bankQrImageUrl : autoVietQrPreviewUrl;
+  const safePreviewAccount = isSecurityUnlocked ? (bankAccount.trim() || '1029384756') : '0000000000';
+  const safePreviewHolder = isSecurityUnlocked ? (bankHolder.trim() || 'V&V FLORIELLE') : 'LOCKED';
+  const autoVietQrPreviewUrl = isSecurityUnlocked
+    ? `https://img.vietqr.io/image/${bankId}-${safePreviewAccount}-compact2.png?amount=${testAmount}&addInfo=${encodeURIComponent(
+        demoMemo
+      )}&accountName=${encodeURIComponent(safePreviewHolder)}`
+    : '';
+  const currentQrPreview = !isSecurityUnlocked ? '' : (!useAutoVietQr && bankQrImageUrl ? bankQrImageUrl : autoVietQrPreviewUrl);
 
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
@@ -541,7 +627,8 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
             <input
               type="text"
               required
-              value={bankAccount}
+              disabled={!isSecurityUnlocked}
+              value={isSecurityUnlocked ? bankAccount : '••••••••••'}
               onChange={(e) => setBankAccount(e.target.value)}
               placeholder="Ví dụ: 1029384756"
               className="glass-input w-full text-xs py-2 font-mono font-bold rounded-xl text-slate-900 bg-white"
@@ -555,7 +642,8 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
             <input
               type="text"
               required
-              value={bankHolder}
+              disabled={!isSecurityUnlocked}
+              value={isSecurityUnlocked ? bankHolder : '••••••••••••'}
               onChange={(e) => setBankHolder(e.target.value.toUpperCase())}
               placeholder="Ví dụ: V&V FLORIELLE"
               className="glass-input w-full text-xs py-2 uppercase font-bold rounded-xl text-slate-900 bg-white"
@@ -1030,8 +1118,9 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
           <div>
             <label className="text-[11px] text-slate-500 block mb-1 font-bold">1. Hộp thư phát tự động (Của tiệm)</label>
             <input
-              type="email"
-              value={editSenderEmail}
+              type={isSecurityUnlocked ? 'email' : 'text'}
+              disabled={!isSecurityUnlocked}
+              value={isSecurityUnlocked ? editSenderEmail : maskEmail(editSenderEmail)}
               onChange={(e) => setEditSenderEmail(e.target.value)}
               className="glass-input w-full text-xs py-2 rounded-xl bg-purple-50/50 font-medium"
               placeholder="vvflorielle@gmail.com"
@@ -1041,7 +1130,8 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
             <label className="text-[11px] text-slate-500 block mb-1 font-bold">2. Mật khẩu ứng dụng 16 ký tự</label>
             <input
               type="password"
-              value={editAppPassword}
+              disabled={!isSecurityUnlocked}
+              value={isSecurityUnlocked ? editAppPassword : (editAppPassword ? '••••••••••••••••' : '')}
               onChange={(e) => setEditAppPassword(e.target.value)}
               className="glass-input w-full text-xs py-2 font-mono rounded-xl"
               placeholder="xxxx xxxx xxxx xxxx"
@@ -1050,8 +1140,9 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
           <div>
             <label className="text-[11px] text-slate-500 block mb-1 font-bold">3. Hộp thư nhận OTP Quản trị (Chủ tiệm)</label>
             <input
-              type="email"
-              value={editAdminEmail}
+              type={isSecurityUnlocked ? 'email' : 'text'}
+              disabled={!isSecurityUnlocked}
+              value={isSecurityUnlocked ? editAdminEmail : maskEmail(editAdminEmail)}
               onChange={(e) => setEditAdminEmail(e.target.value)}
               className="glass-input w-full text-xs py-2 rounded-xl bg-emerald-50/50 font-bold text-emerald-900"
               placeholder="traivuho@gmail.com"
@@ -1063,7 +1154,8 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
             </label>
             <input
               type="text"
-              value={editWebhookUrl}
+              disabled={!isSecurityUnlocked}
+              value={isSecurityUnlocked ? editWebhookUrl : (editWebhookUrl ? 'https://script.google.com/macros/s/••••••••••••••••/exec' : '')}
               onChange={(e) => setEditWebhookUrl(e.target.value)}
               className="glass-input w-full text-xs py-2.5 font-mono rounded-xl bg-purple-50/30"
               placeholder="https://script.google.com/macros/s/AKfycb.../exec"
@@ -1142,8 +1234,9 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
             </div>
             <div className="relative">
               <input
-                type={showApiKey ? 'text' : 'password'}
-                value={geminiApiKeyInput}
+                type={isSecurityUnlocked && showApiKey ? 'text' : 'password'}
+                disabled={!isSecurityUnlocked}
+                value={isSecurityUnlocked ? geminiApiKeyInput : (geminiApiKeyInput ? '••••••••••••••••••••••••' : '')}
                 onChange={(e) => {
                   setGeminiApiKeyInput(e.target.value);
                   setTestKeyResult(null);
@@ -1248,7 +1341,238 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
         </div>
       </form>
 
-      {/* CARD 5: NHẬT KÝ AN NINH & KIỂM TOÁN HỆ THỐNG (SECURITY AUDIT TRAIL) */}
+      {/* CARD 5: QUẢN LÝ THIẾT BỊ TIN CẬY 2FA (DÙNG CHUNG HOA & ĂN VẶT) */}
+      <div className="glass-panel p-5 sm:p-6 space-y-4 rounded-[28px] border border-sky-200 bg-sky-50/30">
+        <div className="border-b border-sky-200/80 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 className="font-bold text-base text-slate-900 flex items-center gap-2 flex-wrap">
+              <Laptop className="w-4 h-4 text-sky-700" />
+              <span>Quản Lý Thiết Bị Tin Cậy 2FA ({trustedDevices.length})</span>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                Đồng bộ Hoa ↔ Ăn Vặt
+              </span>
+            </h3>
+            <p className="text-xs text-slate-600 mt-0.5">
+              Xác thực OTP 1 lần bên Hoa hoặc Quán Ăn Vặt sẽ tự tin cậy sang bên còn lại (mặc định <strong>90 ngày</strong>). Có thể nâng cấp lên <strong>180 ngày</strong> hoặc <strong>Vĩnh viễn</strong> cho thiết bị riêng.
+            </p>
+          </div>
+          {trustedDevices.length > 0 && (
+            <button
+              type="button"
+              onClick={handleRevokeTrustedDevices}
+              className="btn-secondary py-1.5 px-3 text-xs rounded-xl flex items-center gap-1.5 cursor-pointer text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition-colors shadow-2xs font-bold shrink-0"
+            >
+              <Trash2 className="w-3.5 h-3.5 text-rose-600" />
+              <span>Thu Hồi Tất Cả</span>
+            </button>
+          )}
+        </div>
+
+        {/* Công tắc Bật / Tắt Xác thực OTP 2FA Thiết bị mới */}
+        <div
+          className={`rounded-2xl p-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
+            device2FaEnabled
+              ? 'bg-emerald-50/75 border-emerald-200'
+              : 'bg-amber-50/70 border-amber-200'
+          }`}
+        >
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 flex-wrap">
+              <ShieldCheck
+                className={`w-4 h-4 ${device2FaEnabled ? 'text-emerald-700' : 'text-amber-700'}`}
+              />
+              <span className="font-bold text-xs sm:text-sm text-slate-900">
+                Yêu Cầu OTP 2FA Khi Đăng Nhập Từ Thiết Bị Mới / Lạ
+              </span>
+              <span
+                className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                  device2FaEnabled
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                    : 'bg-amber-100 text-amber-800 border-amber-300'
+                }`}
+              >
+                {device2FaEnabled ? 'ĐANG BẬT (Bảo vệ 2 lớp)' : 'ĐANG TẮT (Mặc định)'}
+              </span>
+            </div>
+            <p className="text-[11px] text-slate-600 leading-relaxed">
+              {device2FaEnabled
+                ? 'Thiết bị lạ bắt buộc nhập OTP qua Gmail. Thiết bị hiện tại đang mở Bảo mật cấp 2 đã tự động được tin cậy (không hỏi lại).'
+                : 'Đang tạm tắt yêu cầu OTP khi đăng nhập thiết bị mới để vào Quản trị nhanh hơn. Khi bật lại, máy hiện tại tự động được tính là thiết bị tin cậy.'}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={device2FaEnabled}
+            onClick={handleToggleDevice2Fa}
+            className={`inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer shrink-0 shadow-2xs ${
+              device2FaEnabled
+                ? 'bg-emerald-600 text-white border-emerald-700 hover:bg-emerald-700'
+                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+            }`}
+          >
+            <span
+              className={`w-10 h-5 p-0.5 rounded-full inline-flex items-center transition-colors shrink-0 overflow-hidden ${
+                device2FaEnabled ? 'bg-emerald-800/55 justify-end' : 'bg-slate-300 justify-start'
+              }`}
+            >
+              <span className="w-4 h-4 rounded-full bg-white shadow-xs block" />
+            </span>
+            <span>{device2FaEnabled ? 'Đang Bật 2FA' : 'Đang Tắt 2FA'}</span>
+          </button>
+        </div>
+
+        {/* Thiết lập nhanh cho thiết bị hiện tại */}
+        <div className="bg-white/90 border border-sky-200 rounded-2xl p-4 space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-xs font-bold text-slate-800">Thiết bị hiện tại đang dùng:</span>
+              <code className="text-[11px] px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+                ID: {currentFingerprint.slice(0, 10).toUpperCase()}
+              </code>
+              {currentTrustedDevice ? (
+                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 flex items-center gap-1">
+                  <CheckCircle2 className="w-3 h-3" />
+                  {currentTrustedDevice.isPermanent
+                    ? 'Đang tin cậy Vĩnh viễn'
+                    : `Còn ${Math.max(1, Math.ceil((currentTrustedDevice.expiresAt - Date.now()) / (24 * 60 * 60 * 1000)))} ngày`}
+                </span>
+              ) : (
+                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                  Chưa lưu tin cậy
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-col lg:flex-row gap-2.5 lg:items-center">
+            <input
+              type="text"
+              value={currentDeviceNameInput}
+              onChange={(e) => setCurrentDeviceNameInput(e.target.value)}
+              placeholder={currentTrustedDevice?.deviceName || 'Đặt tên máy (VD: Laptop Quán, iPhone Chủ Shop...)'}
+              className="glass-input flex-1 text-xs py-2 rounded-xl"
+            />
+            <div className="flex items-center gap-1.5 flex-wrap shrink-0">
+              {([90, 180, 'permanent'] as TrustedDeviceDuration[]).map((dur) => {
+                const isActive =
+                  currentTrustedDevice &&
+                  (dur === 'permanent'
+                    ? Boolean(currentTrustedDevice.isPermanent)
+                    : !currentTrustedDevice.isPermanent && currentTrustedDevice.durationDays === dur);
+                return (
+                  <button
+                    key={String(dur)}
+                    type="button"
+                    onClick={() => handleTrustCurrentDeviceAs(dur)}
+                    className={`px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center gap-1 ${
+                      isActive
+                        ? dur === 'permanent'
+                          ? 'bg-emerald-600 text-white border-emerald-700 shadow-xs'
+                          : 'bg-sky-600 text-white border-sky-700 shadow-xs'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-sky-50 hover:border-sky-300'
+                    }`}
+                  >
+                    {dur === 'permanent' && <InfinityIcon className="w-3.5 h-3.5" />}
+                    <span>{dur === 'permanent' ? 'Vĩnh viễn' : `${dur} ngày`}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Danh sách các thiết bị đã tin cậy */}
+        {trustedDevices.length === 0 ? (
+          <div className="bg-white/70 border border-dashed border-slate-300 rounded-2xl p-4 text-center text-xs text-slate-500">
+            Chưa có thiết bị nào được lưu tin cậy 2FA. Hãy bấm <strong>90 ngày</strong>, <strong>180 ngày</strong> hoặc <strong>Vĩnh viễn</strong> ở trên để lưu thiết bị này.
+          </div>
+        ) : (
+          <div className="space-y-2">
+            {trustedDevices.map((device) => {
+              const remainDays = device.isPermanent
+                ? null
+                : Math.max(1, Math.ceil((device.expiresAt - Date.now()) / (24 * 60 * 60 * 1000)));
+              return (
+                <div
+                  key={device.fingerprint}
+                  className="bg-white/90 border border-slate-200 rounded-2xl p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3"
+                >
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-bold text-xs text-slate-900">
+                        {device.deviceName || 'Thiết bị Quản Trị'}
+                      </span>
+                      {device.isCurrent && (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 border border-purple-200">
+                          Thiết bị này
+                        </span>
+                      )}
+                      {device.isPermanent ? (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 flex items-center gap-1">
+                          <InfinityIcon className="w-3 h-3" />
+                          <span>Vĩnh viễn</span>
+                        </span>
+                      ) : (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200">
+                          Còn {remainDays} ngày ({device.durationDays || 90} ngày)
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-[11px] text-slate-500 flex items-center gap-2 flex-wrap">
+                      <span>ID: {device.fingerprint.slice(0, 10).toUpperCase()}</span>
+                      <span>•</span>
+                      <span>Xác thực lúc: {new Date(device.trustedAt).toLocaleString('vi-VN')}</span>
+                      {device.trustedFromStore && (
+                        <>
+                          <span>•</span>
+                          <span>Từ: {device.trustedFromStore}</span>
+                        </>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 flex-wrap shrink-0">
+                    {([90, 180, 'permanent'] as TrustedDeviceDuration[]).map((dur) => {
+                      const active =
+                        dur === 'permanent'
+                          ? Boolean(device.isPermanent)
+                          : !device.isPermanent && (device.durationDays || 90) === dur;
+                      return (
+                        <button
+                          key={String(dur)}
+                          type="button"
+                          onClick={() => handleChangeDeviceDuration(device.fingerprint, dur)}
+                          className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${
+                            active
+                              ? dur === 'permanent'
+                                ? 'bg-emerald-600 text-white border-emerald-700'
+                                : 'bg-sky-600 text-white border-sky-700'
+                              : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                          }`}
+                        >
+                          {dur === 'permanent' ? 'Vĩnh viễn' : `${dur} ngày`}
+                        </button>
+                      );
+                    })}
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveSingleDevice(device.fingerprint)}
+                      title="Gỡ thiết bị này khỏi danh sách tin cậy 2FA"
+                      className="p-1.5 rounded-lg border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* CARD 6: NHẬT KÝ AN NINH & KIỂM TOÁN HỆ THỐNG (SECURITY AUDIT TRAIL) */}
       <div className="glass-panel p-5 sm:p-6 space-y-4 rounded-[28px] border border-slate-200">
         <div className="border-b border-slate-200 pb-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
@@ -1326,7 +1650,25 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
         </div>
 
         <div className="space-y-2.5 max-h-72 overflow-y-auto pr-1">
-          {filteredAuditLogs.length === 0 ? (
+          {!isSecurityUnlocked ? (
+            [1, 2, 3].map((idx) => (
+              <div
+                key={`locked-log-${idx}`}
+                className="p-3 rounded-xl bg-slate-50/90 border border-slate-200/80 text-xs flex items-center justify-between gap-2"
+              >
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-slate-100 text-slate-500 border-slate-200">
+                      LOCKED
+                    </span>
+                    <span className="font-mono text-[11px] text-slate-400">[ENCRYPTED_AUDIT_LOG]</span>
+                  </div>
+                  <p className="text-[11px] text-slate-400">••••••••••••••••••••••••••••••••••••</p>
+                </div>
+                <span className="text-[10px] text-slate-400 font-mono">••/••/••••</span>
+              </div>
+            ))
+          ) : filteredAuditLogs.length === 0 ? (
             <div className="text-center py-6 text-xs text-slate-400">
               Không tìm thấy bản ghi an ninh nào phù hợp với bộ lọc.
             </div>

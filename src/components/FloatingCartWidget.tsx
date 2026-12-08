@@ -6,14 +6,16 @@ export const FloatingCartWidget: React.FC = () => {
   const { cart, setIsCartOpen } = useStore();
   const totalCartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
-  // Initial draggable position (floating comfortably above bottom dock with plenty of clearance)
+  // Initial draggable position (floating comfortably above bottom dock & Dock 1 with plenty of clearance)
   const getDefaultPos = () => {
     if (typeof window !== 'undefined') {
-      const isMobile = window.innerWidth < 640;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const isSmallMobile = w < 640;
+      const isTablet = w >= 640 && w < 1024;
       return {
-        // Aligned with right-2.5 (10px) on mobile: orb width 60px -> x = innerWidth - 70 leaves 10px right margin
-        x: isMobile ? Math.max(10, window.innerWidth - 70) : Math.max(16, window.innerWidth - 86),
-        y: isMobile ? Math.max(90, window.innerHeight - 210) : Math.max(100, window.innerHeight - 170),
+        x: isSmallMobile ? Math.max(10, w - 70) : Math.max(16, w - 86),
+        y: isSmallMobile ? Math.max(90, h - 210) : isTablet ? Math.max(100, h - 200) : Math.max(100, h - 170),
       };
     }
     return { x: 1200, y: 680 };
@@ -28,20 +30,12 @@ export const FloatingCartWidget: React.FC = () => {
   // Ensure initial placement is at bottom right corner (well above bottom dock) & track resize
   useEffect(() => {
     if (!hasUserMovedRef.current && typeof window !== 'undefined') {
-      const isMobile = window.innerWidth < 640;
-      setPos({
-        x: isMobile ? Math.max(10, window.innerWidth - 70) : Math.max(16, window.innerWidth - 86),
-        y: isMobile ? Math.max(90, window.innerHeight - 210) : Math.max(100, window.innerHeight - 170),
-      });
+      setPos(getDefaultPos());
     }
 
     const handleResize = () => {
-      const isMobile = window.innerWidth < 640;
       if (!hasUserMovedRef.current) {
-        setPos({
-          x: isMobile ? Math.max(10, window.innerWidth - 70) : Math.max(16, window.innerWidth - 86),
-          y: isMobile ? Math.max(90, window.innerHeight - 210) : Math.max(100, window.innerHeight - 170),
-        });
+        setPos(getDefaultPos());
       } else {
         setPos((prev) => ({
           x: Math.max(10, Math.min(prev.x, window.innerWidth - 70)),

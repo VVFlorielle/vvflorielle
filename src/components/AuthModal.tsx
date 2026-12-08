@@ -14,10 +14,20 @@ import {
   Eye,
   EyeOff,
   UserPlus,
-  KeyRound
+  KeyRound,
+  RefreshCw
 } from 'lucide-react';
 import { useBodyScrollLock } from '../utils/scrollLock';
-import { isValidVietnamesePhone } from '../utils/formatters';
+import { isValidVietnamesePhone, maskEmail } from '../utils/formatters';
+import {
+  isDeviceTrusted,
+  isDevice2FaEnabled,
+  ensureCurrentDeviceTrusted,
+  trustCurrentDevice,
+  sendAdmin2FaOtpWebhook,
+  isStoreAdminAccount,
+  isStoreAdminPasswordValid
+} from '../utils/security';
 
 export const AuthModal: React.FC = () => {
   const {
@@ -32,7 +42,11 @@ export const AuthModal: React.FC = () => {
     verifyAdminPin,
     loginAdmin,
     setCurrentView,
-    showToast
+    showToast,
+    settings,
+    adminEmail,
+    logSecurityEvent,
+    featureFlags
   } = useStore();
 
   useBodyScrollLock(isAuthModalOpen);
@@ -60,8 +74,8 @@ export const AuthModal: React.FC = () => {
   const [forgotNewPassword, setForgotNewPassword] = useState('');
   const [isForgotOtpSent, setIsForgotOtpSent] = useState(false);
 
-  // 2-Step Admin Login State (Step 1: PIN, Step 2: Account & Password)
-  const [adminStep, setAdminStep] = useState<'pin' | 'login'>('pin');
+  // 2-Step Admin Login State (Step 1: PIN, Step 2: Account & Password, Step 3: 2FA Device Check)
+  const [adminStep, setAdminStep] = useState<'pin' | 'login' | 'device_2fa'>('pin');
   const [adminPinInput, setAdminPinInput] = useState('');
   const [showAdminPin, setShowAdminPin] = useState(false);
   const [adminUsernameInput, setAdminUsernameInput] = useState('');
@@ -69,7 +83,46 @@ export const AuthModal: React.FC = () => {
   const [showAdminPassword, setShowAdminPassword] = useState(false);
   const [keepSession, setKeepSession] = useState(true);
   const [rememberLogin, setRememberLogin] = useState(false);
+  const [syncAcrossStores, setSyncAcrossStores] = useState(false);
   const [isUsingRememberedAuth, setIsUsingRememberedAuth] = useState(false);
+  const [device2FaOtp, setDevice2FaOtp] = useState<{ code: string; expiresAt: number; password: string } | null>(null);
+  const [device2FaInput, setDevice2FaInput] = useState('');
+  const [trustDeviceChecked, setTrustDeviceChecked] = useState(true);
+  const [isSending2FaOtp, setIsSending2FaOtp] = useState(false);
+  const [otpDeliveryNotice, setOtpDeliveryNotice] = useState<{ ok: boolean; text: string } | null>(null);
+  const [resendCooldown, setResendCooldown] = useState(0);
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const t = setTimeout(() => setResendCooldown((prev) => Math.max(0, prev - 1)), 1000);
+    return () => clearTimeout(t);
+  }, [resendCooldown]);
+
+  const dispatchAuthModal2FaOtp = async (code: string) => {
+    const targetEmail = adminEmail || 'traivuho@gmail.com';
+    setIsSending2FaOtp(true);
+    setOtpDeliveryNotice(null);
+    setResendCooldown(15);
+    const result = await sendAdmin2FaOtpWebhook({
+      webhookUrl: settings?.googleDriveWebhookUrl,
+      recipient: targetEmail,
+      otpCode: code,
+      storeName: settings?.name || 'V&V Florielle',
+      storeHotline: settings?.hotline || '0906.721.442',
+      storeAddress: settings?.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
+      defaultDomain: typeof window !== 'undefined' ? window.location.origin : 'https://vvflorielle.pages.dev',
+      logoVerticalUrl: settings?.logoVerticalUrl,
+      customDomain: settings?.customDomain,
+      subjectPrefix: '✿'
+    });
+    setIsSending2FaOtp(false);
+    setOtpDeliveryNotice({ ok: result.ok, text: result.message });
+    if (result.ok) {
+      showToast(`Thiết bị mới! Đã gửi mã OTP 2FA tới ${maskEmail(targetEmail)}. Vui lòng kiểm tra Gmail.`, 'info');
+    } else {
+      showToast(result.message, 'error');
+    }
+  };
 
   // Load remembered credentials on entering admin mode
   useEffect(() => {
@@ -135,7 +188,12 @@ export const AuthModal: React.FC = () => {
       return;
     }
     if (!agreedToPolicy) {
-      showToast('Vui lòng tích chọn đồng ý với chính sách bảo mật và chính sách mua hàng!', 'error');
+      showToast(
+        featureFlags.canUseCart
+          ? 'Vui lòng tích chọn đồng ý với chính sách bảo mật và chính sách mua hàng!'
+          : 'Vui lòng tích chọn đồng ý với chính sách bảo mật thông tin khách hàng!',
+        'error'
+      );
       return;
     }
 
@@ -194,10 +252,11 @@ export const AuthModal: React.FC = () => {
     }
   };
 
-  // Step 2: Submit Account & Password Login
+  // Step 2: Submit Account & Password Login (kèm kiểm tra thiết bị tin cậy & OTP 2FA)
   const handleAdminSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!adminUsernameInput.trim()) {
+    const cleanUser = adminUsernameInput.trim();
+    if (!cleanUser) {
       showToast('Vui lòng nhập Tên tài khoản quản trị!', 'error');
       return;
     }
@@ -219,18 +278,70 @@ export const AuthModal: React.FC = () => {
       return;
     }
 
+    const cleanPass = passwordToUse.trim();
+    const isPinValid = verifyAdminPin(adminPinInput.trim());
+    const isValidCredential =
+      isStoreAdminAccount(cleanUser) && isStoreAdminPasswordValid('vvf_', cleanUser, cleanPass) && isPinValid;
+
+    if (isValidCredential && isDevice2FaEnabled() && !isDeviceTrusted()) {
+      const code = Math.floor(100000 + Math.random() * 900000).toString();
+      setDevice2FaOtp({ code, expiresAt: Date.now() + 5 * 60 * 1000, password: cleanPass });
+      setDevice2FaInput('');
+      setAdminStep('device_2fa');
+      logSecurityEvent(cleanUser, 'LOGIN_FAILED', 'WARNING', 'Phát hiện đăng nhập quản trị qua AuthModal từ thiết bị mới. Đã yêu cầu 2FA OTP.');
+      void dispatchAuthModal2FaOtp(code);
+      return;
+    }
+
     const success = loginAdmin(
-      adminUsernameInput.trim(),
-      passwordToUse.trim(),
+      cleanUser,
+      cleanPass,
       adminPinInput.trim(),
       keepSession,
-      rememberLogin
+      rememberLogin,
+      syncAcrossStores
     );
 
+    if (success) {
+      ensureCurrentDeviceTrusted(cleanUser === 'admin' ? 'Máy Admin' : 'Máy Chủ Quán');
+      setIsAuthModalOpen(false);
+      setAdminStep('pin');
+      setAdminPinInput('');
+      if (!rememberLogin) {
+        setAdminUsernameInput('');
+        setAdminPasswordInput('');
+        setIsUsingRememberedAuth(false);
+      }
+    }
+  };
+
+  const handleAuthModalDevice2FaSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!device2FaOtp || Date.now() > device2FaOtp.expiresAt) {
+      showToast('Mã OTP 2FA đã hết hạn!', 'error');
+      return;
+    }
+    if (device2FaOtp.code !== device2FaInput.trim()) {
+      showToast('Mã OTP xác thực 2FA không chính xác!', 'error');
+      return;
+    }
+    if (trustDeviceChecked) {
+      trustCurrentDevice(90, adminUsernameInput.trim() === 'admin' ? 'Máy Admin' : 'Máy Chủ Quán');
+    }
+    const success = loginAdmin(
+      adminUsernameInput.trim(),
+      device2FaOtp.password,
+      adminPinInput.trim(),
+      keepSession,
+      rememberLogin,
+      syncAcrossStores
+    );
     if (success) {
       setIsAuthModalOpen(false);
       setAdminStep('pin');
       setAdminPinInput('');
+      setDevice2FaOtp(null);
+      setDevice2FaInput('');
       if (!rememberLogin) {
         setAdminUsernameInput('');
         setAdminPasswordInput('');
@@ -401,7 +512,11 @@ export const AuthModal: React.FC = () => {
               <h3 className="font-bold text-base text-slate-900">Đăng Ký Thành Viên V&V</h3>
               <div className="mt-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Tặng 10 điểm khởi đầu & Voucher FREESHIP30K</span>
+                <span>
+                  {featureFlags.canUseVouchers
+                    ? 'Tặng 10 điểm khởi đầu & Voucher FREESHIP30K'
+                    : 'Lưu bộ sưu tập hoa yêu thích & ưu đãi thành viên'}
+                </span>
               </div>
             </div>
 
@@ -511,7 +626,7 @@ export const AuthModal: React.FC = () => {
                       }}
                       className="text-emerald-700 hover:text-emerald-900 font-bold underline underline-offset-2 inline-block cursor-pointer"
                     >
-                      chính sách bảo mật và chính sách mua hàng
+                      {featureFlags.canUseCart ? 'chính sách bảo mật và chính sách mua hàng' : 'chính sách bảo mật thông tin khách hàng'}
                     </button>
                     {' '}(<button
                       type="button"
@@ -678,14 +793,14 @@ export const AuthModal: React.FC = () => {
                   </div>
                   <h3 className="font-bold text-base text-slate-900">Xác Thực Mã PIN Quản Trị</h3>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Vui lòng nhập mã PIN bảo mật cấp 2 để mở khóa quyền truy cập
+                    Vui lòng nhập mã PIN để tiếp tục
                   </p>
                 </div>
 
                 <form onSubmit={handlePinSubmit} className="space-y-4">
                   <div>
                     <label className="text-xs font-semibold text-slate-700 block mb-1.5 text-center">
-                      Mã PIN Bảo Mật (6 - 8 số)
+                      Mã PIN Bảo Mật
                     </label>
                     <div className="relative max-w-[260px] mx-auto">
                       <input
@@ -817,40 +932,42 @@ export const AuthModal: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* 2 Checkboxes: Duy trì đăng nhập & Ghi nhớ đăng nhập */}
-                  <div className="space-y-2 pt-1 border-t border-slate-100">
-                    <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                  {/* Checkboxes: Duy trì đăng nhập, Ghi nhớ đăng nhập & Đồng bộ đăng nhập */}
+                  <div className="space-y-2.5 pt-1.5 border-t border-slate-100">
+                    <label className="flex items-center gap-2.5 cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={keepSession}
                         onChange={(e) => setKeepSession(e.target.checked)}
-                        className="mt-0.5 w-4 h-4 text-purple-600 rounded border-slate-300 focus:ring-purple-500 cursor-pointer"
+                        className="w-4 h-4 text-purple-600 rounded border-slate-300 focus:ring-purple-500 cursor-pointer"
                       />
-                      <div className="text-left leading-snug">
-                        <span className="text-xs font-semibold text-slate-800 block">
-                          Duy trì đăng nhập
-                        </span>
-                        <span className="text-[11px] text-slate-500">
-                          Giữ phiên làm việc liên tục đến khi chủ động đăng xuất (không tích sẽ tự động thoát sau 3 giờ)
-                        </span>
-                      </div>
+                      <span className="text-xs font-semibold text-slate-800">
+                        Duy trì đăng nhập
+                      </span>
                     </label>
 
-                    <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                    <label className="flex items-center gap-2.5 cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={rememberLogin}
                         onChange={(e) => setRememberLogin(e.target.checked)}
-                        className="mt-0.5 w-4 h-4 text-purple-600 rounded border-slate-300 focus:ring-purple-500 cursor-pointer"
+                        className="w-4 h-4 text-purple-600 rounded border-slate-300 focus:ring-purple-500 cursor-pointer"
                       />
-                      <div className="text-left leading-snug">
-                        <span className="text-xs font-semibold text-slate-800 block">
-                          Ghi nhớ đăng nhập
-                        </span>
-                        <span className="text-[11px] text-slate-500">
-                          Ghi nhớ tài khoản cho lần sau (mật khẩu được bảo mật che kín)
-                        </span>
-                      </div>
+                      <span className="text-xs font-semibold text-slate-800">
+                        Ghi nhớ đăng nhập
+                      </span>
+                    </label>
+
+                    <label className="flex items-center gap-2.5 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={syncAcrossStores}
+                        onChange={(e) => setSyncAcrossStores(e.target.checked)}
+                        className="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer"
+                      />
+                      <span className="text-xs font-semibold text-slate-800">
+                        Đồng bộ đăng nhập cho cả 2 cửa hàng
+                      </span>
                     </label>
                   </div>
 
@@ -864,6 +981,77 @@ export const AuthModal: React.FC = () => {
                   </div>
                 </form>
               </div>
+            )}
+
+            {adminStep === 'device_2fa' && (
+              <form onSubmit={handleAuthModalDevice2FaSubmit} className="space-y-3 text-left">
+                <button
+                  type="button"
+                  onClick={() => setAdminStep('login')}
+                  className="inline-flex items-center gap-1.5 text-xs text-purple-700 hover:text-purple-900 font-semibold cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Quay lại</span>
+                </button>
+                <div className="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900 space-y-1">
+                  <strong className="block">Xác thực Thiết bị mới (2FA)</strong>
+                  <p className="text-[11px] text-slate-600">
+                    Mã OTP 6 số đang được gửi tới hòm thư <strong>{maskEmail(adminEmail || 'traivuho@gmail.com')}</strong>.
+                  </p>
+                  {isSending2FaOtp && (
+                    <p className="text-[11px] font-semibold text-sky-700 flex items-center gap-1 pt-0.5">
+                      <RefreshCw className="w-3 h-3 animate-spin" />
+                      <span>Đang gửi mã xác thực...</span>
+                    </p>
+                  )}
+                  {otpDeliveryNotice && (
+                    <p className={`text-[11px] font-semibold pt-0.5 ${otpDeliveryNotice.ok ? 'text-emerald-700' : 'text-rose-600'}`}>
+                      {otpDeliveryNotice.text}
+                    </p>
+                  )}
+                </div>
+                <div className="flex items-center justify-between text-xs">
+                  <label className="font-bold text-slate-700">Mã OTP 6 số *</label>
+                  <button
+                    type="button"
+                    disabled={isSending2FaOtp || resendCooldown > 0}
+                    onClick={() => {
+                      if (!device2FaOtp) return;
+                      const code = Math.floor(100000 + Math.random() * 900000).toString();
+                      setDevice2FaOtp({ code, expiresAt: Date.now() + 5 * 60 * 1000, password: device2FaOtp.password });
+                      void dispatchAuthModal2FaOtp(code);
+                    }}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-purple-700 hover:text-purple-900 disabled:text-slate-400 cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    <RefreshCw className={`w-3 h-3 ${isSending2FaOtp ? 'animate-spin' : ''}`} />
+                    <span>{resendCooldown > 0 ? `Gửi lại (${resendCooldown}s)` : 'Gửi lại mã OTP'}</span>
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  required
+                  maxLength={6}
+                  placeholder="••••••"
+                  value={device2FaInput}
+                  onChange={(e) => setDevice2FaInput(e.target.value)}
+                  className="glass-input w-full text-center font-mono tracking-widest text-base py-2.5 rounded-xl"
+                />
+                <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={trustDeviceChecked}
+                    onChange={(e) => setTrustDeviceChecked(e.target.checked)}
+                    className="rounded text-purple-600 focus:ring-purple-500 w-4 h-4"
+                  />
+                  <span>Tin cậy thiết bị này 90 ngày</span>
+                </label>
+                <button
+                  type="submit"
+                  className="w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold shadow-md cursor-pointer"
+                >
+                  Xác Thực &amp; Đăng Nhập
+                </button>
+              </form>
             )}
           </div>
         )}

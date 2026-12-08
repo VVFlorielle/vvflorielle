@@ -1,3 +1,5 @@
+export type StoreCode = 'florielle' | 'anvat';
+
 export type CategoryId = 'all' | 'khai-truong' | 'sinh-nhat' | 'tinh-yeu' | 'lan-ho-diep' | 'chuc-mung' | 'chia-buon' | string;
 
 export interface FlowerCategory {
@@ -35,6 +37,7 @@ export interface FlowerProduct {
   reviewCount: number;
   relatedProductIds?: string[];
   fulfillmentType?: FlowerFulfillmentType;
+  storeCode?: StoreCode;
 }
 
 export interface ArchivedFlowerProduct {
@@ -59,7 +62,7 @@ export interface CartItem {
   isFlashDeal?: boolean;
 }
 
-export type OrderStatus = 'PENDING' | 'WAITING_DEPOSIT' | 'ARRANGING' | 'SHIPPING' | 'COMPLETED' | 'CANCELLED';
+export type OrderStatus = 'DRAFT' | 'PENDING' | 'WAITING_DEPOSIT' | 'ARRANGING' | 'SHIPPING' | 'COMPLETED' | 'CANCELLED';
 
 export type PaymentType = 'COD' | 'VIETQR_FULL' | 'VIETQR_DEPOSIT_50';
 
@@ -150,6 +153,42 @@ export interface Order {
     error?: string;
   };
   isAiAnalyzingBill?: boolean; // Cờ đang gửi tới Gemini Multimodal Vision phân tích
+  storeCode?: StoreCode;
+  createdAtMs?: number;
+  isUnpaidFullDraft?: boolean; // Đơn TT 100% (VIETQR_FULL) chưa thanh toán nằm trong Đơn Nháp
+  draftCreatedAtMs?: number;
+  draftExpiresAtMs?: number; // Mốc tự động hủy theo 24h hoặc điều kiện mã/sale
+  draftExpiryLabel?: string;
+  draftExpiredReason?: string;
+  cancelledAtMs?: number;
+  cancelledBy?: 'CUSTOMER' | 'ADMIN' | 'OWNER' | 'SYSTEM_EXPIRED';
+  refundStatus?: 'NONE' | 'PENDING_REFUND' | 'REFUNDED';
+  customerEmail?: string;
+  emailedMilestones?: number[];
+  lastWebNotifiedMilestone?: number;
+  reminderWebhookUrl?: string;
+}
+
+export interface CustomerCancelledOrderSummary {
+  id: string;
+  createdAt: string;
+  createdAtMs: number;
+  cancelledAtMs: number;
+  cancelledBy?: 'CUSTOMER' | 'ADMIN' | 'OWNER' | 'SYSTEM_EXPIRED';
+  cancellationReason?: string;
+  totalAmount: number;
+  items: OrderItem[];
+  cardMessage?: string;
+}
+
+export interface AdminAlertItem {
+  id: string;
+  storeCode: StoreCode;
+  orderId: string;
+  title: string;
+  message: string;
+  type: 'WARNING' | 'INFO' | 'SUCCESS';
+  createdAt: string;
 }
 
 export type WeatherCondition = 'sunny' | 'rain' | 'cold' | 'storm';
@@ -224,8 +263,9 @@ export interface CustomerUser {
   status?: 'ACTIVE' | 'BLOCKED' | 'DELETED';
   favoriteFlowers?: string[];
   tags?: string[]; // Nhãn phân loại khách hàng (VD: ['Doanh Nghiệp', 'VIP Khai Trương', 'Tone Pastel'])
-  savedAddresses?: SavedAddress[]; // Sổ địa chỉ người nhận (tối đa 4 địa chỉ)
+  savedAddresses?: SavedAddress[]; // Sổ địa chỉ người nhận (tối đa 5 địa chỉ)
   userVouchers?: UserVoucher[]; // Danh sách voucher khách đã đổi bằng điểm
+  savedCollectionProductIds?: string[]; // Danh sách ID sản phẩm lưu trong Bộ sưu tập Tài khoản
   otpCode?: string;
   otpExpiresAt?: number;
   integrityHash?: string; // HMAC SHA-256 Checksum niêm phong toàn vẹn dữ liệu điểm & chi tiêu (chống sửa F12)
@@ -297,6 +337,7 @@ export interface ShopSettings {
   minOrderForDeposit?: number; // Ngưỡng đơn tối thiểu cần cọc (Mặc định: 0đ; nếu > 0 đơn dưới mức này cho COD 100%)
   enableAutoApproveDeposit?: boolean; // Cho phép AI tự duyệt cọc (Mặc định: false để an toàn tài chính)
   pointsPerAmount?: number; // Số tiền quy đổi 1 điểm thưởng (Mặc định: 10.000đ = 1 điểm)
+  pointValueVnd?: number; // Giá trị quy đổi 1 điểm thưởng ra VNĐ (Mặc định: 1.000đ = 1 điểm)
   pointsMultiplier?: number; // Hệ số nhân điểm thưởng (Mặc định: 1, lễ Tết x2)
   gmailAppPassword?: string;
   gmailSenderEmail?: string;
@@ -307,6 +348,25 @@ export interface ShopSettings {
   autoArchiveToDriveEnabled?: boolean; // Tự động đồng bộ lên Drive khi quá hạn
   autoPurgeLocalBase64Enabled?: boolean; // Tự động giải phóng base64 cục bộ để tránh tràn bộ nhớ web
   geminiApiKey?: string; // Khóa Google Gemini API dùng cho Trợ lý AI đọc bill & tự duyệt cọc và chatbot Flori
+  siteComplianceMode?: 'CATALOGUE' | 'COMMERCE'; // CATALOGUE = Trưng bày không giỏ hàng (an toàn BCT), COMMERCE = Bán hàng đầy đủ
+  enableCartAndOrdering?: boolean; // Công tắc 1: Giỏ hàng & Đặt hàng trực tuyến
+  enableWishlistCollection?: boolean; // Công tắc 2: Bộ sưu tập yêu thích (chỉ xem trong Tài khoản)
+  enableFlashSaleCampaigns?: boolean; // Công tắc 3: Chương trình Sale & Giờ vàng
+  enableVoucherSystem?: boolean; // Công tắc 4: Hệ thống Mã Voucher
+  enableCustomerAccounts?: boolean; // Công tắc 5: Hệ thống Tài khoản Khách hàng
+  enableAiAssistant?: boolean; // Công tắc 6: Trợ lý AI Tư vấn Hỏi đáp (độc lập)
+  bctVerifiedBadgeUrl?: string; // Link Tích xanh Bộ Công Thương (online.gov.vn) khi bật bán hàng
+  businessOwnerInfo?: string; // Thông tin chủ hộ / MST hiển thị chân trang
+}
+
+export interface StoreFeatureFlags {
+  isCatalogueMode: boolean;
+  canUseCart: boolean;
+  canUseCollection: boolean;
+  canUseFlashSale: boolean;
+  canUseVouchers: boolean;
+  canUseAccounts: boolean;
+  canUseAiAssistant: boolean;
 }
 
 export interface PromotionItem {

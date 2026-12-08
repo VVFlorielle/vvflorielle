@@ -209,13 +209,16 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
         }, 280);
       }
     } catch (err: any) {
-      console.error('Camera access error:', err);
+      // Friendly camera fallback without throwing noisy console errors on desktop/no-webcam devices
+      console.info('[QrScanner] Camera unavailable on this device:', err?.name || 'Unavailable');
       setIsCameraActive(false);
       setIsCameraLoading(false);
       setCameraError(
-        err.name === 'NotAllowedError'
-          ? 'Trình duyệt chưa được cấp quyền Camera. Vui lòng bấm Cho phép (Allow) để Shipper quét mã đơn của khách.'
-          : 'Không thể khởi động camera trên thiết bị này hoặc camera đang bận.'
+        err?.name === 'NotAllowedError'
+          ? 'Trình duyệt chưa được cấp quyền Camera. Vui lòng bấm Cho phép (Allow) hoặc dùng danh sách chọn nhanh đơn hàng bên dưới.'
+          : err?.name === 'NotFoundError'
+          ? 'Thiết bị không có Camera. Vui lòng chuyển sang tab "Danh sách đơn giao" hoặc nhập mã đơn thủ công ở bên dưới.'
+          : 'Không thể khởi động camera trên thiết bị này. Bạn vẫn có thể nhập mã đơn hoặc chọn từ danh sách đơn giao.'
       );
     }
   };

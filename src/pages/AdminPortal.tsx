@@ -1,7 +1,9 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { stripAppBase } from '../utils/basePath';
+import React, { Suspense, useState, useRef, useEffect } from 'react';
 import { useStore } from '../context/StoreContext';
 import { restoreScrollPosition, saveTabScroll, getTabScroll } from '../utils/scrollRestoration';
 import { playNewOrderChime } from '../utils/audioNotification';
+import { lazyRetry } from '../utils/lazyRetry';
 import {
   Lock,
   KeyRound,
@@ -52,17 +54,18 @@ import { StorageManagerModal } from '../components/management/StorageManagerModa
 import { BroadcastBannerModal } from '../components/management/BroadcastBannerModal';
 
 // Subpages
-import { OrdersSubpage } from '../components/management/subpages/OrdersSubpage';
-import { ProductsSubpage } from '../components/management/subpages/ProductsSubpage';
-import { CustomersSubpage } from '../components/management/subpages/CustomersSubpage';
-import { PromotionsSubpage } from '../components/management/subpages/PromotionsSubpage';
-import { StoreConfigSubpage } from '../components/management/subpages/StoreConfigSubpage';
-import { BrandingSubpage } from '../components/management/subpages/BrandingSubpage';
-import { SecuritySubpage } from '../components/management/subpages/SecuritySubpage';
-import { CmsLiveviewSubpage } from '../components/management/subpages/CmsLiveviewSubpage';
-import { MarqueeSubpage } from '../components/management/subpages/MarqueeSubpage';
-import { RevenueSubpage } from '../components/management/subpages/RevenueSubpage';
-import { ReviewsSubpage } from '../components/management/subpages/ReviewsSubpage';
+const OrdersSubpage = lazyRetry(() => import('../components/management/subpages/OrdersSubpage').then((m) => ({ default: m.OrdersSubpage })), 'admin-orders');
+const ProductsSubpage = lazyRetry(() => import('../components/management/subpages/ProductsSubpage').then((m) => ({ default: m.ProductsSubpage })), 'admin-products');
+const CustomersSubpage = lazyRetry(() => import('../components/management/subpages/CustomersSubpage').then((m) => ({ default: m.CustomersSubpage })), 'admin-customers');
+const PromotionsSubpage = lazyRetry(() => import('../components/management/subpages/PromotionsSubpage').then((m) => ({ default: m.PromotionsSubpage })), 'admin-promotions');
+const StoreConfigSubpage = lazyRetry(() => import('../components/management/subpages/StoreConfigSubpage').then((m) => ({ default: m.StoreConfigSubpage })), 'admin-store-config');
+const BrandingSubpage = lazyRetry(() => import('../components/management/subpages/BrandingSubpage').then((m) => ({ default: m.BrandingSubpage })), 'admin-branding');
+const SecuritySubpage = lazyRetry(() => import('../components/management/subpages/SecuritySubpage').then((m) => ({ default: m.SecuritySubpage })), 'admin-security');
+const CmsLiveviewSubpage = lazyRetry(() => import('../components/management/subpages/CmsLiveviewSubpage').then((m) => ({ default: m.CmsLiveviewSubpage })), 'admin-cms');
+const MarqueeSubpage = lazyRetry(() => import('../components/management/subpages/MarqueeSubpage').then((m) => ({ default: m.MarqueeSubpage })), 'admin-marquee');
+const RevenueSubpage = lazyRetry(() => import('../components/management/subpages/RevenueSubpage').then((m) => ({ default: m.RevenueSubpage })), 'admin-revenue');
+const ReviewsSubpage = lazyRetry(() => import('../components/management/subpages/ReviewsSubpage').then((m) => ({ default: m.ReviewsSubpage })), 'admin-reviews');
+const ComplianceModeSubpage = lazyRetry(() => import('../components/management/subpages/ComplianceModeSubpage').then((m) => ({ default: m.ComplianceModeSubpage })), 'admin-compliance');
 
 export const AdminPortal: React.FC = () => {
   const {
@@ -74,7 +77,7 @@ export const AdminPortal: React.FC = () => {
     saveGmailConfig,
     requestPinResetOtp,
     verifyPinResetOtp,
-    orders,
+    orders: rawOrders,
     updateOrderStatus,
     acceptOrderAndRequestDeposit,
     rejectOrder,
@@ -99,7 +102,7 @@ export const AdminPortal: React.FC = () => {
     updateArticles,
     settings,
     updateSettings,
-    customers,
+    customers: rawCustomers,
     addCustomerByAdmin,
     updateCustomerByAdmin,
     deleteCustomerByAdmin,
@@ -121,8 +124,31 @@ export const AdminPortal: React.FC = () => {
     clearStoreAnnouncement,
     activeBannerNotification,
     reviews,
+    isSessionLocked,
+    featureFlags,
     showToast
   } = useStore();
+
+  const orders = isSessionLocked
+    ? rawOrders.map((o) => ({
+        ...o,
+        senderName: '••••••',
+        senderPhone: '••••••••••',
+        recipientName: '••••••',
+        recipientPhone: '••••••••••',
+        recipientAddress: '••••••••••••'
+      }))
+    : rawOrders;
+  const customers = isSessionLocked
+    ? rawCustomers.map((c) => ({
+        ...c,
+        fullName: '••••••',
+        phone: '••••••••••',
+        email: '••••@••••',
+        address: '••••••••••••',
+        savedAddresses: []
+      }))
+    : rawCustomers;
 
   const pendingReviewsCount = (reviews || []).filter((r) => r.status === 'PENDING').length;
 
@@ -148,7 +174,7 @@ export const AdminPortal: React.FC = () => {
   // Tự động khôi phục vị trí cuộn khi người dùng bấm nút Back trình duyệt / vuốt màn hình điện thoại
   useEffect(() => {
     const handlePopState = (e: PopStateEvent) => {
-      const rawPath = window.location.pathname;
+      const rawPath = stripAppBase(window.location.pathname);
       const hash = window.location.hash;
       let targetTab = 'dashboard';
       const adminMatch = rawPath.match(/^\/admin(?:\/([a-zA-Z0-9_-]+))?/i);
@@ -204,12 +230,14 @@ export const AdminPortal: React.FC = () => {
     return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
   };
 
-  // KPIs
-  const totalRevenue = orders
+  // KPIs (Đồng nhất công thức Doanh Thu Hoàn Tất với OwnerPortal)
+  const completedOrders = orders.filter((o) => o.status === 'COMPLETED');
+  const completedCount = completedOrders.length;
+  const totalRevenue = completedOrders.reduce((sum, o) => sum + o.totalAmount, 0);
+  const expectedRevenue = orders
     .filter((o) => o.status !== 'CANCELLED')
     .reduce((sum, o) => sum + o.totalAmount, 0);
   const arrangingCount = orders.filter((o) => o.status === 'ARRANGING' || o.status === 'PENDING').length;
-  const completedCount = orders.filter((o) => o.status === 'COMPLETED').length;
   const pendingDepositOrders = (orders || []).filter(
     (o) => !o.isDepositPaid && (o.status === 'WAITING_DEPOSIT' || o.status === 'PENDING')
   ).length;
@@ -225,7 +253,37 @@ export const AdminPortal: React.FC = () => {
   }
 
   // 4 ACTION GROUPS CHUẨN HÓA THEO CẤU TRÚC VẬN HÀNH TIỆM HOA
+  const isCatalogue = featureFlags.isCatalogueMode;
   const adminActionGroups: ManagementActionGroup[] = [
+    {
+      groupId: 'compliance',
+      groupTitle: 'Chế Độ Web & Kho Mẫu',
+      groupIcon: <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />,
+      items: [
+        {
+          id: 'action-compliance',
+          title: 'Quản Lý Chế Độ Web',
+          description: isCatalogue
+            ? 'Đang bật chế độ Trưng bày giới thiệu. Mở khóa bằng PIN 2FA để chuyển đổi tính năng.'
+            : 'Đang bật chế độ Bán hàng (6 công tắc tùy chỉnh). Mở khóa bằng PIN 2FA để điều chỉnh.',
+          icon: <ShieldCheck className="w-5 h-5 text-emerald-600" />,
+          actionType: 'page',
+          actionLabel: 'Mở (PIN 2FA)',
+          badge: isCatalogue ? 'Trưng bày' : 'Bán hàng',
+          badgeColor: isCatalogue ? 'emerald' : 'purple',
+          onClick: () => navigateToTab('compliance')
+        },
+        {
+          id: 'action-products-catalog',
+          title: 'Kho Mẫu Hoa Trưng Bày',
+          description: 'Thêm, sửa, phân loại hình ảnh và thông tin mô tả các mẫu hoa.',
+          icon: <img src="/icons/icon-catalog-3d.png" alt="Sản phẩm" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          actionType: 'page',
+          actionLabel: 'Truy cập',
+          onClick: () => navigateToTab('products')
+        }
+      ]
+    },
     {
       groupId: 'operations',
       groupTitle: 'Vận Hành & Doanh Thu',
@@ -233,8 +291,8 @@ export const AdminPortal: React.FC = () => {
       items: [
         {
           id: 'action-pricing-modal',
-          title: 'Bảng giá dịch vụ',
-          description: 'Cập nhật loại hoa, giá bán công khai và quy cách hiển thị bảng giá.',
+          title: 'Điều chỉnh giá & Giảm giá',
+          description: 'Tăng/giảm giá bán đồng loạt toàn cửa hàng hoặc khôi phục giá gốc.',
           icon: <img src="/icons/icon-pricing-3d.png" alt="Bảng giá" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'modal',
           actionLabel: 'Mở popup',
@@ -278,8 +336,8 @@ export const AdminPortal: React.FC = () => {
         },
         {
           id: 'action-shipping-modal',
-          title: 'Cấu hình cước phí 4 bậc',
-          description: 'Thiết lập cước phí theo km (0-25km), ngưỡng freeship và cam kết hỏa tốc.',
+          title: 'Cấu hình cước phí theo km',
+          description: 'Thiết lập cước phí giao hoa (0–50km), ngưỡng freeship và cam kết hỏa tốc.',
           icon: <img src="/icons/icon-truck-3d.png" alt="Vận chuyển" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'modal',
           actionLabel: 'Mở popup',
@@ -303,9 +361,9 @@ export const AdminPortal: React.FC = () => {
         },
         {
           id: 'action-staff',
-          title: 'Tài khoản nhân viên',
-          description: 'Quản lý tài khoản cắm hoa, điều phối đơn và phân công trực tiệm.',
-          icon: <img src="/icons/icon-user-3d.png" alt="Nhân viên" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          title: 'Bảo mật & PIN quản trị',
+          description: 'Quản lý mật khẩu, mã PIN cấp 2, thiết bị tin cậy và nhật ký an ninh.',
+          icon: <img src="/icons/icon-user-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
           onClick: () => navigateToTab('security')
@@ -436,13 +494,53 @@ export const AdminPortal: React.FC = () => {
         <ManagementOverviewHero
           tag="Thông Tin Quản Trị"
           tagIcon={<img src="/icons/icon-shield-3d.png" alt="Bảo mật" className="w-3.5 h-3.5 object-contain" />}
-          statusBadge="Hệ thống vận hành ổn định"
-          stats={[
+          statusBadge={isCatalogue ? 'Chế độ Trưng bày' : 'Hệ thống vận hành ổn định'}
+          stats={isCatalogue || !featureFlags.canUseCart ? [
+            {
+              id: 'products',
+              title: 'Mẫu Hoa Trưng Bày',
+              value: products.length,
+              subtext: 'Mẫu hoa giới thiệu',
+              icon: <Gift className="w-3.5 h-3.5" />,
+              color: 'amber',
+              onClick: () => navigateToTab('products')
+            },
+            ...(featureFlags.canUseAccounts ? [{
+              id: 'customers',
+              title: 'Hội Viên Đã Đăng Ký',
+              value: customers.length,
+              subtext: 'Lưu Bộ sưu tập',
+              icon: <Users className="w-3.5 h-3.5" />,
+              color: 'sky' as const,
+              onClick: () => navigateToTab('customers')
+            }] : []),
+            {
+              id: 'cms',
+              title: 'Giao Diện Website',
+              value: 'Tùy chỉnh',
+              subtext: 'Nội dung & bảng tin chạy chữ',
+              icon: <LayoutTemplate className="w-3.5 h-3.5 text-emerald-700" />,
+              color: 'emerald',
+              onClick: () => navigateToTab('cms')
+            },
+            {
+              id: 'compliance',
+              title: 'Chế Độ Website',
+              value: 'Trưng bày',
+              subtext: 'Đang ẩn Giỏ hàng/Sale (PIN 2FA)',
+              icon: <ShieldCheck className="w-3.5 h-3.5 text-purple-700" />,
+              color: 'purple',
+              onClick: () => navigateToTab('compliance')
+            }
+          ] : [
             {
               id: 'revenue',
-              title: 'Doanh Thu Hoa',
+              title: 'Doanh Thu Hoàn Tất',
               value: formatPrice(totalRevenue),
-              subtext: `${completedCount} đơn hoàn thành`,
+              subtext:
+                expectedRevenue > totalRevenue
+                  ? `${completedCount} đơn xong • Dự kiến ${formatPrice(expectedRevenue)}`
+                  : `${completedCount} đơn hoàn thành`,
               icon: <TrendingUp className="w-3.5 h-3.5 text-purple-700" />,
               color: 'purple',
               onClick: () => navigateToTab('revenue')
@@ -499,12 +597,31 @@ export const AdminPortal: React.FC = () => {
           <ManagementFunctionalGrid
             title="Danh Mục Chức Năng Quản Trị Hệ Thống"
             subtitle="Phân nhóm quản trị chuẩn hóa theo quy trình vận hành tiệm hoa"
-            groups={adminActionGroups}
+            groups={adminActionGroups
+              .filter((g) => !isCatalogue || g.groupId !== 'operations')
+              .map((g) => ({
+                ...g,
+                items: g.items.filter((item) => {
+                  if (isCatalogue && item.id.includes('storage-manager')) return false;
+                  if (!featureFlags.canUseCart && (item.id.includes('orders') || item.id.includes('revenue') || item.id.includes('shipping') || item.id.includes('storage-manager') || item.id.includes('reviews'))) return false;
+                  if (!featureFlags.canUseFlashSale && item.id.includes('pricing')) return false;
+                  if (!featureFlags.canUseVouchers && item.id.includes('voucher')) return false;
+                  if (!featureFlags.canUseAccounts && item.id.includes('customers')) return false;
+                  if (!featureFlags.canUseAiAssistant && item.id.includes('mascot')) return false;
+                  return true;
+                })
+              }))
+              .filter((g) => g.items.length > 0)}
           />
         </div>
       )}
 
-      {activeTab === 'orders' && (
+      <Suspense fallback={<div className="py-16 text-center text-xs font-semibold text-slate-400">Đang tải khu vực quản trị...</div>}>
+      {activeTab === 'compliance' && (
+        <ComplianceModeSubpage onBackToDashboard={handleBackToDashboard} />
+      )}
+
+      {activeTab === 'orders' && (!isCatalogue && featureFlags.canUseCart) && (
         <OrdersSubpage
           orders={orders}
           onBackToDashboard={handleBackToDashboard}
@@ -536,13 +653,19 @@ export const AdminPortal: React.FC = () => {
             setEditingProduct(prod);
             setIsProductFormOpen(true);
           }}
-          onOpenBulkDiscount={() => setIsBulkDiscountOpen(true)}
+          onOpenBulkDiscount={() => {
+            if (!featureFlags.canUseFlashSale) {
+              showToast('Chức năng Giảm giá hàng loạt đang khóa ở Chế độ Trưng bày.', 'info');
+              return;
+            }
+            setIsBulkDiscountOpen(true);
+          }}
           deleteProduct={deleteProduct}
           formatPrice={formatPrice}
         />
       )}
 
-      {activeTab === 'revenue' && (
+      {activeTab === 'revenue' && (!isCatalogue && featureFlags.canUseCart) && (
         <RevenueSubpage
           orders={orders}
           customers={customers}
@@ -552,7 +675,7 @@ export const AdminPortal: React.FC = () => {
         />
       )}
 
-      {activeTab === 'customers' && (
+      {activeTab === 'customers' && featureFlags.canUseAccounts && (
         <CustomersSubpage
           customers={customers}
           onBackToDashboard={handleBackToDashboard}
@@ -585,7 +708,7 @@ export const AdminPortal: React.FC = () => {
         />
       )}
 
-      {activeTab === 'reviews' && (
+      {activeTab === 'reviews' && (!isCatalogue && featureFlags.canUseCart) && (
         <div className="space-y-4 animate-in fade-in duration-200">
           <div className="flex items-center justify-between">
             <button
@@ -602,7 +725,7 @@ export const AdminPortal: React.FC = () => {
         </div>
       )}
 
-      {activeTab === 'vouchers' && (
+      {(activeTab === 'vouchers' || activeTab === 'promotions') && (!isCatalogue && (featureFlags.canUseVouchers || featureFlags.canUseFlashSale)) && (
         <PromotionsSubpage
           promotions={promotions}
           onBackToDashboard={handleBackToDashboard}
@@ -687,6 +810,8 @@ export const AdminPortal: React.FC = () => {
           showToast={showToast}
         />
       )}
+
+      </Suspense>
 
       {/* 4. MODALS & POPUPS */}
       <SecurityModal

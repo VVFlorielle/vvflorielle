@@ -26,7 +26,7 @@ export const ShippingPolicyModal: React.FC<ShippingPolicyModalProps> = ({ onClos
           Chính Sách &amp; Bảng Giá Cước Giao Hoa Hỏa Tốc
         </h3>
         <p className="text-xs text-slate-500 max-w-md mx-auto">
-          Xuất phát từ Showroom <strong className="text-slate-700">{settings.address}</strong>
+          Xuất phát từ khu vực <strong className="text-slate-700">{settings.address}</strong>
         </p>
       </div>
 

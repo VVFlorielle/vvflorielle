@@ -15,7 +15,7 @@ import {
 import { getStoreStatus } from '../utils/storeStatus';
 
 export const FloatingContactWidget: React.FC = () => {
-  const { settings, contactChannels, showToast } = useStore();
+  const { settings, contactChannels, showToast, featureFlags } = useStore();
   const [storeStatus, setStoreStatus] = useState(() => getStoreStatus(settings));
 
   // Sync real-time store open/closed status every 30s
@@ -54,17 +54,17 @@ export const FloatingContactWidget: React.FC = () => {
   const [isDragging, setIsDragging] = useState(false);
   const isDraggingRef = useRef(false);
   const hasMovedRef = useRef(false);
+  const snappedEdgeRef = useRef<'left' | 'right'>('right');
   const dragStartRef = useRef({ mouseX: 0, mouseY: 0, initialX: 0, initialY: 0 });
   const lastToggleTimeRef = useRef(0);
 
-  // Keep widget inside viewport on window resize & snap to closest edge
+  // Keep widget inside viewport on window resize & preserve remembered edge (never jump left onto Flori)
   useEffect(() => {
     const handleResize = () => {
       setPos((prev) => {
-        const isLeftHalf = prev.x < window.innerWidth / 2;
         const margin = window.innerWidth >= 640 ? 24 : 16;
         return {
-          x: isLeftHalf ? margin : Math.max(margin, window.innerWidth - buttonSize - margin),
+          x: snappedEdgeRef.current === 'left' ? margin : Math.max(margin, window.innerWidth - buttonSize - margin),
           y: Math.max(75, Math.min(prev.y, window.innerHeight - buttonSize - 90)),
         };
       });
@@ -106,11 +106,12 @@ export const FloatingContactWidget: React.FC = () => {
       isDraggingRef.current = false;
       setIsDragging(false);
 
-      // Snap to closest edge (left or right)
+      // Snap to closest edge (left or right) & remember edge for future resizes
       if (hasMovedRef.current) {
         lastToggleTimeRef.current = Date.now();
         setPos((currentPos) => {
           const isLeftHalf = currentPos.x < window.innerWidth / 2;
+          snappedEdgeRef.current = isLeftHalf ? 'left' : 'right';
           const margin = window.innerWidth >= 640 ? 24 : 16;
           return {
             x: isLeftHalf ? margin : Math.max(margin, window.innerWidth - buttonSize - margin),
@@ -239,7 +240,7 @@ export const FloatingContactWidget: React.FC = () => {
                   </h3>
                   <p className="text-[11px] font-semibold text-emerald-700 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    Trực Hotline & Zalo 24/7 • Giao nhanh 15P
+                    {featureFlags.canUseCart ? 'Trực Hotline & Zalo 24/7 • Giao nhanh 15P' : 'Trực Hotline & Zalo Tư Vấn'}
                   </p>
                 </div>
               </div>
@@ -263,7 +264,9 @@ export const FloatingContactWidget: React.FC = () => {
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[12px] font-bold text-slate-900">Hotline Đặt Hoa</span>
+                      <span className="text-[12px] font-bold text-slate-900">
+                        {featureFlags.canUseCart ? 'Hotline Đặt Hoa' : 'Hotline Tư Vấn'}
+                      </span>
                       <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded-full bg-rose-200 text-rose-800">
                         24/7
                       </span>
@@ -305,7 +308,7 @@ export const FloatingContactWidget: React.FC = () => {
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-600 truncate">
-                      Gửi ảnh hoa thật chụp trước khi giao
+                      {featureFlags.canUseCart ? 'Gửi ảnh hoa thật chụp trước khi giao' : 'Tư vấn chọn mẫu & tone màu hoa'}
                     </p>
                   </div>
                 </div>
@@ -373,10 +376,12 @@ export const FloatingContactWidget: React.FC = () => {
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[12px] font-bold text-slate-900">Ghé Thăm Showroom</span>
+                      <span className="text-[12px] font-bold text-slate-900">
+                        {featureFlags.canUseCart ? 'Tiệm Hoa V&V Florielle' : 'Khu Vực Hà Nội'}
+                      </span>
                     </div>
                     <p className="text-[11px] text-slate-700 font-semibold truncate">
-                      {settings.address || '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội'}
+                      {featureFlags.canUseCart ? (settings.address || 'Quận Cầu Giấy, TP. Hà Nội') : 'Quận Cầu Giấy, TP. Hà Nội'}
                     </p>
                     <p className="text-[10px] text-slate-500 flex items-center gap-1 mt-0.5">
                       <Clock className="w-3 h-3 text-emerald-600" />
@@ -385,12 +390,12 @@ export const FloatingContactWidget: React.FC = () => {
                   </div>
                 </div>
                 <a
-                  href={`https://maps.google.com/?q=${encodeURIComponent(settings.address || '105 Doãn Kế Thiện Cầu Giấy Hà Nội')}`}
+                  href={featureFlags.canUseCart ? `https://maps.google.com/?q=${encodeURIComponent(settings.address || 'Quận Cầu Giấy, TP. Hà Nội')}` : 'https://maps.google.com/?q=Cau+Giay,+Ha+Noi'}
                   target="_blank"
                   rel="noreferrer"
                   className="px-2.5 py-1.5 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 text-[11px] font-extrabold flex items-center gap-1 shadow-sm transition-all shrink-0"
                 >
-                  <span>Chỉ đường</span>
+                  <span>{featureFlags.canUseCart ? 'Chỉ đường' : 'Bản đồ'}</span>
                 </a>
               </div>
             </div>

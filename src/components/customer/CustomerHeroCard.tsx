@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CustomerUser, SavedAddress } from '../../types';
 import { maskPhone, maskEmail } from '../../utils/formatters';
+import { useStore } from '../../context/StoreContext';
 import {
   User,
   Award,
@@ -16,7 +17,8 @@ import {
   Edit2,
   Cake,
   Eye,
-  EyeOff
+  EyeOff,
+  Heart
 } from 'lucide-react';
 
 interface CustomerHeroCardProps {
@@ -27,8 +29,8 @@ interface CustomerHeroCardProps {
   onOpenChangePass: () => void;
   onStartOtpVerification: () => void;
   onOpenChangeIdentity: (mode: 'phone' | 'email') => void;
-  onSwitchTab: (tab: 'orders' | 'rewards' | 'privacy') => void;
-  activeTab: 'orders' | 'rewards' | 'privacy';
+  onSwitchTab: (tab: 'orders' | 'collection' | 'rewards' | 'privacy') => void;
+  activeTab: 'orders' | 'collection' | 'rewards' | 'privacy';
 }
 
 export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
@@ -42,6 +44,8 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
   onSwitchTab,
   activeTab
 }) => {
+  const { settings, featureFlags, savedCollectionProducts } = useStore();
+  const pointValueVnd = Math.max(1, settings?.pointValueVnd || 1000);
   const [showFullContact, setShowFullContact] = useState(false);
 
   const formatPrice = (price: number) => {
@@ -81,7 +85,7 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
                 {customer.isVerified ? (
                   <span className="text-[11px] font-bold text-emerald-700 bg-white/90 px-2 py-0.5 rounded-full flex items-center gap-1 border border-emerald-200 shadow-xs">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Hội viên 100% Điểm</span>
+                    <span>Đã xác thực</span>
                   </span>
                 ) : (
                   <button
@@ -90,7 +94,7 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
                     title="Xác thực OTP số điện thoại để mở khóa 100% quyền lợi tích điểm"
                   >
                     <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
-                    <span>Xác thực OTP (Nhận 100% điểm)</span>
+                    <span>Xác thực OTP</span>
                   </button>
                 )}
               </div>
@@ -161,7 +165,7 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
               className="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-700 hover:text-emerald-800 text-xs font-semibold border border-slate-200/80 shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <MapPin className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Sổ Địa Chỉ ({customer.savedAddresses?.length || 0}/4)</span>
+              <span>Sổ Địa Chỉ ({customer.savedAddresses?.length || 0}/5)</span>
             </button>
 
             <button
@@ -174,47 +178,103 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
           </div>
         </div>
 
-        {/* Column B: Loyalty Points & Total Spent (5 cols) */}
+        {/* Column B: Loyalty Points & Total Spent OR Showcase Collection Summary (5 cols) */}
         <div className="lg:col-span-5 bg-white/80 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-emerald-200/70 shadow-xs flex flex-col justify-between gap-4">
-          <div className="grid grid-cols-2 gap-3 divide-x divide-slate-100">
-            <div className="pr-2">
-              <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                <span>Điểm Thưởng Tích Luỹ</span>
+          {featureFlags.canUseCart || featureFlags.canUseVouchers ? (
+            <div className="grid grid-cols-2 gap-3 divide-x divide-slate-100">
+              <div className="pr-2">
+                <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                  <span>Điểm Thưởng Tích Luỹ</span>
+                </div>
+                <div className="text-2xl sm:text-3xl font-black text-emerald-700 tracking-tight">
+                  {customer.points.toLocaleString('vi-VN')}
+                  <span className="text-xs font-bold text-slate-500 ml-1">điểm</span>
+                </div>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  1 điểm = {new Intl.NumberFormat('vi-VN').format(pointValueVnd)}₫
+                </p>
               </div>
-              <div className="text-2xl sm:text-3xl font-black text-emerald-700 tracking-tight">
-                {customer.points.toLocaleString('vi-VN')}
-                <span className="text-xs font-bold text-slate-500 ml-1">điểm</span>
-              </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">100 điểm = 10.000₫</p>
-            </div>
 
-            <div className="pl-3">
-              <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
-                <Award className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Tổng Chi Tiêu Hoa</span>
+              <div className="pl-3">
+                <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
+                  <Award className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Tổng Chi Tiêu Hoa</span>
+                </div>
+                <div className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                  {formatPrice(customer.totalSpent)}
+                </div>
+                <p className="text-[11px] text-emerald-700 font-medium mt-0.5">
+                  Hạng hiện tại: {customer.tier}
+                </p>
               </div>
-              <div className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                {formatPrice(customer.totalSpent)}
-              </div>
-              <p className="text-[11px] text-emerald-700 font-medium mt-0.5">
-                Hạng hiện tại: {customer.tier}
-              </p>
             </div>
-          </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-3 divide-x divide-slate-100">
+              <div className="pr-2">
+                <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
+                  <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
+                  <span>Bộ Sưu Tập Đã Lưu</span>
+                </div>
+                <div className="text-2xl sm:text-3xl font-black text-rose-600 tracking-tight">
+                  {savedCollectionProducts.length}
+                  <span className="text-xs font-bold text-slate-500 ml-1">mẫu</span>
+                </div>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  Lưu riêng trong tài khoản
+                </p>
+              </div>
+
+              <div className="pl-3">
+                <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
+                  <Award className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Hồ Sơ Hội Viên</span>
+                </div>
+                <div className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                  {customer.tier}
+                </div>
+                <p className="text-[11px] text-emerald-700 font-medium mt-0.5">
+                  {customer.isVerified ? 'Đã xác thực OTP' : 'Tài khoản thành viên'}
+                </p>
+              </div>
+            </div>
+          )}
 
           <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-            <span className="text-[11px] text-slate-500">Đổi voucher hoa & ship từ 10.000₫ đến 1.000.000₫</span>
-            <button
-              onClick={() => onSwitchTab('rewards')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                activeTab === 'rewards'
-                  ? 'bg-emerald-700 text-white shadow-sm'
-                  : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
-              }`}
-            >
-              Đổi Mã Ngay →
-            </button>
+            {featureFlags.canUseVouchers ? (
+              <>
+                <span className="text-[11px] text-slate-500">Đổi voucher hoa &amp; ship từ 10.000₫ đến 1.000.000₫</span>
+                <button
+                  onClick={() => onSwitchTab('rewards')}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                    activeTab === 'rewards'
+                      ? 'bg-emerald-700 text-white shadow-sm'
+                      : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                  }`}
+                >
+                  Đổi Mã Ngay →
+                </button>
+              </>
+            ) : (
+              <>
+                <span className="text-[11px] text-slate-500 flex items-center gap-1">
+                  <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
+                  <span>Đã lưu <strong>{savedCollectionProducts.length}</strong> mẫu hoa vào Bộ sưu tập</span>
+                </span>
+                {featureFlags.canUseCollection && (
+                  <button
+                    onClick={() => onSwitchTab('collection')}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      activeTab === 'collection'
+                        ? 'bg-rose-600 text-white shadow-sm'
+                        : 'bg-rose-50 text-rose-700 hover:bg-rose-100'
+                    }`}
+                  >
+                    Xem Bộ Sưu Tập →
+                  </button>
+                )}
+              </>
+            )}
           </div>
         </div>
       </div>

@@ -19,7 +19,8 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
-  const { settings, setSelectedCategory, setCurrentView } = useStore();
+  const { settings, setSelectedCategory, setCurrentView, featureFlags } = useStore();
+  const zaloHref = `https://zalo.me/${(settings.hotline || '').replace(/[^0-9]/g, '')}`;
 
   return (
     <footer className="mt-4 pb-24 md:pb-10 text-slate-600 select-none">
@@ -39,10 +40,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               </div>
               <div className="min-w-0">
                 <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
-                  Giao Hoả Tốc 15P
+                  {featureFlags.canUseCart ? 'Giao Hoả Tốc 15P' : 'Khu Vực Hà Nội'}
                 </h4>
                 <p className="text-[8.5px] min-[375px]:text-[9.5px] sm:text-xs text-slate-500 mt-0.5 truncate leading-relaxed">
-                  15P nội &amp; 60P ngoại thành HN.
+                  {featureFlags.canUseCart ? '15P nội & 60P ngoại thành HN.' : 'Quận Cầu Giấy, TP. Hà Nội.'}
                 </p>
               </div>
             </div>
@@ -60,7 +61,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                   Hoa Tuyển Chọn Cao Cấp
                 </h4>
                 <p className="text-[8.5px] min-[375px]:text-[9.5px] sm:text-xs text-slate-500 mt-0.5 truncate leading-relaxed">
-                  Hoa tươi, sáp &amp; lụa đổi trả 2h.
+                  {featureFlags.canUseCart ? 'Hoa tươi, sáp & lụa đổi trả 2h.' : 'Hoa tươi, sáp thơm & lụa cao cấp.'}
                 </p>
               </div>
             </div>
@@ -83,7 +84,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               </div>
             </div>
 
-            {/* Card 4: Voucher Chào Mừng 30K */}
+            {/* Card 4: Chế độ Bán hàng = Voucher 30K | Chế độ Trưng bày = Bộ sưu tập mẫu hoa */}
+            {featureFlags.canUseVouchers ? (
             <div
               onClick={() => onOpenPopup && onOpenPopup('voucher')}
               className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/70 hover:bg-white/90 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
@@ -100,6 +102,31 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 </p>
               </div>
             </div>
+            ) : (
+            <div
+              onClick={() => {
+                if (featureFlags.canUseAccounts) {
+                  setCurrentView('customer');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (onOpenPopup) {
+                  onOpenPopup('guarantee');
+                }
+              }}
+              className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/70 hover:bg-white/90 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
+            >
+              <div className="w-6 h-6 min-[375px]:w-7 min-[375px]:h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-rose-50/90 text-rose-700 flex items-center justify-center shrink-0 border border-rose-200/80 shadow-2xs">
+                <img src="/icons/icon-heart-3d.png" alt="Bộ sưu tập" className="w-4 h-4 sm:w-6 sm:h-6 object-contain drop-shadow-xs" />
+              </div>
+              <div className="min-w-0">
+                <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
+                  Bộ Sưu Tập Riêng
+                </h4>
+                <p className="text-[8.5px] min-[375px]:text-[9.5px] sm:text-xs text-slate-500 mt-0.5 truncate leading-relaxed">
+                  Lưu mẫu hoa vào tài khoản.
+                </p>
+              </div>
+            </div>
+            )}
           </div>
 
           {/* 2. THREE CONTENT CARDS: Giữ nguyên cấu trúc 3 cột như desktop, thu nhỏ gọn gàng chuẩn Phototiinlove */}
@@ -124,10 +151,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 <div
                   onClick={() => setCurrentView('contact')}
                   className="flex items-center gap-1 cursor-pointer hover:text-emerald-700 transition-colors truncate"
-                  title={settings.address}
+                  title={featureFlags.canUseCart ? settings.address : 'Quận Cầu Giấy, TP. Hà Nội'}
                 >
                   <MapPin className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-emerald-600 shrink-0" />
-                  <span className="truncate">{settings.address || '105 Doãn Kế Thiện, CG'}</span>
+                  <span className="truncate">
+                    {featureFlags.canUseCart ? (settings.address || 'Quận Cầu Giấy, TP. Hà Nội') : 'Quận Cầu Giấy, TP. Hà Nội'}
+                  </span>
                 </div>
                 <div className="flex items-center gap-1 truncate">
                   <PhoneCall className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-emerald-600 shrink-0" />
@@ -207,7 +236,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               </div>
             </div>
 
-            {/* Card 3: Khung Thông Tin Thanh Toán Quét QR */}
+            {/* Card 3: Chế độ Bán hàng = Quét VietQR | Chế độ Trưng bày = Thời gian mở cửa & Tư vấn */}
+            {featureFlags.canUseCart ? (
             <div className="rounded-xl sm:rounded-2xl bg-white/60 hover:bg-white/75 backdrop-blur-md border border-white/80 p-2 sm:p-5 shadow-2xs space-y-1.5 sm:space-y-3 transition-colors flex flex-col justify-between">
               <div>
                 <div className="font-bold text-[10px] min-[375px]:text-[11.5px] sm:text-sm text-slate-900 flex items-center justify-between gap-1">
@@ -252,6 +282,52 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 </button>
               </div>
             </div>
+            ) : (
+            <div className="rounded-xl sm:rounded-2xl bg-white/60 hover:bg-white/75 backdrop-blur-md border border-white/80 p-2 sm:p-5 shadow-2xs space-y-1.5 sm:space-y-3 transition-colors flex flex-col justify-between">
+              <div>
+                <div className="font-bold text-[10px] min-[375px]:text-[11.5px] sm:text-sm text-slate-900 flex items-center justify-between gap-1">
+                  <span className="flex items-center gap-1 truncate">
+                    <Clock className="w-3 h-3 sm:w-4 sm:h-4 text-emerald-600 shrink-0" />
+                    <span className="truncate">Thông Tin &amp; Tư Vấn</span>
+                  </span>
+                  <span className="text-[7.5px] min-[375px]:text-[8.5px] sm:text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1 sm:px-1.5 py-0.5 rounded-full shrink-0">
+                    Giới thiệu
+                  </span>
+                </div>
+                <div className="space-y-1 sm:space-y-1.5 text-[8px] min-[375px]:text-[9px] sm:text-xs mt-1 sm:mt-2">
+                  <div className="truncate">
+                    Giờ mở cửa: <strong className="text-slate-800">{settings.openingHours || '07:30 - 22:00'}</strong>
+                  </div>
+                  <div className="truncate">
+                    Hotline / Zalo: <strong className="text-emerald-700 font-mono font-bold">{settings.hotline}</strong>
+                  </div>
+                  <div className="truncate text-slate-500">
+                    Xem mẫu &amp; lưu vào Bộ sưu tập cá nhân
+                  </div>
+                </div>
+              </div>
+
+              <div className="text-[7.5px] min-[375px]:text-[8.5px] sm:text-[11px] text-slate-500 pt-1 border-t border-slate-100/80 flex flex-col gap-1">
+                <a
+                  href={zaloHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-left text-[7.5px] min-[375px]:text-[8.5px] sm:text-[10.5px] text-sky-700 hover:text-sky-900 font-bold flex items-center gap-1 hover:underline transition-colors"
+                >
+                  <PhoneCall className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" />
+                  <span className="truncate">Liên hệ tư vấn qua Zalo ↗</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => onOpenPopup && onOpenPopup('policy')}
+                  className="text-left text-[7.5px] min-[375px]:text-[8.5px] sm:text-[10.5px] text-emerald-700 hover:text-emerald-900 font-bold flex items-center gap-1 cursor-pointer hover:underline transition-colors"
+                >
+                  <FileText className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" />
+                  <span className="truncate">Chính sách bảo mật NĐ 13 ↗</span>
+                </button>
+              </div>
+            </div>
+            )}
           </div>
 
           {/* 3. BOTTOM COPYRIGHT & POLICIES */}
@@ -261,10 +337,27 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 © {new Date().getFullYear()} {settings.name}. All rights reserved.
               </div>
               <span className="hidden sm:inline">•</span>
-              <div className="flex items-center gap-2 text-[8px] min-[375px]:text-[9px] sm:text-[11px] text-slate-500 font-medium shrink-0">
+              <div className="flex items-center flex-wrap gap-2 text-[8px] min-[375px]:text-[9px] sm:text-[11px] text-slate-500 font-medium shrink-0">
                 <span>Boutique Florist</span>
                 <span>•</span>
                 <span>Hoa Tươi • Hoa Sáp • Hoa Lụa</span>
+                {settings.businessOwnerInfo && (
+                  <>
+                    <span>•</span>
+                    <span className="text-slate-600 font-semibold">{settings.businessOwnerInfo}</span>
+                  </>
+                )}
+                {!featureFlags.isCatalogueMode && settings.bctVerifiedBadgeUrl && (
+                  <a
+                    href={settings.bctVerifiedBadgeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-600 text-white text-[9px] font-bold shadow-xs hover:bg-sky-700 transition-colors"
+                  >
+                    <ShieldCheck className="w-3 h-3" />
+                    <span>Đã Thông Báo Bộ Công Thương</span>
+                  </a>
+                )}
               </div>
             </div>
 
@@ -275,23 +368,27 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 onClick={() => onOpenPopup && onOpenPopup('policy')}
                 className="hover:text-emerald-700 hover:underline cursor-pointer transition-colors"
               >
-                Chính sách bảo mật và chính sách mua hàng
+                {featureFlags.canUseCart ? 'Chính sách bảo mật và chính sách mua hàng' : 'Chính sách bảo mật thông tin'}
               </button>
-              <span className="text-slate-300">•</span>
-              <button
-                type="button"
-                onClick={() => onOpenPopup && onOpenPopup('shipping')}
-                className="hover:text-emerald-700 hover:underline cursor-pointer transition-colors"
-              >
-                Chính sách giao hàng
-              </button>
+              {featureFlags.canUseCart && (
+                <>
+                  <span className="text-slate-300">•</span>
+                  <button
+                    type="button"
+                    onClick={() => onOpenPopup && onOpenPopup('shipping')}
+                    className="hover:text-emerald-700 hover:underline cursor-pointer transition-colors"
+                  >
+                    Chính sách giao hàng
+                  </button>
+                </>
+              )}
               <span className="text-slate-300">•</span>
               <button
                 type="button"
                 onClick={() => onOpenPopup && onOpenPopup('guarantee')}
                 className="hover:text-emerald-700 hover:underline cursor-pointer transition-colors"
               >
-                Bảo hành hoa tươi 2H
+                {featureFlags.canUseCart ? 'Bảo hành hoa tươi 2H' : 'Cam kết chất lượng mẫu hoa'}
               </button>
             </div>
           </div>

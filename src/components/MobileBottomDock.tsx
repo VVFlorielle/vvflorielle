@@ -24,7 +24,8 @@ import {
   X,
   Settings,
   ScanLine,
-  QrCode
+  QrCode,
+  Heart
 } from 'lucide-react';
 import { PopupType } from './InfoPopups';
 import { CategoryId } from '../types';
@@ -53,6 +54,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
     customer,
     isAdmin,
     activeAdminUser,
+    setActiveAdminTab,
     isAuthModalOpen,
     setIsAuthModalOpen,
     setAuthModalMode,
@@ -60,10 +62,12 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
     navigateToCatalog,
     categories,
     settings,
+    featureFlags,
   } = useStore();
 
   const totalCartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
-  const isLoggedIn = Boolean(customer || isAdmin);
+  const isLoggedIn = Boolean((customer && featureFlags.canUseAccounts) || isAdmin);
+  const zaloHref = `https://zalo.me/${(settings.hotline || '').replace(/[^0-9]/g, '')}`;
 
   // Unfurl Dock 1 expanded state (when logged in)
   const [isExpanded, setIsExpanded] = useState(false);
@@ -92,7 +96,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
     if (autoCollapseTimer.current) clearTimeout(autoCollapseTimer.current);
     autoCollapseTimer.current = setTimeout(() => {
       setIsExpanded(false);
-    }, 20000); // 20s auto collapse
+    }, 7500); // 7.5s auto collapse
   }, []);
 
   // Auto-collapse Unfurl Dock when scrolling
@@ -104,9 +108,10 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
     resetAutoCollapse();
     let lastY = window.scrollY;
     const handleScroll = () => {
-      if (Math.abs(window.scrollY - lastY) > 20) {
+      if (Math.abs(window.scrollY - lastY) > 6) {
         setIsExpanded(false);
       }
+      lastY = window.scrollY;
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
@@ -184,6 +189,23 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
     }
   };
 
+  const handleOpenSearch = () => {
+    handleUserInteract();
+    setIsCategorySheetOpen(false);
+    setIsUtilityMenuOpen(false);
+    window.dispatchEvent(new CustomEvent('vv-open-header-search'));
+  };
+
+  const handleAdminQuickManage = () => {
+    handleUserInteract();
+    setIsCategorySheetOpen(false);
+    setIsUtilityMenuOpen(false);
+    const targetAdminView = (activeAdminUser === 'vvflorielle' || activeAdminUser === 'chuquan') ? 'owner' : 'admin';
+    setActiveAdminTab('products');
+    setCurrentView(targetAdminView);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleOrdersClick = () => {
     handleUserInteract();
     setIsCategorySheetOpen(false);
@@ -192,6 +214,18 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
       const targetAdminView = (activeAdminUser === 'vvflorielle' || activeAdminUser === 'chuquan') ? 'owner' : 'admin';
       setCurrentView(targetAdminView);
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (!featureFlags.canUseCart) {
+      if (customer && featureFlags.canUseAccounts) {
+        try {
+          window.sessionStorage.setItem('vv_customer_target_tab', 'collection');
+        } catch {}
+        setCurrentView('customer');
+        window.dispatchEvent(new CustomEvent('vv-open-customer-collection'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        setCurrentView('contact');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     } else if (customer) {
       setCurrentView('customer');
       setTimeout(() => {
@@ -229,9 +263,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
           ================================================================ */}
       {isLoggedIn && (
         <div
-          className={`fixed left-[calc(14px+env(safe-area-inset-left,0px))] bottom-[calc(76px+env(safe-area-inset-bottom,0px))] z-[9991] md:hidden flex items-center pointer-events-auto transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            hidden ? 'translate-y-[120px] opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
-          }`}
+          className="fixed left-[calc(14px+env(safe-area-inset-left,0px))] bottom-[calc(76px+env(safe-area-inset-bottom,0px))] z-[9991] md:hidden flex items-center pointer-events-auto transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
           onTouchStart={resetAutoCollapse}
           onMouseEnter={resetAutoCollapse}
         >
@@ -319,6 +351,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   <span className="text-[10.5px] font-bold">Liên Hệ</span>
                 </button>
 
+                {featureFlags.canUseVouchers && (
                 <button
                   type="button"
                   className="h-8 px-2.5 rounded-full hover:bg-white/70 text-slate-800 transition-colors shrink-0 cursor-pointer active:scale-95 flex items-center gap-1"
@@ -331,6 +364,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   <img src="/icons/icon-gift-3d.png" alt="Ưu đãi" className="w-4 h-4 object-contain shrink-0" />
                   <span className="text-[10.5px] font-bold">Ưu Đãi</span>
                 </button>
+                )}
               </nav>
             </div>
           </div>
@@ -415,7 +449,11 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 <div
                   onClick={() => {
                     setIsCategorySheetOpen(false);
-                    if (onOpenPopup) onOpenPopup('custom-design');
+                    if (!featureFlags.canUseCart) {
+                      window.open(zaloHref, '_blank');
+                    } else if (onOpenPopup) {
+                      onOpenPopup('custom-design');
+                    }
                   }}
                   className="p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-100 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
                 >
@@ -423,12 +461,17 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                     <Palette className="w-4 h-4 text-rose-600 shrink-0" />
                     <div>
                       <div className="text-xs font-bold text-slate-800">Hoa Thiết Kế Riêng Theo Yêu Cầu</div>
-                      <div className="text-[10px] text-slate-400">Gửi ảnh mẫu, chọn ngân sách &amp; duyệt mẫu</div>
+                      <div className="text-[10px] text-slate-400">
+                        {featureFlags.canUseCart ? 'Gửi ảnh mẫu, chọn ngân sách & duyệt mẫu' : 'Nhắn Zalo trực tiếp để Florist tư vấn chi tiết'}
+                      </div>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-700 shrink-0">Mở mẫu →</span>
+                  <span className="text-[10px] font-bold text-emerald-700 shrink-0">
+                    {featureFlags.canUseCart ? 'Mở mẫu →' : 'Nhắn Zalo →'}
+                  </span>
                 </div>
 
+                {featureFlags.canUseCart && (
                 <div
                   onClick={() => {
                     setIsCategorySheetOpen(false);
@@ -445,6 +488,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   </div>
                   <span className="text-[10px] font-bold text-sky-700 shrink-0">Giá ship →</span>
                 </div>
+                )}
 
                 <div
                   onClick={() => {
@@ -456,8 +500,8 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
                     <div>
-                      <div className="text-xs font-bold text-slate-800">Hoa Cưới &amp; Sự Kiện Doanh Nghiệp</div>
-                      <div className="text-[10px] text-slate-400">Hoa cô dâu, trang trí xe hoa, hội nghị &amp; xuất VAT</div>
+                      <div className="text-xs font-bold text-slate-800">Hoa Cưới &amp; Sự Kiện</div>
+                      <div className="text-[10px] text-slate-400">Hoa cô dâu, trang trí tiệc &amp; hoa chúc mừng</div>
                     </div>
                   </div>
                   <span className="text-[10px] font-bold text-amber-700 shrink-0">Chi tiết →</span>
@@ -551,7 +595,9 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   <PhoneCall className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <div className="font-bold text-xs text-slate-900">Liên Hệ &amp; Bản Đồ Chỉ Đường</div>
+                  <div className="font-bold text-xs text-slate-900">
+                    {featureFlags.canUseCart ? 'Thông Tin Liên Hệ & Tiệm' : 'Thông Tin Liên Hệ'}
+                  </div>
                   <div className="text-[10px] text-slate-500">Hotline: {settings.hotline} • Mở cửa 06:30 - 21:30</div>
                 </div>
               </div>
@@ -559,6 +605,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
             </div>
 
             {/* 4. Tra Cứu Đơn Hàng & VietQR */}
+            {featureFlags.canUseCart && (
             <div
               onClick={() => {
                 setIsUtilityMenuOpen(false);
@@ -577,6 +624,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               </div>
               <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
             </div>
+            )}
 
             {/* 5. Cài Đặt & Tải App APK */}
             <div
@@ -642,25 +690,36 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Mẫu Hoa</span>
             </button>
 
-            {/* 3. NÚT FAB TRUNG TÂM NỔI LÊN (THEO VAI TRÒ KHÁCH / QUẢN TRỊ) */}
+            {/* 3. NÚT FAB TRUNG TÂM NỔI LÊN (THEO VAI TRÒ & CHẾ ĐỘ WEB) */}
             <div className="min-w-0 flex-1 flex justify-center items-center h-full">
               {isAdmin ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleUserInteract();
-                    if (onOpenQrScanner) {
-                      onOpenQrScanner();
-                    } else {
-                      handleOrdersClick();
-                    }
-                  }}
-                  className="w-13 h-13 sm:w-14 sm:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-emerald-600 via-teal-600 to-emerald-700 hover:from-teal-600 hover:to-emerald-600 text-white border-2 border-white shadow-[0_8px_20px_rgba(5,150,105,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
-                  title="Quét mã QR đơn hàng (Camera thực tế)"
-                >
-                  <ScanLine className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
-                </button>
-              ) : (
+                featureFlags.canUseCart ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleUserInteract();
+                      if (onOpenQrScanner) {
+                        onOpenQrScanner();
+                      } else {
+                        handleOrdersClick();
+                      }
+                    }}
+                    className="w-13 h-13 md:w-14 md:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-emerald-600 via-teal-600 to-emerald-700 hover:from-teal-600 hover:to-emerald-600 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_20px_rgba(5,150,105,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] md:shadow-[0_0_0_4px_rgba(255,255,255,0.95),0_8px_20px_rgba(5,150,105,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
+                    title="Quét mã QR đơn hàng (Camera thực tế)"
+                  >
+                    <ScanLine className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleAdminQuickManage}
+                    className="w-13 h-13 md:w-14 md:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-emerald-600 via-teal-600 to-emerald-700 hover:from-teal-600 hover:to-emerald-600 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_20px_rgba(5,150,105,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
+                    title="Mở nhanh Quản lý Mẫu Hoa"
+                  >
+                    <Store className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
+                  </button>
+                )
+              ) : featureFlags.canUseCart ? (
                 <button
                   type="button"
                   onClick={() => {
@@ -671,15 +730,24 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                       handleOrdersClick();
                     }
                   }}
-                  className="w-13 h-13 sm:w-14 sm:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-emerald-600 via-teal-600 to-emerald-700 hover:from-teal-600 hover:to-emerald-600 text-white border-2 border-white shadow-[0_8px_20px_rgba(5,150,105,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
+                  className="w-13 h-13 md:w-14 md:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-emerald-600 via-teal-600 to-emerald-700 hover:from-teal-600 hover:to-emerald-600 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_20px_rgba(5,150,105,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] md:shadow-[0_0_0_4px_rgba(255,255,255,0.95),0_8px_20px_rgba(5,150,105,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
                   title="Mã nhận đơn & Tích điểm QR"
                 >
                   <QrCode className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
                 </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleOpenSearch}
+                  className="w-13 h-13 md:w-14 md:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-emerald-600 via-teal-600 to-emerald-700 hover:from-teal-600 hover:to-emerald-600 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_20px_rgba(5,150,105,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
+                  title="Tìm kiếm mẫu hoa"
+                >
+                  <Search className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
+                </button>
               )}
             </div>
 
-            {/* 4. Đơn hàng */}
+            {/* 4. Đơn hàng / Bộ sưu tập */}
             <button
               type="button"
               onClick={handleOrdersClick}
@@ -688,10 +756,21 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   ? 'bg-white/75 backdrop-blur-md border border-white/90 shadow-[0_2px_8px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] text-emerald-950 font-extrabold'
                   : 'text-slate-600 hover:text-emerald-800'
               }`}
-              title="Quản lý & Theo dõi đơn hàng"
+              title={featureFlags.canUseCart || isAdmin ? 'Quản lý & Theo dõi đơn hàng' : 'Xem Bộ sưu tập mẫu đã lưu'}
             >
-              <img src="/icons/icon-orders-3d.png" alt="Đơn hàng" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
-              <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Đơn Hàng</span>
+              {!isAdmin && !featureFlags.canUseCart && featureFlags.canUseCollection ? (
+                <>
+                  <Heart className="w-5.5 h-5.5 text-rose-500 fill-rose-500 mb-0.5 shrink-0" />
+                  <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Bộ Sưu Tập</span>
+                </>
+              ) : (
+                <>
+                  <img src="/icons/icon-orders-3d.png" alt="Đơn hàng" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                  <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">
+                    {isAdmin && !featureFlags.canUseCart ? 'Quản Lý' : 'Đơn Hàng'}
+                  </span>
+                </>
+              )}
             </button>
 
             {/* 5. Tài khoản / Quản trị */}
@@ -771,8 +850,9 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Mẫu Hoa</span>
             </button>
 
-            {/* 3. NÚT TRA CỨU ĐƠN HÀNG FAB TRUNG TÂM NỔI LÊN (GUEST) */}
+            {/* 3. NÚT TRUNG TÂM NỔI LÊN (GUEST: Tra cứu đơn khi mở Giỏ hàng / Tìm kiếm khi Trưng bày) */}
             <div className="min-w-0 flex-1 flex justify-center items-center h-full">
+              {featureFlags.canUseCart ? (
               <button
                 type="button"
                 onClick={() => {
@@ -785,11 +865,21 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                     handleOrderLookupClick();
                   }
                 }}
-                className="w-13 h-13 sm:w-14 sm:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-amber-500 via-orange-500 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white border-2 border-white shadow-[0_8px_20px_rgba(249,115,22,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
+                className="w-13 h-13 md:w-14 md:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-amber-500 via-orange-500 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_20px_rgba(249,115,22,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] md:shadow-[0_0_0_4px_rgba(255,255,255,0.95),0_8px_20px_rgba(249,115,22,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
                 title="Tra cứu tiến độ đơn hàng (Theo SĐT hoặc Mã 6 số)"
               >
                 <PackageCheck className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
               </button>
+              ) : (
+              <button
+                type="button"
+                onClick={handleOpenSearch}
+                className="w-13 h-13 md:w-14 md:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-emerald-600 via-teal-600 to-emerald-700 hover:from-teal-600 hover:to-emerald-600 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_20px_rgba(5,150,105,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
+                title="Tìm kiếm mẫu hoa"
+              >
+                <Search className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
+              </button>
+              )}
             </div>
 
             {/* 4. Tiện ích (Giới thiệu, Cẩm nang, Liên hệ, Tra cứu) */}
@@ -811,7 +901,8 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Tiện Ích</span>
             </button>
 
-            {/* 5. Đăng nhập */}
+            {/* 5. Đăng nhập (chỉ hiện khi bật hệ thống tài khoản, nếu tắt đổi thành Liên hệ) */}
+            {featureFlags.canUseAccounts ? (
             <button
               type="button"
               onClick={() => {
@@ -831,6 +922,27 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               <img src="/icons/icon-user-3d.png" alt="Đăng nhập" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Đăng Nhập</span>
             </button>
+            ) : (
+            <button
+              type="button"
+              onClick={() => {
+                handleUserInteract();
+                setIsCategorySheetOpen(false);
+                setIsUtilityMenuOpen(false);
+                setCurrentView('contact');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`min-w-0 flex-1 flex flex-col items-center justify-center h-[48px] py-0.5 px-0.5 rounded-2xl transition-all active:scale-95 cursor-pointer ${
+                currentView === 'contact'
+                  ? 'bg-white/75 backdrop-blur-md border border-white/90 shadow-[0_2px_8px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] text-emerald-950 font-extrabold'
+                  : 'text-slate-600 hover:text-emerald-800'
+              }`}
+              title="Liên hệ tiệm hoa"
+            >
+              <PhoneCall className="w-5.5 h-5.5 text-emerald-700 mb-0.5 shrink-0" />
+              <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Liên Hệ</span>
+            </button>
+            )}
           </>
         )}
       </nav>

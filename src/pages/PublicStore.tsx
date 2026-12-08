@@ -1,13 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense } from 'react';
 import { useStore } from '../context/StoreContext';
 import { HeroBannerSection } from '../components/storefront/HeroBannerSection';
 import { CategoryVisualGrid } from '../components/storefront/CategoryVisualGrid';
 import { CategoryPillFilters } from '../components/storefront/CategoryPillFilters';
 import { ProductsDisplayGrid } from '../components/storefront/ProductsDisplayGrid';
 import { PromotionsTickerSection } from '../components/storefront/PromotionsTickerSection';
-import { CustomerReviewsSection } from '../components/storefront/CustomerReviewsSection';
 import { FloralBlogSection } from '../components/storefront/FloralBlogSection';
 import { StoreCommitmentSection } from '../components/storefront/StoreCommitmentSection';
+import { lazyRetry } from '../utils/lazyRetry';
+
+const CustomerReviewsSection = lazyRetry(
+  () => import('../components/storefront/CustomerReviewsSection').then((m) => ({ default: m.CustomerReviewsSection })),
+  'reviews-florielle'
+);
 
 export const PublicStore: React.FC = () => {
   const {
@@ -25,7 +30,8 @@ export const PublicStore: React.FC = () => {
     selectedArticle,
     setSelectedArticle,
     showToast,
-    setCurrentView
+    setCurrentView,
+    featureFlags
   } = useStore();
 
   const [sortOption, setSortOption] = useState<'popular' | 'price-asc' | 'price-desc' | 'newest'>('popular');
@@ -122,14 +128,20 @@ export const PublicStore: React.FC = () => {
       />
 
       {/* 5. Promotions Section */}
+      {(featureFlags.canUseFlashSale || featureFlags.canUseVouchers) && (
       <PromotionsTickerSection
         promotions={promotions}
         onCopyCode={handleCopyCode}
         copiedCode={copiedCode}
       />
+      )}
 
-      {/* 6. Customer Reviews & Star Ratings Showcase (Social Proof Phototiinlove) */}
-      <CustomerReviewsSection />
+      {/* 6. Customer Reviews & Star Ratings Showcase (Chỉ hiển thị ở Chế Độ Bán Hàng Đầy Đủ) */}
+      {featureFlags.canUseCart && (
+        <Suspense fallback={null}>
+          <CustomerReviewsSection />
+        </Suspense>
+      )}
 
       {/* 7. Blog & Care Articles */}
       <FloralBlogSection

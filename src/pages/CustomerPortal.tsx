@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useStore } from '../context/StoreContext';
-import { User, ShoppingBag, Gift, ShieldCheck, Download, Trash2, ShieldAlert, FileText } from 'lucide-react';
+import { User, ShoppingBag, Gift, ShieldCheck, Download, Trash2, ShieldAlert, FileText, Heart, Eye, MessageCircle } from 'lucide-react';
 import { OrderStatus, SavedAddress } from '../types';
 import { compressImage } from '../utils/imageCompressor';
 
@@ -43,10 +43,46 @@ export const CustomerPortal: React.FC = () => {
     updateSavedAddress,
     deleteSavedAddress,
     setDefaultSavedAddress,
+    featureFlags,
+    savedCollectionProducts,
+    toggleProductInCollection,
+    setSelectedProduct,
+    settings,
     showToast
   } = useStore();
 
-  const [activeTab, setActiveTab] = useState<'orders' | 'rewards' | 'privacy'>('orders');
+  const [activeTab, setActiveTab] = useState<'orders' | 'collection' | 'rewards' | 'privacy'>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const target = window.sessionStorage.getItem('vv_customer_target_tab');
+        if (target === 'collection' && featureFlags.canUseCollection) {
+          window.sessionStorage.removeItem('vv_customer_target_tab');
+          return 'collection';
+        }
+      } catch {}
+    }
+    return featureFlags.canUseCart ? 'orders' : featureFlags.canUseCollection ? 'collection' : 'privacy';
+  });
+
+  useEffect(() => {
+    const handleOpenCollectionTab = () => {
+      if (featureFlags.canUseCollection) {
+        setActiveTab('collection');
+      }
+    };
+    window.addEventListener('vv-open-customer-collection', handleOpenCollectionTab);
+    return () => window.removeEventListener('vv-open-customer-collection', handleOpenCollectionTab);
+  }, [featureFlags.canUseCollection]);
+
+  useEffect(() => {
+    if (activeTab === 'orders' && !featureFlags.canUseCart) {
+      setActiveTab(featureFlags.canUseCollection ? 'collection' : featureFlags.canUseVouchers ? 'rewards' : 'privacy');
+    } else if (activeTab === 'collection' && !featureFlags.canUseCollection) {
+      setActiveTab(featureFlags.canUseCart ? 'orders' : featureFlags.canUseVouchers ? 'rewards' : 'privacy');
+    } else if (activeTab === 'rewards' && !featureFlags.canUseVouchers) {
+      setActiveTab(featureFlags.canUseCollection ? 'collection' : featureFlags.canUseCart ? 'orders' : 'privacy');
+    }
+  }, [activeTab, featureFlags.canUseCart, featureFlags.canUseCollection, featureFlags.canUseVouchers]);
   const [statusFilter, setStatusFilter] = useState<'ALL' | OrderStatus>('ALL');
 
   // Modal display states
@@ -95,7 +131,9 @@ export const CustomerPortal: React.FC = () => {
           </div>
           <h2 className="text-xl font-bold text-slate-800">Cổng Thông Tin Thành Viên</h2>
           <p className="text-xs text-slate-500 leading-relaxed">
-            Đăng nhập bằng Số điện thoại hoặc Gmail để xem điểm thưởng, đổi mã freeship và theo dõi tiến độ cắm - giao đơn hoa.
+            {featureFlags.canUseCart
+              ? 'Đăng nhập bằng Số điện thoại hoặc Gmail để xem điểm thưởng, đổi mã freeship và theo dõi tiến độ cắm - giao đơn hoa.'
+              : 'Đăng nhập bằng Số điện thoại hoặc Gmail để quản lý hồ sơ thành viên và lưu Bộ sưu tập mẫu hoa yêu thích.'}
           </p>
           <button
             onClick={() => {
@@ -198,8 +236,8 @@ export const CustomerPortal: React.FC = () => {
 
   const handleOpenAddAddress = () => {
     const currentCount = customer?.savedAddresses?.length || 0;
-    if (currentCount >= 3) {
-      showToast('Sổ địa chỉ đã đạt tối đa 3 mẫu! Vui lòng xóa bớt để thêm mới.', 'error');
+    if (currentCount >= 5) {
+      showToast('Sổ địa chỉ đã đạt tối đa 5 địa chỉ! Vui lòng xóa bớt để thêm mới.', 'error');
       return;
     }
     setEditingAddressId(null);
@@ -274,7 +312,8 @@ export const CustomerPortal: React.FC = () => {
 
       {/* 2. Tab Navigation Bar */}
       <div className="flex items-center justify-between flex-wrap gap-3 pb-2 border-b border-slate-200">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center flex-wrap gap-2">
+          {featureFlags.canUseCart && (
           <button
             onClick={() => setActiveTab('orders')}
             className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
@@ -286,7 +325,23 @@ export const CustomerPortal: React.FC = () => {
             <ShoppingBag className="w-4 h-4" />
             <span>Theo Dõi Đơn Hoa ({customerOrders.length})</span>
           </button>
+          )}
 
+          {featureFlags.canUseCollection && (
+          <button
+            onClick={() => setActiveTab('collection')}
+            className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
+              activeTab === 'collection'
+                ? 'bg-rose-600 text-white shadow-md shadow-rose-600/20'
+                : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
+            }`}
+          >
+            <Heart className="w-4 h-4" />
+            <span>Bộ Sưu Tập Đã Lưu ({savedCollectionProducts.length})</span>
+          </button>
+          )}
+
+          {featureFlags.canUseVouchers && (
           <button
             onClick={() => setActiveTab('rewards')}
             className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
@@ -298,6 +353,7 @@ export const CustomerPortal: React.FC = () => {
             <Gift className="w-4 h-4" />
             <span>Đổi Quà Freeship</span>
           </button>
+          )}
 
           <button
             onClick={() => setActiveTab('privacy')}
@@ -314,7 +370,7 @@ export const CustomerPortal: React.FC = () => {
       </div>
 
       {/* 3. Tab Contents */}
-      {activeTab === 'orders' && (
+      {activeTab === 'orders' && featureFlags.canUseCart && (
         <CustomerOrdersTab
           orders={customerOrders}
           statusFilter={statusFilter}
@@ -326,7 +382,117 @@ export const CustomerPortal: React.FC = () => {
         />
       )}
 
-      {activeTab === 'rewards' && (
+      {activeTab === 'collection' && featureFlags.canUseCollection && (
+        <div className="space-y-4 animate-in fade-in">
+          <div className="p-5 rounded-3xl bg-white/95 backdrop-blur-md border border-rose-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
+                <Heart className="w-4.5 h-4.5 text-rose-500 fill-rose-500" />
+                <span>Bộ Sưu Tập Mẫu Hoa Yêu Thích ({savedCollectionProducts.length})</span>
+              </h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Danh sách riêng tư chỉ xem trong Tài khoản của bạn. Bạn có thể gửi nhanh danh sách qua Zalo để Florist tư vấn chi tiết.
+              </p>
+            </div>
+            {savedCollectionProducts.length > 0 && (
+              <a
+                href={`https://zalo.me/${(settings.hotline || '').replace(/[^0-9]/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-xs transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Gửi Tư Vấn Qua Zalo</span>
+              </a>
+            )}
+          </div>
+
+          {savedCollectionProducts.length === 0 ? (
+            <div className="text-center py-14 rounded-3xl bg-white/80 border border-dashed border-slate-300 space-y-3">
+              <Heart className="w-10 h-10 text-rose-300 mx-auto" />
+              <div className="font-bold text-sm text-slate-700">Bộ sưu tập của bạn đang trống</div>
+              <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                Nhấn nút "Bộ sưu tập" ở bất kỳ mẫu hoa nào để lưu lại tham khảo hoặc gửi tư vấn sau.
+              </p>
+              <button
+                type="button"
+                onClick={() => setCurrentView('store')}
+                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm cursor-pointer"
+              >
+                Khám Phá Mẫu Hoa Ngay
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {savedCollectionProducts.map((item) => (
+                <div
+                  key={item.id}
+                  className="rounded-2xl bg-white border border-slate-200/80 shadow-xs overflow-hidden flex flex-col justify-between p-3 gap-3"
+                >
+                  <div className="flex gap-3">
+                    <img
+                      src={item.imageUrl}
+                      alt={item.name}
+                      className="w-20 h-24 object-cover rounded-xl bg-slate-100 shrink-0 cursor-pointer"
+                      onClick={() => setSelectedProduct(item)}
+                    />
+                    <div className="min-w-0 flex-1 flex flex-col justify-between">
+                      <div>
+                        <h4
+                          onClick={() => setSelectedProduct(item)}
+                          className="font-bold text-sm text-slate-900 line-clamp-2 cursor-pointer hover:text-emerald-700"
+                        >
+                          {item.name}
+                        </h4>
+                        <div className="text-sm font-black text-[#ee4d2d] mt-1">
+                          {formatPrice(item.price)}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProduct(item)}
+                        className="text-[11px] font-semibold text-emerald-700 hover:underline flex items-center gap-1 w-fit cursor-pointer"
+                      >
+                        <Eye className="w-3.5 h-3.5" /> Xem chi tiết mẫu
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                    <button
+                      type="button"
+                      onClick={() => toggleProductInCollection(item.id)}
+                      className="flex-1 py-2 px-3 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" /> Bỏ lưu
+                    </button>
+                    {featureFlags.canUseCart ? (
+                      <button
+                        type="button"
+                        onClick={() => addToCart(item, 1, 'Đỏ Ruby', '', false)}
+                        className="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                      >
+                        <ShoppingBag className="w-3.5 h-3.5" /> Thêm giỏ
+                      </button>
+                    ) : (
+                      <a
+                        href={`https://zalo.me/${(settings.hotline || '').replace(/[^0-9]/g, '')}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 py-2 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center justify-center gap-1 transition-colors"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" /> Tư vấn
+                      </a>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {activeTab === 'rewards' && featureFlags.canUseVouchers && (
         <CustomerRewardsTab
           customer={customer}
           redeemVoucherWithPoints={redeemVoucherWithPoints}
@@ -362,7 +528,9 @@ export const CustomerPortal: React.FC = () => {
                 </div>
                 <h3 className="font-extrabold text-sm text-slate-900">Quyền Trích Xuất Dữ Liệu Cá Nhân (Data Portability)</h3>
                 <p className="text-xs text-slate-500 leading-relaxed">
-                  Tải về bản sao toàn bộ dữ liệu cá nhân của bạn đang lưu trữ trên hệ thống dưới định dạng JSON chuẩn: Hồ sơ hội viên, điểm thưởng, kho voucher, và toàn bộ lịch sử đơn đặt hoa.
+                  {featureFlags.canUseCart
+                    ? 'Tải về bản sao toàn bộ dữ liệu cá nhân của bạn đang lưu trữ trên hệ thống dưới định dạng JSON chuẩn: Hồ sơ hội viên, điểm thưởng, kho voucher, và toàn bộ lịch sử đơn đặt hoa.'
+                    : 'Tải về bản sao toàn bộ dữ liệu cá nhân của bạn đang lưu trữ trên hệ thống dưới định dạng JSON chuẩn: Hồ sơ hội viên và Bộ sưu tập mẫu đã lưu.'}
                 </p>
               </div>
 
@@ -410,11 +578,17 @@ export const CustomerPortal: React.FC = () => {
               <span>Cam kết tuân thủ Nghị định 13/2023/NĐ-CP của V&amp;V Florielle:</span>
             </div>
             <p className="text-[11px] text-slate-500 leading-relaxed">
-              1. Tiệm hoa chỉ thu thập thông tin cần thiết phục vụ giao nhận hoa tươi, thanh toán VietQR và chăm sóc hội viên.
+              {featureFlags.canUseCart
+                ? '1. Tiệm hoa chỉ thu thập thông tin cần thiết phục vụ giao nhận hoa tươi, thanh toán VietQR và chăm sóc hội viên.'
+                : '1. Tiệm hoa chỉ thu thập thông tin cần thiết phục vụ quản lý tài khoản hội viên, lưu Bộ sưu tập yêu thích và hỗ trợ tư vấn khách hàng.'}
               <br />
               2. Không chia sẻ, buôn bán dữ liệu cá nhân cho bên thứ ba dưới bất kỳ hình thức nào.
-              <br />
-              3. Chứng từ đơn hoa được lưu trữ phục vụ nghĩa vụ hóa đơn tài chính theo Luật Quản lý Thuế Việt Nam với các trường thông tin cá nhân được bảo vệ nghiêm ngặt.
+              {featureFlags.canUseCart && (
+                <>
+                  <br />
+                  3. Chứng từ đơn hoa được lưu trữ phục vụ nghĩa vụ hóa đơn tài chính theo Luật Quản lý Thuế Việt Nam với các trường thông tin cá nhân được bảo vệ nghiêm ngặt.
+                </>
+              )}
             </p>
           </div>
         </div>

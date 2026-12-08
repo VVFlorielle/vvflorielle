@@ -1,3 +1,4 @@
+import { withAppBase } from '../../utils/basePath';
 import React, { useState, useEffect } from 'react';
 import { useStore } from '../../context/StoreContext';
 import {
@@ -116,6 +117,18 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
+  // Auto-close all open popovers on Escape
+  useEffect(() => {
+    const handleEscPopover = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsAccountPopoverOpen(false);
+        setIsNotificationOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleEscPopover);
+    return () => window.removeEventListener('keydown', handleEscPopover);
+  }, []);
+
   // Auto-close Notification popover after 5s idle
   useEffect(() => {
     if (!isNotificationOpen) return;
@@ -124,6 +137,18 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
     }, 5000);
     return () => clearTimeout(timer);
   }, [isNotificationOpen]);
+
+  // Close Search Command Palette on Escape key
+  useEffect(() => {
+    if (!isSearchOpen) return;
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsSearchOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [isSearchOpen]);
 
   // Auto-close Search Command Palette after 5s idle (resets when typing)
   useEffect(() => {
@@ -136,13 +161,16 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
 
   const handleLogoClick = () => {
     // Quay về trang đầu của trang quản trị / quản lý (dashboard overview)
+    setIsAccountPopoverOpen(false);
     if (onNavigateTab) {
       onNavigateTab('dashboard');
     }
     if (setActiveAdminTab) {
       setActiveAdminTab('dashboard');
     }
-    window.location.hash = isOwner ? '#owner' : '#admin';
+    try {
+      window.history.replaceState({ view: isOwner ? 'owner' : 'admin', adminTab: 'dashboard' }, '', isOwner ? '/owner' : '/admin');
+    } catch {}
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -667,12 +695,16 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                   setIsNotificationOpen(false);
                   setIsSearchOpen(false);
                 }}
-                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all shrink-0 cursor-pointer ${
-                  isAccountPopoverOpen ? 'bg-white/70 shadow-xs' : 'hover:bg-white/70'
+                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all shrink-0 cursor-pointer border ${
+                  isOwner
+                    ? 'bg-emerald-50/90 border-emerald-300/80 shadow-xs'
+                    : 'bg-purple-50/90 border-purple-300/80 shadow-xs'
+                } ${
+                  isAccountPopoverOpen ? 'ring-2 ring-emerald-400/50' : 'hover:brightness-105'
                 }`}
-                title="Thông tin quản trị viên & bảo mật"
+                title={isOwner ? 'Chủ Tiệm - Thông tin quản trị & bảo mật' : 'Super Admin - Thông tin quản trị & bảo mật'}
               >
-                <img src="/icons/icon-shield-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
+                <img src="/icons/icon-shield-3d.png" alt="Bảo mật" className="w-4.5 h-4.5 object-contain shrink-0 drop-shadow-sm" />
               </button>
 
               {/* Nút Đăng Xuất */}

@@ -1,15 +1,16 @@
 import React, { useState } from 'react';
 import { useStore } from '../../context/StoreContext';
 import { useBodyScrollLock } from '../../utils/scrollLock';
-import { Lock, KeyRound, ShieldAlert, LogOut, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { Lock, KeyRound, ShieldAlert, LogOut, CheckCircle2, ShieldCheck, Eye, EyeOff } from 'lucide-react';
 
 export const AdminLockScreenModal: React.FC = () => {
-  const { isSessionLocked, unlockSessionWithPin, logoutAdmin, activeAdminUser } = useStore();
+  const { isSessionLocked, isAdmin, unlockSessionWithPin, logoutAdmin, activeAdminUser } = useStore();
   const [pinInput, setPinInput] = useState('');
+  const [showPin, setShowPin] = useState(false);
 
-  useBodyScrollLock(isSessionLocked);
+  useBodyScrollLock(isSessionLocked && isAdmin);
 
-  if (!isSessionLocked) return null;
+  if (!isSessionLocked || !isAdmin) return null;
 
   const handleUnlockSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,7 +43,7 @@ export const AdminLockScreenModal: React.FC = () => {
             Phiên Quản Trị Đang Tạm Khóa
           </h2>
           <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
-            Hệ thống đã tự động khóa bảo vệ an toàn dữ liệu kinh doanh sau 30 phút không có hoạt động.
+            Phiên làm việc đã tạm khóa để bảo vệ an toàn dữ liệu.
           </p>
         </div>
 
@@ -53,19 +54,27 @@ export const AdminLockScreenModal: React.FC = () => {
             </label>
             <div className="relative">
               <input
-                type="password"
+                type={showPin ? 'text' : 'password'}
                 autoFocus
                 required
                 maxLength={8}
                 placeholder="••••••••"
                 value={pinInput}
                 onChange={(e) => setPinInput(e.target.value)}
-                className="glass-input w-full text-center font-mono tracking-widest text-base py-3 pl-10 pr-10 rounded-2xl border-2 border-emerald-300 focus:border-purple-600 focus:ring-4 focus:ring-purple-100 transition-all shadow-inner"
+                className="glass-input w-full text-center font-mono tracking-widest text-base py-3 pl-10 pr-12 rounded-2xl border-2 border-emerald-300 focus:border-purple-600 focus:ring-4 focus:ring-purple-100 transition-all shadow-inner"
               />
               <KeyRound className="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" />
+              <button
+                type="button"
+                onClick={() => setShowPin(!showPin)}
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-emerald-700 cursor-pointer p-1 rounded"
+                title={showPin ? 'Ẩn mã PIN' : 'Hiện mã PIN'}
+              >
+                {showPin ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
             </div>
             <span className="text-[10px] text-slate-400 block mt-1 text-center">
-              Nhập mã PIN 6 số dùng chung của hệ thống để tiếp tục làm việc ngay
+              Nhập mã PIN để tiếp tục làm việc ngay
             </span>
           </div>
 

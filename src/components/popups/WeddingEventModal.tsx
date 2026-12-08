@@ -72,43 +72,43 @@ export const WeddingEventModal: React.FC<WeddingEventModalProps> = ({ onClose })
           </div>
         </div>
 
-        {/* Section 2: Sự Kiện & Hội Nghị Doanh Nghiệp */}
+        {/* Section 2: Hoa Chúc Mừng & Khai Trương */}
         <div className="p-4 rounded-2xl bg-gradient-to-b from-sky-50/70 to-blue-50/40 border border-sky-200/80 shadow-xs space-y-3">
           <div className="flex items-center gap-2 pb-2 border-b border-sky-200/60">
             <Sparkles className="w-4 h-4 text-sky-600" />
             <h4 className="font-extrabold text-xs sm:text-sm text-sky-950 uppercase tracking-wide">
-              2. Sự Kiện Doanh Nghiệp &amp; Hội Nghị
+              2. Hoa Khai Trương &amp; Sự Kiện Chúc Mừng
             </h4>
           </div>
 
           <div className="space-y-2.5 text-xs text-slate-700">
             <div className="p-2.5 rounded-xl bg-white/90 border border-sky-100 space-y-1 shadow-2xs">
               <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                <span>🏢 Kệ Hoa Khai Trương 2 - 3 Tầng</span>
+                <span>🎊 Kệ Hoa Khai Trương 2 - 3 Tầng</span>
                 <span className="text-[11px] text-sky-700 font-extrabold">Từ 950k - 3.500k</span>
               </div>
               <p className="text-[10.5px] text-slate-500 leading-relaxed">
-                Thiết kế hoành tráng, phối hoa hồng ngoại, lan hồ điệp, thiên điểu, hồng môn mang ý nghĩa tài lộc, phát tài phát lộc cho đối tác.
+                Thiết kế trang nhã, phối hoa hồng, lan hồ điệp, hướng dương, hồng môn mang ý nghĩa may mắn và phát tài cho dịp khai trương.
               </p>
             </div>
 
             <div className="p-2.5 rounded-xl bg-white/90 border border-sky-100 space-y-1 shadow-2xs">
               <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                <span>🎤 Hoa Bục Phát Biểu &amp; Bàn Đại Biểu VIP</span>
+                <span>💐 Lẵng Hoa Để Bàn &amp; Tặng Kỷ Niệm</span>
                 <span className="text-[11px] text-sky-700 font-extrabold">Từ 450k</span>
               </div>
               <p className="text-[10.5px] text-slate-500 leading-relaxed">
-                Cắm dáng dài hoặc dáng thuyền thanh lịch, phối theo màu sắc logo thương hiệu của công ty, trang trọng và không che khuất tầm nhìn.
+                Cắm dáng tròn hoặc dáng dài thanh lịch, phối theo tone màu yêu thích và thiệp chúc mừng chỉn chu.
               </p>
             </div>
 
             <div className="p-2.5 rounded-xl bg-white/90 border border-sky-100 space-y-1 shadow-2xs">
               <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                <span>📑 Đầy Đủ Hóa Đơn VAT &amp; Hợp Đồng</span>
-                <span className="text-[11px] text-emerald-700 font-extrabold">Xuất trong ngày</span>
+                <span>🎨 Tùy Chỉnh Theo Ngân Sách Riêng</span>
+                <span className="text-[11px] text-emerald-700 font-extrabold">Tư vấn tận tâm</span>
               </div>
               <p className="text-[10.5px] text-slate-500 leading-relaxed">
-                Cung cấp báo giá cạnh tranh, xuất hóa đơn điện tử hợp lệ đầy đủ cho doanh nghiệp, hỗ trợ thanh toán công nợ chuyển khoản công ty.
+                Gợi ý loài hoa và kích cỡ phù hợp ngân sách cá nhân hoặc quà tặng bạn bè, người thân, đồng nghiệp.
               </p>
             </div>
           </div>

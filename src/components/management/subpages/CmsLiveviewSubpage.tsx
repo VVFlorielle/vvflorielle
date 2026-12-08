@@ -133,7 +133,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
   showToast,
   title = 'Trình Quản Lý Giao Diện & Live Webview'
 }) => {
-  const { settings, updateSettings } = useStore();
+  const { settings, updateSettings, products } = useStore();
   // Navigation & Workspace State
   const [selectedPage, setSelectedPage] = useState<CmsPageId>('home');
   const [desktopWorkspaceOpen, setDesktopWorkspaceOpen] = useState(false);
@@ -165,14 +165,14 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
     badge: 'CÂU CHUYỆN THƯƠNG HIỆU',
     title: 'Nghệ Thuật Cắm Hoa V&V Florielle Hà Nội',
     subtitle: 'Từng cánh hoa được nâng niu tỉ mỉ, gửi trao cảm xúc chân thành và lời chúc an lành trọn vẹn',
-    floristBadge: 'ĐỘI NGŨ FLORIST',
-    floristTitle: 'Nghệ Nhân 10 Năm Kinh Nghiệm',
-    floristSubtitle: 'Tốt nghiệp học viện cắm hoa quốc tế, sáng tạo phong cách hoa hiện đại trang nhã'
+    floristBadge: 'LÀM HOA THỦ CÔNG',
+    floristTitle: 'Tự Tay Cắm & Phối Mẫu Tỉ Mỉ',
+    floristSubtitle: 'Chăm chút từng cành hoa, giấy gói và thiệp viết tay theo đúng tâm ý người gửi'
   });
 
   const [draftContact, setDraftContact] = useState({
     badge: 'KẾT NỐI VỚI V&V FLORIELLE',
-    title: 'Showroom Hoa Tươi & Xưởng Cắm Hoa Nghệ Thuật',
+    title: 'Tiệm Hoa Thủ Công V&V Florielle Hà Nội',
     hotline: '0906.721.442',
     address: '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội',
     openingHours: '06:30 - 21:30 (Mở cửa tất cả các ngày)',
@@ -528,18 +528,24 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
                     <span className="text-xs text-emerald-600 font-medium">Xem tất cả ›</span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    {[1, 2, 3, 4].map((i) => (
+                    {(products && products.length > 0 ? products.slice(0, 4) : []).map((prod, i) => (
                       <div
-                        key={i}
+                        key={prod.id || i}
                         className="p-2 rounded-xl border border-slate-100 bg-slate-50/40 space-y-1.5"
                       >
-                        <div className="aspect-square rounded-lg bg-pink-100/50 flex items-center justify-center text-pink-400 font-bold text-xs">
-                          Mẫu Hoa #{i}
+                        <div className="aspect-square rounded-lg bg-slate-100 overflow-hidden">
+                          <img
+                            src={prod.imageUrl}
+                            alt={prod.name}
+                            className="w-full h-full object-cover"
+                          />
                         </div>
                         <p className="text-xs font-bold text-slate-700 truncate">
-                          Bó Hoa Thiết Kế VIP #{i}
+                          {prod.name}
                         </p>
-                        <p className="text-xs font-extrabold text-emerald-700">850.000₫</p>
+                        <p className="text-xs font-extrabold text-emerald-700">
+                          {new Intl.NumberFormat('vi-VN').format(prod.price)}₫
+                        </p>
                       </div>
                     ))}
                   </div>
@@ -775,7 +781,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
             <CmsPreviewTarget
               editor={previewEditor}
               target="aboutFlorist"
-              label="Đội Ngũ Nghệ Nhân Florist (Bấm để sửa)"
+              label="Góc Làm Hoa Thủ Công (Bấm để sửa)"
             >
               <div className="p-6 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-2">
                 <span className="text-xs font-bold text-emerald-800 uppercase">
@@ -794,7 +800,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
             <CmsPreviewTarget
               editor={previewEditor}
               target="contactHotline"
-              label="Hotline 24/7 & Showroom (Bấm để sửa)"
+              label="Hotline 24/7 & Thông Tin Tiệm (Bấm để sửa)"
             >
               <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-3">
                 <span className="text-xs font-bold text-sky-700 uppercase">
@@ -817,7 +823,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
             <CmsPreviewTarget
               editor={previewEditor}
               target="contactMap"
-              label="Bản Đồ Showroom & Chỉ Đường (Bấm để sửa)"
+              label="Bản Đồ Khu Vực & Chỉ Đường (Bấm để sửa)"
             >
               <div className="p-6 rounded-2xl bg-slate-900 text-white space-y-2">
                 <h4 className="font-bold text-sm">Vị Trí Cửa Hàng Trên Bản Đồ</h4>
@@ -1228,9 +1234,9 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               />
             </div>
             <div className="pt-2 border-t border-slate-200 space-y-3">
-              <span className="text-[11px] font-bold uppercase text-emerald-800">Khối Đội Ngũ Florist</span>
+              <span className="text-[11px] font-bold uppercase text-emerald-800">Khối Làm Hoa Thủ Công</span>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Tiêu đề nghệ nhân</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Tiêu đề tâm huyết</label>
                 <input
                   type="text"
                   value={draftAbout.floristTitle}
@@ -1265,7 +1271,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Địa chỉ showroom</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Địa chỉ / Khu vực</label>
               <input
                 type="text"
                 value={draftContact.address}
@@ -1363,7 +1369,18 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
   };
 
   return (
-    <main className="portal cms-portal-container pb-6">
+    <div className="portal cms-portal-container pb-6 space-y-4">
+      <div className="flex items-center justify-between">
+        <button
+          type="button"
+          onClick={onBackToDashboard}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-200 transition-all cursor-pointer shadow-2xs"
+          title="Trở về Bàn làm việc"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Trở về Bàn làm việc</span>
+        </button>
+      </div>
       {/* 1. CMS Welcome Section (Chưa mở Workspace) */}
       {!desktopWorkspaceOpen && (
         <section className="cms-editor-welcome" aria-label="Chọn khu vực muốn chỉnh sửa">
@@ -1568,6 +1585,6 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
         </div>,
         document.body
       )}
-    </main>
+    </div>
   );
 };

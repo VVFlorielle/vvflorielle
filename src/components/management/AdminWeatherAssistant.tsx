@@ -37,12 +37,21 @@ export const AdminWeatherAssistant: React.FC = () => {
     updateShiftSurcharges
   } = useStore();
 
-  // Initial draggable position (Exact matching public storefront mascot: left edge, vertically centered)
+  const getMascotSize = (w: number) => (w >= 640 ? 80 : 64);
+
+  // Initial draggable position (Mid-left safe zone on < 1024px, left-center on Desktop)
   const getDefaultPos = () => {
     if (typeof window !== 'undefined') {
+      const h = window.innerHeight;
+      if (window.innerWidth < 1024) {
+        return {
+          x: 12,
+          y: Math.max(115, Math.min(Math.round(h * 0.48), h - 235)),
+        };
+      }
       return {
         x: 12,
-        y: Math.max(80, Math.round((window.innerHeight - 80) / 2)),
+        y: Math.max(80, Math.round((h - 80) / 2)),
       };
     }
     return { x: 12, y: 340 };
@@ -77,7 +86,26 @@ export const AdminWeatherAssistant: React.FC = () => {
   // Dragging refs
   const isDraggingRef = useRef(false);
   const hasMovedRef = useRef(false);
+  const hasUserMovedRef = useRef(false);
   const dragStartRef = useRef({ mouseX: 0, mouseY: 0, initialX: 0, initialY: 0 });
+
+  useEffect(() => {
+    const handleResize = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const size = getMascotSize(w);
+      if (!hasUserMovedRef.current) {
+        setPos(getDefaultPos());
+      } else {
+        setPos((prev) => ({
+          x: Math.max(8, Math.min(prev.x, Math.max(8, w - size - 10))),
+          y: Math.max(70, Math.min(prev.y, Math.max(70, h - size - 90))),
+        }));
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Mobile idle auto-fade logic: Fades to subtle opacity when untouched for 4.5 seconds on mobile
   const resetIdleTimer = () => {
@@ -136,10 +164,12 @@ export const AdminWeatherAssistant: React.FC = () => {
 
       if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
         hasMovedRef.current = true;
+        hasUserMovedRef.current = true;
       }
 
-      const newX = Math.max(8, Math.min(window.innerWidth - 75, dragStartRef.current.initialX + dx));
-      const newY = Math.max(70, Math.min(window.innerHeight - 80, dragStartRef.current.initialY + dy));
+      const size = getMascotSize(window.innerWidth);
+      const newX = Math.max(8, Math.min(window.innerWidth - size - 10, dragStartRef.current.initialX + dx));
+      const newY = Math.max(70, Math.min(window.innerHeight - size - 90, dragStartRef.current.initialY + dy));
       setPos({ x: newX, y: newY });
     };
 

@@ -163,15 +163,20 @@ export const ManagementFunctionalGrid: React.FC<ManagementFunctionalGridProps> =
               {/* Group Items Grid */}
               {!isCollapsed && (
                 <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 animate-in fade-in duration-200">
-                  {group.items.map((item) => {
+                  {group.items.map((item, itemIdx) => {
                     const isModal = item.actionType === 'modal';
                     const actionLabel = item.actionLabel || (isModal ? 'Mở popup' : 'Truy cập');
+                    const isTriangleBottom = group.items.length === 3 && itemIdx === 2;
 
                     return (
                       <article
                         key={item.id}
                         onClick={item.onClick}
-                        className="group relative p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/95 hover:bg-white border border-slate-200/90 hover:border-[var(--primary-color)]/50 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_var(--primary-glow,rgba(5,150,105,0.12))] transition-all duration-200 cursor-pointer flex flex-col justify-between active:scale-[0.98] text-center"
+                        className={`group relative p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/95 hover:bg-white border border-slate-200/90 hover:border-[var(--primary-color)]/50 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_var(--primary-glow,rgba(5,150,105,0.12))] transition-all duration-200 cursor-pointer flex flex-col justify-between active:scale-[0.98] text-center ${
+                          isTriangleBottom
+                            ? 'col-span-2 w-[calc((100%-0.625rem)/2)] sm:w-[calc((100%-1rem)/2)] mx-auto lg:col-span-1 lg:w-full lg:mx-0'
+                            : ''
+                        }`}
                         title={item.title}
                       >
                         {/* Title (In đậm căn giữa chuẩn PhotoTiin) */}

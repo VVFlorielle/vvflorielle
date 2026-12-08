@@ -17,7 +17,10 @@ import {
 } from 'lucide-react';
 
 export const AboutPage: React.FC = () => {
-  const { settings, setCurrentView } = useStore();
+  const { settings, setCurrentView, featureFlags } = useStore();
+  const displayAddress = featureFlags.canUseCart
+    ? settings.address || 'Quận Cầu Giấy, TP. Hà Nội'
+    : 'Quận Cầu Giấy, TP. Hà Nội';
 
   return (
     <div className="container pt-2 sm:pt-3 pb-3 space-y-6 sm:space-y-8 animate-in fade-in duration-300">
@@ -53,21 +56,21 @@ export const AboutPage: React.FC = () => {
           </h1>
 
           <p className="text-xs sm:text-base text-slate-600 leading-relaxed text-center max-w-2xl mx-auto">
-            Tọa lạc tại <strong className="text-slate-900">{settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội'}</strong>, {settings.name} là không gian sáng tạo hoa nghệ thuật cao cấp. Chúng mình tin rằng mỗi bông hoa đều mang một tần số cảm xúc riêng biệt, kết nối tâm giao và lưu giữ trọn vẹn những khoảnh khắc ngọt ngào nhất.
+            Tại khu vực <strong className="text-slate-900">{displayAddress}</strong>, {settings.name} là góc làm hoa thủ công nhỏ gọn và chỉn chu. Mỗi bó hoa đều được tự tay chọn lọc, phối màu tỉ mỉ để gửi trọn tâm ý của bạn trong những dịp quan trọng.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={() => setCurrentView('catalog')}
-              className="px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs shadow-lg shadow-emerald-700/25 transition-all"
+              className="px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs shadow-lg shadow-emerald-700/25 transition-all cursor-pointer"
             >
               Khám Phá Các Mẫu Hoa →
             </button>
             <button
               onClick={() => setCurrentView('contact')}
-              className="px-6 py-3 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs border border-emerald-300 shadow-sm transition-all"
+              className="px-6 py-3 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs border border-emerald-300 shadow-sm transition-all cursor-pointer"
             >
-              Liên Hệ & Ghé Tiệm
+              Liên Hệ Tư Vấn
             </button>
           </div>
         </div>
@@ -81,10 +84,10 @@ export const AboutPage: React.FC = () => {
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Câu Chuyện Của V&V Florielle</h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Khởi nguồn từ niềm đam mê vô tận với vẻ đẹp tự nhiên của cỏ cây và hoa lá, V&V Florielle được thành lập với mong muốn mang nghệ thuật hoa đương đại đến gần hơn với nhịp sống thủ đô. Không chỉ đơn thuần là cắm hoa, chúng mình thiết kế từng tác phẩm bằng sự thấu hiểu câu chuyện và tâm ý của người gửi.
+            Khởi nguồn từ niềm yêu thích hoa lá và làm đồ thủ công tỉ mỉ, V&V Florielle được xây dựng như một tiệm hoa nhỏ gọn tại Hà Nội — nơi mỗi mẫu hoa được chăm chút cẩn thận theo đúng câu chuyện và mong muốn của người tặng.
           </p>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Dù là một bó hoa mừng sinh nhật giản dị, lẵng hoa khai trương sang trọng hồng phát hay bó hoa cưới tinh khôi trong ngày trọng đại, V&V Florielle luôn đặt trọn tâm huyết vào từng đường nét phối màu, giấy bọc và dải ruy băng lụa cao cấp.
+            Dù là một bó hoa mừng sinh nhật giản dị, lẵng hoa khai trương trang nhã hay bó hoa cưới tinh khôi trong ngày trọng đại, từng bông hoa, giấy gói và dải ruy băng đều được lựa chọn và phối màu hài hòa.
           </p>
         </div>
 
@@ -92,13 +95,13 @@ export const AboutPage: React.FC = () => {
           <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center shadow-md">
             <Heart className="w-6 h-6" />
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Sứ Mệnh Nghệ Thuật & Giá Trị</h2>
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Tâm Huyết &amp; Giá Trị Cốt Lõi</h2>
           <div className="space-y-3 pt-1">
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-bold text-xs text-slate-800">Hoa Tuyển Chọn Đa Dạng (Hoa Tươi • Hoa Sáp • Hoa Lụa)</h4>
-                <p className="text-[11px] text-slate-500">Đa dạng lựa chọn: Hoa tươi loại 1 nhập mới mỗi sáng tại Hà Nội & nguồn hoa nhập khẩu cao cấp, cùng các dòng hoa sáp thơm nghệ thuật lưu hương 3-5 năm và hoa lụa cao cấp bền đẹp vĩnh cửu.</p>
+                <p className="text-[11px] text-slate-500">Đa dạng lựa chọn từ hoa tươi chọn mới mỗi sáng tại Hà Nội, hoa sáp thơm lưu hương bền lâu đến các mẫu hoa lụa tinh tế dễ bảo quản.</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
@@ -111,8 +114,12 @@ export const AboutPage: React.FC = () => {
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
               <div>
-                <h4 className="font-bold text-xs text-slate-800">Tận Tâm Phục Vụ 24/7</h4>
-                <p className="text-[11px] text-slate-500">Florist chụp ảnh thành phẩm gửi qua Zalo cho bạn duyệt ưng ý 100% trước khi shipper xuất phát.</p>
+                <h4 className="font-bold text-xs text-slate-800">Tận Tâm Hỗ Trợ 24/7</h4>
+                <p className="text-[11px] text-slate-500">
+                  {featureFlags.canUseCart
+                    ? 'Florist chụp ảnh thành phẩm gửi qua Zalo cho bạn duyệt ưng ý 100% trước khi shipper xuất phát.'
+                    : 'Florist luôn sẵn sàng tư vấn tone màu, ý nghĩa loài hoa và phối mẫu phù hợp với từng dịp.'}
+                </p>
               </div>
             </div>
           </div>
@@ -141,9 +148,13 @@ export const AboutPage: React.FC = () => {
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-teal-100 text-teal-800 mx-auto flex items-center justify-center shadow-xs">
               <Truck className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <h4 className="font-bold text-xs sm:text-sm text-slate-900">Giao Hỏa Tốc Từ 15 Phút</h4>
+            <h4 className="font-bold text-xs sm:text-sm text-slate-900">
+              {featureFlags.canUseCart ? 'Giao Hỏa Tốc Từ 15 Phút' : 'Mẫu Hoa Đa Dạng'}
+            </h4>
             <p className="text-[10px] sm:text-[11px] text-slate-500 leading-relaxed">
-              Điện hoa hỏa tốc chỉ từ 15P nội thành &amp; 60P ngoại thành Hà Nội, bảo quản chuyên dụng không dập nát.
+              {featureFlags.canUseCart
+                ? 'Điện hoa hỏa tốc chỉ từ 15P nội thành & 60P ngoại thành Hà Nội, bảo quản chuyên dụng không dập nát.'
+                : 'Cập nhật liên tục các bộ sưu tập bó hoa, giỏ hoa, kệ hoa và lan hồ điệp phong cách hiện đại.'}
             </p>
           </div>
 
@@ -151,9 +162,13 @@ export const AboutPage: React.FC = () => {
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-amber-100 text-amber-800 mx-auto flex items-center justify-center shadow-xs">
               <Camera className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <h4 className="font-bold text-xs sm:text-sm text-slate-900">Chụp Ảnh Duyệt Mẫu</h4>
+            <h4 className="font-bold text-xs sm:text-sm text-slate-900">
+              {featureFlags.canUseCart ? 'Chụp Ảnh Duyệt Mẫu' : 'Hình Ảnh Thực Tế'}
+            </h4>
             <p className="text-[10px] sm:text-[11px] text-slate-500 leading-relaxed">
-              Chụp ảnh và quay video thành phẩm thực tế gửi qua Zalo trước khi giao đi.
+              {featureFlags.canUseCart
+                ? 'Chụp ảnh và quay video thành phẩm thực tế gửi qua Zalo trước khi giao đi.'
+                : 'Hình ảnh chân thực giúp khách hàng dễ dàng lựa chọn tone màu và kiểu dáng phù hợp.'}
             </p>
           </div>
 
@@ -161,26 +176,38 @@ export const AboutPage: React.FC = () => {
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-rose-100 text-rose-800 mx-auto flex items-center justify-center shadow-xs">
               <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <h4 className="font-bold text-xs sm:text-sm text-slate-900">Bảo Hành Đổi Mới 100%</h4>
+            <h4 className="font-bold text-xs sm:text-sm text-slate-900">
+              {featureFlags.canUseCart ? 'Bảo Hành Đổi Mới 100%' : 'Tư Vấn Tận Tâm'}
+            </h4>
             <p className="text-[10px] sm:text-[11px] text-slate-500 leading-relaxed">
-              Đổi mới hoặc hoàn tiền ngay trong 2 giờ nếu hoa không tươi hoặc không đúng mẫu.
+              {featureFlags.canUseCart
+                ? 'Đổi mới hoặc hoàn tiền ngay trong 2 giờ nếu hoa không tươi hoặc không đúng mẫu.'
+                : 'Hỗ trợ gợi ý mẫu hoa ý nghĩa theo ngân sách và sự kiện thông qua Hotline & Zalo.'}
             </p>
           </div>
         </div>
       </div>
 
-      {/* 4. WORKSHOP & ĐỊA CHỈ TIỆM - SÁNG PASTEL BÓNG KÍNH KHÔNG DÙNG NỀN TỐI */}
+      {/* 4. KHU VỰC & LIÊN HỆ TIỆM */}
       <div className="rounded-[32px] p-6 sm:p-8 bg-gradient-to-br from-emerald-50/90 via-white/95 to-teal-50/90 border border-emerald-200/90 shadow-xl backdrop-blur-xl relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-6">
         <div className="space-y-2 max-w-lg text-center lg:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100/90 text-emerald-900 text-xs font-bold border border-emerald-300/80 shadow-2xs">
             <MapPin className="w-3.5 h-3.5 text-emerald-700" />
-            <span>Ghé Thăm Tiệm Hoa Nghệ Thuật</span>
+            <span>Thông Tin &amp; Khu Vực Hà Nội</span>
           </div>
           <h3 className="text-xl sm:text-3xl font-black tracking-tight text-emerald-950 font-serif">
-            {settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội'}
+            {displayAddress}
           </h3>
           <p className="text-xs text-slate-600 leading-relaxed">
-            Tiệm hoa mở cửa đón khách từ <strong className="text-emerald-900">06:30 đến 21:30</strong> hàng ngày. Kính mời bạn ghé thăm để tận mắt ngắm nhìn những đoá hoa thơm ngát và nhâm nhi tách trà cùng florist của tiệm!
+            {featureFlags.canUseCart ? (
+              <>
+                Thời gian nhận hỗ trợ và làm hoa từ <strong className="text-emerald-900">06:30 đến 21:30</strong> hàng ngày tại khu vực Hà Nội. Bạn có thể chọn mẫu trực tiếp hoặc nhắn Zalo để V&amp;V Florielle tư vấn cụ thể nhé!
+              </>
+            ) : (
+              <>
+                Thời gian hỗ trợ tư vấn từ <strong className="text-emerald-900">06:30 đến 21:30</strong> hằng ngày tại khu vực Hà Nội. Bạn có thể lưu mẫu yêu thích vào Bộ sưu tập hoặc nhắn Zalo để được hỗ trợ chi tiết!
+              </>
+            )}
           </p>
         </div>
 
@@ -196,7 +223,7 @@ export const AboutPage: React.FC = () => {
             onClick={() => setCurrentView('contact')}
             className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-white/90 hover:bg-white text-emerald-950 hover:text-emerald-800 font-bold text-xs border border-emerald-200 shadow-xs hover:shadow-md transition-all cursor-pointer"
           >
-            Xem Bản Đồ Chỉ Đường →
+            {featureFlags.canUseCart ? 'Xem Bản Đồ Chỉ Đường →' : 'Trang Liên Hệ →'}
           </button>
         </div>
       </div>

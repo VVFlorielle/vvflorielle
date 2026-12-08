@@ -26,7 +26,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
           Thư Viện Cẩm Nang Chăm Sóc &amp; Ý Nghĩa Hoa
         </h3>
         <p className="text-xs text-slate-500 max-w-md mx-auto">
-          Kiến thức hữu ích từ các nghệ nhân cắm hoa V&amp;V Florielle Hà Nội
+          Kinh nghiệm chăm sóc và giữ hoa tươi lâu từ V&amp;V Florielle Hà Nội
         </p>
       </div>
 
