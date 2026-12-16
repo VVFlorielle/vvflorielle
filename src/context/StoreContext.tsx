@@ -687,7 +687,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (typeof window === 'undefined' || isPopStateRef.current) return;
 
     let targetPath = '/';
-    let docTitle = 'V&V Florielle - Tiệm Hoa Nghệ Thuật & Thiết Kế Cao Cấp Hà Nội';
+    let docTitle = featureFlags.canUseCart
+      ? 'V&V Florielle - Tiệm Hoa Nghệ Thuật & Thiết Kế Cao Cấp Hà Nội'
+      : 'V&V Florielle - Nghệ Thuật Thiết Kế Hoa Hà Nội';
 
     if (cart) {
       targetPath = '/gio-hang';
@@ -709,7 +711,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           break;
         case 'about':
           targetPath = '/gioi-thieu';
-          docTitle = 'Giới Thiệu Tiệm Hoa | V&V Florielle';
+          docTitle = featureFlags.canUseCart ? 'Giới Thiệu Tiệm Hoa | V&V Florielle' : 'Về V&V Florielle';
           break;
         case 'contact':
           targetPath = '/lien-he';
@@ -734,7 +736,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         case 'store':
         default:
           targetPath = '/';
-          docTitle = 'V&V Florielle - Tiệm Hoa Nghệ Thuật & Thiết Kế Cao Cấp Hà Nội';
+          docTitle = featureFlags.canUseCart
+            ? 'V&V Florielle - Tiệm Hoa Nghệ Thuật & Thiết Kế Cao Cấp Hà Nội'
+            : 'V&V Florielle - Nghệ Thuật Thiết Kế Hoa Hà Nội';
           break;
       }
     }

@@ -31,7 +31,12 @@ export const ContactPage: React.FC = () => {
       return;
     }
     setIsSubmitted(true);
-    showToast('Cảm ơn bạn! Tiệm hoa V&V Florielle sẽ liên hệ tư vấn trong 5 phút.', 'success');
+    showToast(
+      featureFlags.canUseCart
+        ? 'Cảm ơn bạn! Tiệm hoa V&V Florielle sẽ liên hệ tư vấn trong 5 phút.'
+        : 'Cảm ơn bạn! V&V Florielle sẽ liên hệ tư vấn trong 5 phút.',
+      'success'
+    );
   };
 
   return (
@@ -50,7 +55,7 @@ export const ContactPage: React.FC = () => {
             <span>Trang chủ</span>
           </button>
           <span className="text-slate-300">/</span>
-          <span className="text-emerald-900 font-bold">Liên Hệ &amp; Ghé Tiệm</span>
+          <span className="text-emerald-900 font-bold">{featureFlags.canUseCart ? 'Liên Hệ & Ghé Tiệm' : 'Liên Hệ'}</span>
         </div>
 
         {/* Tiêu đề to căn giữa */}
@@ -338,7 +343,7 @@ export const ContactPage: React.FC = () => {
                     />
                     <div className="space-y-1">
                       <p className="text-xs font-bold text-slate-800">
-                        Tiệm Hoa Nghệ Thuật V&V Florielle
+                        {featureFlags.canUseCart ? 'Tiệm Hoa Nghệ Thuật V&V Florielle' : 'V&V Florielle'}
                       </p>
                       <p className="text-[11px] text-slate-400 max-w-[220px] leading-relaxed mx-auto">
                         {featureFlags.canUseCart

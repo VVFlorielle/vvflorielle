@@ -44,7 +44,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
           {/* Badge Centered */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/95 text-emerald-800 text-xs font-bold border border-emerald-300/80 shadow-xs mx-auto">
             <Sparkles className="w-3.5 h-3.5 text-emerald-600 animate-pulse" />
-            <span>{heroConfig.badge || 'Tiệm Hoa Nghệ Thuật V&V Florielle'}</span>
+            <span>{isCatalogue ? 'Nghệ Thuật Hoa V&V Florielle' : (heroConfig.badge || 'Tiệm Hoa Nghệ Thuật V&V Florielle')}</span>
           </div>
 
           {/* Welcome Title Centered */}
@@ -56,7 +56,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
             </div>
 
             <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-normal leading-normal sm:leading-tight text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 via-emerald-600 to-teal-700 inline-block drop-shadow-xs px-2 py-1">
-              Tiệm Hoa V&amp;V Florielle
+              {isCatalogue ? 'V&V Florielle' : 'Tiệm Hoa V&V Florielle'}
             </h1>
 
             {/* Subtitle / Slogan */}

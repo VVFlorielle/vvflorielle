@@ -143,7 +143,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                   <span className="truncate">{settings.name}</span>
                 </div>
                 <p className="text-[8px] min-[375px]:text-[9px] sm:text-xs text-slate-500 leading-tight mt-0.5 line-clamp-2">
-                  {settings.slogan}. Tiệm hoa nghệ thuật thiết kế cao cấp Hà Nội.
+                  {featureFlags.canUseCart
+                    ? `${settings.slogan}. Tiệm hoa nghệ thuật thiết kế cao cấp Hà Nội.`
+                    : 'Nghệ Thuật Hoa Tươi • Hoa Sáp • Hoa Lụa.'}
                 </p>
               </div>
 

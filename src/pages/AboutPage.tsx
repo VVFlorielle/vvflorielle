@@ -49,7 +49,7 @@ export const AboutPage: React.FC = () => {
           </span>
 
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-emerald-950 tracking-tight leading-tight text-center">
-            Tiệm Hoa Nghệ Thuật & Thiết Kế Hoa <br className="hidden sm:inline" />
+            {featureFlags.canUseCart ? 'Tiệm Hoa Nghệ Thuật & Thiết Kế Hoa' : 'Nghệ Thuật & Thiết Kế Hoa'} <br className="hidden sm:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 to-teal-600">
               V&V Florielle
             </span>
@@ -84,7 +84,7 @@ export const AboutPage: React.FC = () => {
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Câu Chuyện Của V&V Florielle</h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Khởi nguồn từ niềm yêu thích hoa lá và làm đồ thủ công tỉ mỉ, V&V Florielle được xây dựng như một tiệm hoa nhỏ gọn tại Hà Nội — nơi mỗi mẫu hoa được chăm chút cẩn thận theo đúng câu chuyện và mong muốn của người tặng.
+            Khởi nguồn từ niềm yêu thích hoa lá và làm đồ thủ công tỉ mỉ, V&V Florielle được xây dựng như một {featureFlags.canUseCart ? 'tiệm hoa nhỏ gọn' : 'góc hoa thủ công nhỏ gọn'} tại Hà Nội — nơi mỗi mẫu hoa được chăm chút cẩn thận theo đúng câu chuyện và mong muốn của người tặng.
           </p>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
             Dù là một bó hoa mừng sinh nhật giản dị, lẵng hoa khai trương trang nhã hay bó hoa cưới tinh khôi trong ngày trọng đại, từng bông hoa, giấy gói và dải ruy băng đều được lựa chọn và phối màu hài hòa.
