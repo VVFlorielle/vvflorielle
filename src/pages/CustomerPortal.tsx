@@ -514,7 +514,7 @@ export const CustomerPortal: React.FC = () => {
                 Minh Bạch &amp; Kiểm Soát Dữ Liệu Cá Nhân
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
-                Tiệm Hoa Tươi Nghệ Thuật V&amp;V Florielle cam kết bảo vệ dữ liệu cá nhân của quý khách theo các tiêu chuẩn pháp lý cao nhất của Việt Nam. Dữ liệu tài khoản của bạn được niêm phong chữ ký điện tử HMAC-SHA256 chống can thiệp trái phép.
+                {featureFlags.canUseCart ? 'Tiệm Hoa Tươi Nghệ Thuật V&V Florielle' : 'V&V Florielle'} cam kết bảo vệ dữ liệu cá nhân của quý khách theo các tiêu chuẩn pháp lý cao nhất của Việt Nam. Dữ liệu tài khoản của bạn được niêm phong chữ ký điện tử HMAC-SHA256 chống can thiệp trái phép.
               </p>
             </div>
           </div>
@@ -580,7 +580,7 @@ export const CustomerPortal: React.FC = () => {
             <p className="text-[11px] text-slate-500 leading-relaxed">
               {featureFlags.canUseCart
                 ? '1. Tiệm hoa chỉ thu thập thông tin cần thiết phục vụ giao nhận hoa tươi, thanh toán VietQR và chăm sóc hội viên.'
-                : '1. Tiệm hoa chỉ thu thập thông tin cần thiết phục vụ quản lý tài khoản hội viên, lưu Bộ sưu tập yêu thích và hỗ trợ tư vấn khách hàng.'}
+                : '1. V&V Florielle chỉ thu thập thông tin cần thiết phục vụ quản lý tài khoản hội viên, lưu Bộ sưu tập yêu thích và hỗ trợ tư vấn khách hàng.'}
               <br />
               2. Không chia sẻ, buôn bán dữ liệu cá nhân cho bên thứ ba dưới bất kỳ hình thức nào.
               {featureFlags.canUseCart && (

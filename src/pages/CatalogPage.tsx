@@ -23,7 +23,8 @@ export const CatalogPage: React.FC = () => {
     searchQuery,
     setSearchQuery,
     settings,
-    setCurrentView
+    setCurrentView,
+    featureFlags
   } = useStore();
 
   const [priceSort, setPriceSort] = useState<'default' | 'asc' | 'desc'>('default');
@@ -235,7 +236,7 @@ export const CatalogPage: React.FC = () => {
             <Flower2 className="w-12 h-12 text-slate-300 mx-auto mb-3" />
             <h3 className="font-bold text-base text-slate-700">Không tìm thấy mẫu hoa phù hợp</h3>
             <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
-              Thử tìm kiếm với từ khóa khác hoặc liên hệ tiệm hoa để được tư vấn cắm hoa theo yêu cầu riêng!
+              Thử tìm kiếm với từ khóa khác hoặc {featureFlags.canUseCart ? 'liên hệ tiệm hoa' : 'liên hệ V&V Florielle'} để được tư vấn cắm hoa theo yêu cầu riêng!
             </p>
             <button
               onClick={() => {

@@ -92,7 +92,9 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                 Chỉnh Sửa Hồ Sơ Cá Nhân
               </h3>
               <p className="text-[11px] text-slate-500">
-                Cập nhật thông tin để tiệm hoa phục vụ bạn chu đáo nhất
+                {featureFlags.canUseCart
+                  ? 'Cập nhật thông tin để tiệm hoa phục vụ bạn chu đáo nhất'
+                  : 'Cập nhật thông tin để V&V Florielle hỗ trợ bạn chu đáo nhất'}
               </p>
             </div>
           </div>

@@ -145,7 +145,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 <p className="text-[8px] min-[375px]:text-[9px] sm:text-xs text-slate-500 leading-tight mt-0.5 line-clamp-2">
                   {featureFlags.canUseCart
                     ? `${settings.slogan}. Tiệm hoa nghệ thuật thiết kế cao cấp Hà Nội.`
-                    : 'Nghệ Thuật Hoa Tươi • Hoa Sáp • Hoa Lụa.'}
+                    : 'Hoa Nghệ Thuật & Thiết Kế Hoa (Hoa Tươi • Hoa Sáp • Hoa Lụa).'}
                 </p>
               </div>
 

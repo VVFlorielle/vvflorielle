@@ -44,7 +44,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
           {featureFlags.canUseCart ? 'Chính Sách Bảo Mật Và Chính Sách Mua Hàng' : 'Chính Sách Bảo Mật Thông Tin Khách Hàng'}
         </h3>
         <p className="text-xs text-slate-500 max-w-lg mx-auto">
-          Quy định chính thức nhằm đảm bảo quyền lợi minh bạch và bảo mật thông tin giữa khách hàng và tiệm hoa nghệ thuật{' '}
+          Quy định chính thức nhằm đảm bảo quyền lợi minh bạch và bảo mật thông tin giữa khách hàng và {featureFlags.canUseCart ? 'tiệm hoa nghệ thuật' : 'không gian hoa nghệ thuật'}{' '}
           <strong className="text-slate-800">{settings.name || 'V&V Florielle'}</strong>
         </p>
       </div>

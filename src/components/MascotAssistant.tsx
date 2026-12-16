@@ -61,12 +61,12 @@ const FAQ_CHIPS = [
 
 const SHOWCASE_FAQ_CHIPS = [
   {
-    q: 'Chất lượng hoa tại tiệm thế nào?',
+    q: 'Chất lượng hoa tại V&V Florielle thế nào?',
     a: 'V&V Florielle tuyển chọn hoa tươi loại 1 mỗi sáng tại Hà Nội, cùng các dòng hoa sáp thơm lưu hương bền lâu và hoa lụa tinh tế.'
   },
   {
     q: 'Hoa thiết kế theo yêu cầu?',
-    a: 'Tiệm nhận tư vấn và phối hoa theo tone màu, dịp tặng và ngân sách riêng. Bạn có thể lưu mẫu yêu thích vào Bộ sưu tập hoặc nhắn Zalo để được tư vấn chi tiết nha! 🌸'
+    a: 'V&V Florielle nhận tư vấn và phối hoa theo tone màu, dịp tặng và ngân sách riêng. Bạn có thể lưu mẫu yêu thích vào Bộ sưu tập hoặc nhắn Zalo để được tư vấn chi tiết nha! 🌸'
   },
   {
     q: 'Bộ sưu tập yêu thích dùng thế nào?',
@@ -89,7 +89,7 @@ const MASCOT_TIPS = [
 ];
 
 const SHOWCASE_MASCOT_TIPS = [
-  '🌸 Tiệm Hoa V&V Florielle chào bạn nha! 💕',
+  '🌸 Hoa Nghệ Thuật V&V Florielle chào bạn nha! 💕',
   '🌷 Khám phá Bộ sưu tập hoa tươi loại 1, hoa sáp & hoa lụa cao cấp!',
   '🎀 Tặng kèm thiệp chúc mừng viết tay & ruy băng lụa cao cấp!',
   '✨ Cậu cần tư vấn chọn hoa theo tone màu & dịp tặng cứ nhắn tớ nhé! 💕',
@@ -139,7 +139,7 @@ export const MascotAssistant: React.FC = () => {
       id: 'msg-1',
       sender: 'mascot',
       text: !featureFlags.canUseCart
-        ? 'Chào bạn nha! Mình là Flori 🌸 - Trợ lý ảo của Tiệm Hoa V&V Florielle. Bạn cần mình tư vấn chọn mẫu hoa, ý nghĩa hoa hay liên hệ hỗ trợ nè?'
+        ? 'Chào bạn nha! Mình là Flori 🌸 - Trợ lý ảo của V&V Florielle. Bạn cần mình tư vấn chọn mẫu hoa, ý nghĩa hoa hay liên hệ hỗ trợ nè?'
         : 'Chào bạn nha! Mình là Flori 🌸 - Trợ lý ảo của Tiệm Hoa V&V Florielle. Bạn cần mình tư vấn chọn mẫu hoa, thời gian giao hàng hay chính sách cọc đơn nè?',
       time: 'Vừa xong'
     }
@@ -586,14 +586,14 @@ export const MascotAssistant: React.FC = () => {
                   </div>
                   <p className="text-[10px] text-emerald-100 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
-                    <span>Giải đáp thông tin tiệm hoa &amp; dịch vụ</span>
+                    <span>{isShowcaseMode ? 'Giải đáp mẫu hoa & hỗ trợ' : 'Giải đáp thông tin tiệm hoa & dịch vụ'}</span>
                   </p>
                 </div>
               </div>
 
                 <div className="flex items-center gap-1">
                   <button
-                    onClick={() => testCuteVoice('Chào bạn nha! Mình là trợ lý AI nữ của Tiệm Hoa V&V Florielle đây nè!')}
+                    onClick={() => testCuteVoice(isShowcaseMode ? 'Chào bạn nha! Mình là trợ lý AI nữ của V&V Florielle đây nè!' : 'Chào bạn nha! Mình là trợ lý AI nữ của Tiệm Hoa V&V Florielle đây nè!')}
                     className="p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/20 transition-colors"
                     title="Nghe thử giọng đọc AI nữ"
                   >

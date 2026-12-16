@@ -332,7 +332,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                     setIsExpanded(false);
                     setCurrentView('about');
                   }}
-                  title="Giới thiệu tiệm hoa"
+                  title={featureFlags.canUseCart ? 'Giới thiệu tiệm hoa' : 'Về V&V Florielle'}
                 >
                   <img src="/icons/icon-services-3d.png" alt="Giới thiệu" className="w-4 h-4 object-contain shrink-0" />
                   <span className="text-[10.5px] font-bold">Giới Thiệu</span>
@@ -554,8 +554,12 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   <Flower2 className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <div className="font-bold text-xs text-slate-900">Giới Thiệu Tiệm Hoa V&V Florielle</div>
-                  <div className="text-[10px] text-slate-500">Tiệm Hoa V&V Florielle • Câu chuyện nghệ thuật hoa</div>
+                  <div className="font-bold text-xs text-slate-900">
+                    {featureFlags.canUseCart ? 'Giới Thiệu Tiệm Hoa V&V Florielle' : 'Về V&V Florielle'}
+                  </div>
+                  <div className="text-[10px] text-slate-500">
+                    {featureFlags.canUseCart ? 'Tiệm Hoa V&V Florielle • Câu chuyện nghệ thuật hoa' : 'Hoa Nghệ Thuật • Câu chuyện thương hiệu'}
+                  </div>
                 </div>
               </div>
               <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
@@ -778,7 +782,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               type="button"
               onClick={handleAccountSwitchClick}
               className="min-w-0 flex-1 flex flex-col items-center justify-center h-[48px] py-0.5 px-0.5 rounded-2xl text-slate-600 hover:text-emerald-800 transition-all active:scale-95 cursor-pointer"
-              title={isAdmin ? ((currentView === 'admin' || currentView === 'owner') ? 'Chuyển sang Xem Web' : 'Vào Trang Quản Trị') : (currentView === 'customer' ? 'Chuyển sang Cửa Hàng' : 'Vào Trang Tài Khoản')}
+              title={isAdmin ? ((currentView === 'admin' || currentView === 'owner') ? 'Chuyển sang Xem Web' : 'Vào Trang Quản Trị') : (currentView === 'customer' ? (featureFlags.canUseCart ? 'Chuyển sang Cửa Hàng' : 'Về Trang Chủ') : 'Vào Trang Tài Khoản')}
             >
               {isAdmin ? (
                 (currentView === 'admin' || currentView === 'owner') ? (
@@ -794,8 +798,10 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 )
               ) : currentView === 'customer' ? (
                 <>
-                  <img src="/icons/icon-store-3d.png" alt="Cửa hàng" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
-                  <span className="text-[10px] sm:text-[10.5px] font-bold text-emerald-900 leading-snug tracking-tight truncate max-w-full text-center">Cửa Hàng</span>
+                  <img src="/icons/icon-store-3d.png" alt="Trang chủ" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                  <span className="text-[10px] sm:text-[10.5px] font-bold text-emerald-900 leading-snug tracking-tight truncate max-w-full text-center">
+                    {featureFlags.canUseCart ? 'Cửa Hàng' : 'Trang Chủ'}
+                  </span>
                 </>
               ) : (
                 <>
@@ -825,7 +831,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   ? 'bg-white/75 backdrop-blur-md border border-white/90 shadow-[0_2px_8px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] text-emerald-950 font-extrabold'
                   : 'text-slate-600 hover:text-emerald-800'
               }`}
-              title="Trang chủ tiệm hoa"
+              title={featureFlags.canUseCart ? 'Trang chủ tiệm hoa' : 'Trang chủ V&V Florielle'}
             >
               <img src="/icons/icon-home-3d.png" alt="Trang chủ" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Trang Chủ</span>
@@ -937,7 +943,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   ? 'bg-white/75 backdrop-blur-md border border-white/90 shadow-[0_2px_8px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] text-emerald-950 font-extrabold'
                   : 'text-slate-600 hover:text-emerald-800'
               }`}
-              title="Liên hệ tiệm hoa"
+              title={featureFlags.canUseCart ? 'Liên hệ tiệm hoa' : 'Liên hệ V&V Florielle'}
             >
               <PhoneCall className="w-5.5 h-5.5 text-emerald-700 mb-0.5 shrink-0" />
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Liên Hệ</span>

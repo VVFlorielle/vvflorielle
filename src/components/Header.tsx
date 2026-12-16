@@ -467,7 +467,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className="flex items-center justify-center cursor-pointer select-none group transition-transform hover:scale-105 active:scale-95 p-1"
-                title={`${settings.name || 'V&V Florielle'} - Tiệm hoa nghệ thuật & thiết kế hoa`}
+                title={`${settings.name || 'V&V Florielle'} - ${featureFlags.canUseCart ? 'Tiệm hoa nghệ thuật & thiết kế hoa' : 'Hoa Nghệ Thuật & Thiết Kế Hoa'}`}
               >
                 <img
                   src={settings.logoHorizontalUrl || '/logo-vvflorielle-horizontal.webp'}
@@ -690,11 +690,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className="flex items-center shrink-0 cursor-pointer select-none group py-0.5 px-0.5 transition-transform hover:scale-[1.03] active:scale-95"
-              title={`${settings.name || 'V&V Florielle'} - Tiệm hoa nghệ thuật & thiết kế hoa`}
+              title={`${settings.name || 'V&V Florielle'} - ${featureFlags.canUseCart ? 'Tiệm hoa nghệ thuật & thiết kế hoa' : 'Hoa Nghệ Thuật & Thiết Kế Hoa'}`}
             >
               <img
                 src={settings.logoHorizontalUrl || '/logo-vvflorielle-horizontal.webp'}
-                alt={settings.name || "Tiệm Hoa V&V Florielle"}
+                alt={settings.name || (featureFlags.canUseCart ? 'Tiệm Hoa V&V Florielle' : 'V&V Florielle')}
                 className="h-9 md:h-10 lg:h-16 xl:h-22 w-auto max-w-[96px] lg:max-w-none object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.15)] transition-transform duration-300"
               />
             </div>
@@ -717,7 +717,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   ? 'text-emerald-900 bg-white/70 font-bold border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
                   : 'text-slate-700 hover:text-emerald-700 hover:bg-white/40'
               }`}
-              title="Về trang chủ tiệm hoa"
+              title={featureFlags.canUseCart ? 'Về trang chủ tiệm hoa' : 'Về trang chủ V&V Florielle'}
             >
               <img src="/icons/icon-home-3d.png" alt="Trang chủ" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
               <span className="hidden xl:inline">Trang Chủ</span>
@@ -964,7 +964,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   ? 'text-emerald-900 bg-white/70 font-bold border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
                   : 'text-slate-700 hover:text-emerald-700 hover:bg-white/40'
               }`}
-              title="Về thương hiệu tiệm hoa V&V Florielle"
+              title={featureFlags.canUseCart ? 'Về thương hiệu tiệm hoa V&V Florielle' : 'Về V&V Florielle'}
             >
               <img src="/icons/icon-store-3d.png" alt="Giới thiệu" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
               <span className="hidden lg:inline">Giới Thiệu</span>

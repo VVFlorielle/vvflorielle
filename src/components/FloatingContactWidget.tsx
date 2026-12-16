@@ -164,7 +164,7 @@ export const FloatingContactWidget: React.FC = () => {
         className="floating-contact-widget fixed z-40 select-none cursor-grab active:cursor-grabbing opacity-100 scale-100"
         onPointerDown={handlePointerDown}
         onClick={handleWidgetClick}
-        title="Liên hệ tiệm hoa V&V Florielle"
+        title={featureFlags.canUseCart ? 'Liên hệ tiệm hoa V&V Florielle' : 'Liên hệ V&V Florielle'}
       >
         <div className="relative group">
           {/* Subtle pulse ring waves */}
@@ -402,7 +402,9 @@ export const FloatingContactWidget: React.FC = () => {
 
             {/* Footer note */}
             <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500">
-              <span>🌸 Tiệm hoa V&V Florielle hân hạnh phục vụ bạn</span>
+              <span>
+                🌸 {featureFlags.canUseCart ? 'Tiệm hoa V&V Florielle hân hạnh phục vụ bạn' : 'Hoa Nghệ Thuật V&V Florielle hân hạnh hỗ trợ bạn'}
+              </span>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
