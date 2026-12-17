@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Home, UtensilsCrossed } from 'lucide-react';
 
-const UNIFIED_SITE_ORIGIN = 'https://tiemnhovv.pages.dev';
+const GATEWAY_ORIGIN = 'https://vvbrandgateway.pages.dev';
+const BUMMI_ORIGIN = 'https://bummi.pages.dev';
 
 function resolvePeerUrls(): { snackUrl: string; gatewayUrl: string } {
   const envSnack = (import.meta as any).env?.VITE_SNACK_URL as string | undefined;
@@ -9,18 +10,24 @@ function resolvePeerUrls(): { snackUrl: string; gatewayUrl: string } {
 
   if (typeof window === 'undefined') {
     return {
-      snackUrl: envSnack || `${UNIFIED_SITE_ORIGIN}/bummi/`,
-      gatewayUrl: envGateway || `${UNIFIED_SITE_ORIGIN}/`,
+      snackUrl: envSnack || `${BUMMI_ORIGIN}/`,
+      gatewayUrl: envGateway || `${GATEWAY_ORIGIN}/`,
     };
   }
 
   const basePath = (((import.meta as any).env?.BASE_URL as string) || '/').replace(/\/+$/, '');
   const isUnifiedHost = Boolean(basePath) || window.location.hostname.includes('tiemnhovv.pages.dev');
-  const targetOrigin = isUnifiedHost ? window.location.origin : UNIFIED_SITE_ORIGIN;
+
+  if (isUnifiedHost) {
+    return {
+      snackUrl: envSnack || `${window.location.origin}/bummi/`,
+      gatewayUrl: envGateway || `${window.location.origin}/`,
+    };
+  }
 
   return {
-    snackUrl: envSnack || `${targetOrigin}/bummi/`,
-    gatewayUrl: envGateway || `${targetOrigin}/`,
+    snackUrl: envSnack || `${BUMMI_ORIGIN}/`,
+    gatewayUrl: envGateway || `${GATEWAY_ORIGIN}/`,
   };
 }
 
