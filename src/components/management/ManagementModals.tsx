@@ -1975,28 +1975,41 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   const handleDiscountPercentChange = (percent: number) => {
     const validPercent = Math.max(0, Math.min(90, percent));
     setDiscountPercent(validPercent);
+    if (originalPrice <= 0) {
+      setPrice(0);
+      return;
+    }
     if (validPercent === 0) {
       setPrice(originalPrice);
     } else {
       const discounted = Math.round((originalPrice * (1 - validPercent / 100)) / 1000) * 1000;
-      setPrice(Math.max(10000, discounted));
+      setPrice(Math.max(0, discounted));
     }
   };
 
   const handleOriginalPriceChange = (orig: number) => {
-    const validOrig = Math.max(0, orig);
+    const validOrig = Number.isFinite(orig) ? Math.max(0, orig) : 0;
     setOriginalPrice(validOrig);
+    if (validOrig === 0) {
+      setDiscountPercent(0);
+      setPrice(0);
+      return;
+    }
     if (discountPercent > 0) {
       const discounted = Math.round((validOrig * (1 - discountPercent / 100)) / 1000) * 1000;
-      setPrice(Math.max(10000, discounted));
+      setPrice(Math.max(0, discounted));
     } else {
       setPrice(validOrig);
     }
   };
 
   const handlePriceChange = (newPrice: number) => {
-    const validPrice = Math.max(0, newPrice);
+    const validPrice = Number.isFinite(newPrice) ? Math.max(0, newPrice) : 0;
     setPrice(validPrice);
+    if (validPrice === 0) {
+      setDiscountPercent(0);
+      return;
+    }
     if (originalPrice > validPrice && validPrice > 0) {
       setDiscountPercent(Math.round(((originalPrice - validPrice) / originalPrice) * 100));
     } else {
@@ -2050,18 +2063,15 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
       showToast('Vui lòng nhập tên mẫu hoa!', 'error');
       return;
     }
-    if (price <= 0) {
-      showToast('Giá bán phải lớn hơn 0đ!', 'error');
-      return;
-    }
-
-    const finalOriginalPrice = discountPercent > 0 && originalPrice > price ? originalPrice : undefined;
+    const normalizedPrice = Number.isFinite(price) && price > 0 ? price : 0;
+    const finalOriginalPrice =
+      normalizedPrice > 0 && discountPercent > 0 && originalPrice > normalizedPrice ? originalPrice : undefined;
 
     const savedProduct: FlowerProduct = {
       id: isEditMode && product ? product.id : `fl-${Date.now().toString().slice(-4)}`,
       name: name.trim(),
       categoryId,
-      price,
+      price: normalizedPrice,
       originalPrice: finalOriginalPrice,
       imageUrl: imageUrl.trim() || 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80',
       description: desc.trim(),
@@ -2069,7 +2079,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
       flowerTypes: flowers.split(',').map((f) => f.trim()).filter(Boolean),
       isAvailable,
       fulfillmentType,
-      tag: tag.trim() || (discountPercent > 0 ? `-${discountPercent}%` : undefined),
+      tag: tag.trim() || (normalizedPrice > 0 && discountPercent > 0 ? `-${discountPercent}%` : undefined),
       gradientTheme: product?.gradientTheme || {
         bg: 'from-emerald-500/10 to-teal-500/10',
         accent: '#059669',
@@ -2172,17 +2182,17 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                 {/* Original Price */}
                 <div className="space-y-1">
-                  <label className="font-semibold text-slate-700 block">Giá Gốc Niêm Yết (VNĐ) *</label>
+                  <label className="font-semibold text-slate-700 block">Giá Gốc Niêm Yết (VNĐ)</label>
                   <input
                     type="number"
                     step={10000}
-                    min={10000}
-                    required
-                    value={originalPrice}
-                    onChange={(e) => handleOriginalPriceChange(Number(e.target.value))}
+                    min={0}
+                    placeholder="Để trống = Liên hệ"
+                    value={originalPrice > 0 ? originalPrice : ''}
+                    onChange={(e) => handleOriginalPriceChange(e.target.value === '' ? 0 : Number(e.target.value))}
                     className="glass-input w-full text-xs py-2 px-3 rounded-xl font-mono font-bold border border-slate-200"
                   />
-                  <p className="text-[10px] text-slate-400">Giá gốc trước khi giảm</p>
+                  <p className="text-[10px] text-slate-400">Để trống hoặc 0 = Liên hệ để tham khảo</p>
                 </div>
 
                 {/* Discount % with quick presets */}
@@ -2201,13 +2211,28 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                       className="glass-input w-20 text-xs py-2 px-2.5 rounded-xl font-mono font-bold text-center border border-slate-200"
                     />
                     <div className="flex items-center gap-1 flex-1 overflow-x-auto">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOriginalPrice(0);
+                          setDiscountPercent(0);
+                          setPrice(0);
+                        }}
+                        className={`px-2 py-1.5 rounded-lg text-[10px] font-bold transition-all cursor-pointer whitespace-nowrap ${
+                          price <= 0
+                            ? 'bg-amber-500 text-white shadow-xs'
+                            : 'bg-white border border-slate-200 text-slate-600 hover:bg-amber-50'
+                        }`}
+                      >
+                        Liên hệ
+                      </button>
                       {[0, 10, 15, 20, 30].map((pct) => (
                         <button
                           key={pct}
                           type="button"
                           onClick={() => handleDiscountPercentChange(pct)}
                           className={`px-2 py-1.5 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
-                            discountPercent === pct
+                            price > 0 && discountPercent === pct
                               ? 'bg-emerald-600 text-white shadow-xs'
                               : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
                           }`}
@@ -2221,18 +2246,20 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
 
                 {/* Final Selling Price */}
                 <div className="space-y-1">
-                  <label className="font-semibold text-emerald-900 block">Giá Bán Thực Tế (VNĐ) *</label>
+                  <label className="font-semibold text-emerald-900 block">Giá Bán Thực Tế (VNĐ)</label>
                   <input
                     type="number"
                     step={10000}
-                    min={10000}
-                    required
-                    value={price}
-                    onChange={(e) => handlePriceChange(Number(e.target.value))}
+                    min={0}
+                    placeholder="Để trống = Liên hệ"
+                    value={price > 0 ? price : ''}
+                    onChange={(e) => handlePriceChange(e.target.value === '' ? 0 : Number(e.target.value))}
                     className="glass-input w-full text-xs py-2 px-3 rounded-xl font-mono font-black text-emerald-700 bg-white border-2 border-emerald-400/80 shadow-xs"
                   />
                   <p className="text-[10px] text-emerald-700 font-medium">
-                    {discountPercent > 0
+                    {price <= 0
+                      ? 'Hiển thị: Liên hệ để tham khảo'
+                      : discountPercent > 0
                       ? `Tiết kiệm ${(originalPrice - price).toLocaleString('vi-VN')} đ`
                       : 'Bán theo đúng giá gốc'}
                   </p>

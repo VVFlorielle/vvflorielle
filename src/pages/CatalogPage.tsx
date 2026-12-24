@@ -28,7 +28,7 @@ export const CatalogPage: React.FC = () => {
   } = useStore();
 
   const [priceSort, setPriceSort] = useState<'default' | 'asc' | 'desc'>('default');
-  const [priceRange, setPriceRange] = useState<'all' | 'under500' | '500to1000' | 'over1000'>('all');
+  const [priceRange, setPriceRange] = useState<'all' | 'under-200' | '200-300' | 'over-300'>('all');
 
   // Filter products
   const filteredProducts = products.filter((p) => {
@@ -42,9 +42,9 @@ export const CatalogPage: React.FC = () => {
       const matchDesc = p.description.toLowerCase().includes(q);
       if (!matchName && !matchFlower && !matchDesc) return false;
     }
-    if (priceRange === 'under500' && p.price >= 500000) return false;
-    if (priceRange === '500to1000' && (p.price < 500000 || p.price > 1000000)) return false;
-    if (priceRange === 'over1000' && p.price <= 1000000) return false;
+    if (priceRange === 'under-200' && (p.price <= 0 || p.price >= 200000)) return false;
+    if (priceRange === '200-300' && (p.price < 200000 || p.price > 300000)) return false;
+    if (priceRange === 'over-300' && p.price <= 300000) return false;
     return true;
   });
 
@@ -143,7 +143,7 @@ export const CatalogPage: React.FC = () => {
             🌸 Tất Cả ({products.length})
           </button>
           {categories
-            .filter((cat) => cat.id !== 'all')
+            .filter((cat) => cat.id !== 'all' && products.some((p) => p.categoryId === cat.id))
             .map((cat) => {
               const count = products.filter((p) => p.categoryId === cat.id).length;
               return (
@@ -185,9 +185,9 @@ export const CatalogPage: React.FC = () => {
               className="py-2 px-3 rounded-xl text-xs bg-white/90 border border-slate-200 text-slate-700 font-semibold focus:outline-none cursor-pointer"
             >
               <option value="all">Khoảng giá: Tất cả</option>
-              <option value="under500">Dưới 500.000đ</option>
-              <option value="500to1000">500.000đ - 1.000.000đ</option>
-              <option value="over1000">Trên 1.000.000đ</option>
+              <option value="under-200">Dưới 200.000đ</option>
+              <option value="200-300">200.000đ - 300.000đ</option>
+              <option value="over-300">Trên 300.000đ</option>
             </select>
 
             {/* Price Sort */}

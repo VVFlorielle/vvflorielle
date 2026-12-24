@@ -96,9 +96,10 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
       ...(customer?.tags || []).map((t) => t.toLowerCase())
     ].filter((t: string) => t && t.length > 1);
 
-    // Candidates: Products with modest discounts (10% - 20%) or top quality flowers
-    const discounted = products.filter((p) => p.originalPrice && p.originalPrice > p.price);
-    const pool = discounted.length >= 4 ? discounted : products;
+    // Candidates: Products with valid price > 0 (prefer modest discounts or top quality flowers)
+    const pricedProducts = products.filter((p) => p.price > 0);
+    const discounted = pricedProducts.filter((p) => p.originalPrice && p.originalPrice > p.price);
+    const pool = discounted.length >= 4 ? discounted : pricedProducts;
 
     // Score and rank candidates based on customer profile & behavior
     const scored = pool.map((p) => {

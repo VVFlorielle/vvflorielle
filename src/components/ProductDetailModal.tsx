@@ -217,9 +217,9 @@ export const ProductDetailModal: React.FC = () => {
 
               <div className="flex items-baseline gap-2 mb-3">
                 <span className="text-xl font-black text-[#ee4d2d] fixed-semantic product-price tracking-tight">
-                  {formatPrice(selectedProduct.price)}
+                  {selectedProduct.price > 0 ? formatPrice(selectedProduct.price) : 'Liên hệ để tham khảo'}
                 </span>
-                {featureFlags.canUseFlashSale && selectedProduct.originalPrice && selectedProduct.originalPrice > selectedProduct.price && (
+                {featureFlags.canUseFlashSale && selectedProduct.price > 0 && selectedProduct.originalPrice && selectedProduct.originalPrice > selectedProduct.price && (
                   <span className="text-xs text-slate-400 line-through">
                     {formatPrice(selectedProduct.originalPrice)}
                   </span>
@@ -330,7 +330,7 @@ export const ProductDetailModal: React.FC = () => {
             </div>
 
             {/* Quantity and Actions */}
-            {featureFlags.canUseCart ? (
+            {featureFlags.canUseCart && selectedProduct.price > 0 ? (
             <div className="pt-3 border-t border-slate-200 flex items-center gap-2 sm:gap-3">
               <div className="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white shrink-0">
                 <button
@@ -488,7 +488,7 @@ export const ProductDetailModal: React.FC = () => {
                       {rel.name}
                     </h4>
                     <div className="text-[11px] font-black text-[#ee4d2d] fixed-semantic product-price tracking-tight">
-                      {formatPrice(rel.price)}
+                      {rel.price > 0 ? formatPrice(rel.price) : 'Liên hệ để tham khảo'}
                     </div>
                   </div>
                 </div>

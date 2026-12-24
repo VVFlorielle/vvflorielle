@@ -27,8 +27,8 @@ export const CategoryVisualGrid: React.FC<CategoryVisualGridProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
-        {categories.filter((c) => c.id !== 'all').map((cat) => {
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-3.5 max-w-4xl mx-auto">
+        {categories.filter((c) => c.id !== 'all' && products.some((p) => p.categoryId === c.id)).map((cat) => {
           const count = products.filter((p) => p.categoryId === cat.id).length;
           return (
             <div

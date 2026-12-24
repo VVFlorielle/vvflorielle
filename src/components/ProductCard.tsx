@@ -122,7 +122,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           >
             <Eye className="w-4 h-4" />
           </button>
-          {product.isAvailable && featureFlags.canUseCart ? (
+          {product.isAvailable && product.price > 0 && featureFlags.canUseCart ? (
             <button
               onClick={handleAddToCartOnly}
               className="p-2.5 rounded-full bg-emerald-600 text-white hover:bg-emerald-700 shadow-md transition-all hover:scale-110"
@@ -185,24 +185,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         {/* Price & Actions: 2 nút đặt bên dưới giá tiền để không bị ép ngang */}
         <div className="mt-2.5 sm:mt-3.5 pt-2 sm:pt-2.5 border-t border-slate-100 flex flex-col gap-2">
-          {/* Hàng trên: Giá tiền đỏ cam chuẩn thương mại điện tử - Không bị đổi theo branding */}
+          {/* Hàng trên: Giá tiền đỏ cam chuẩn thương mại điện tử - Hoặc "Liên hệ để tham khảo" nếu chưa nhập giá */}
           <div className="min-w-0">
             <div
               className={`font-black text-[#ee4d2d] leading-tight fixed-semantic product-price tracking-tight ${
-                product.price >= 1000000 ? 'text-[13px] min-[375px]:text-sm sm:text-base' : 'text-sm sm:text-base'
+                product.price <= 0
+                  ? 'text-[11px] min-[375px]:text-xs sm:text-[13px]'
+                  : product.price >= 1000000
+                  ? 'text-[13px] min-[375px]:text-sm sm:text-base'
+                  : 'text-sm sm:text-base'
               }`}
             >
-              {formatPrice(product.price)}
+              {product.price > 0 ? formatPrice(product.price) : 'Liên hệ để tham khảo'}
             </div>
-            {featureFlags.canUseFlashSale && product.originalPrice && product.originalPrice > product.price && (
+            {featureFlags.canUseFlashSale && product.price > 0 && product.originalPrice && product.originalPrice > product.price && (
               <div className="text-[10px] sm:text-[11px] text-slate-400 line-through">
                 {formatPrice(product.originalPrice)}
               </div>
             )}
           </div>
 
-          {/* Hàng dưới: Chế độ Bán Hàng [Thêm giỏ + Đặt hoa] vs Chế độ Trưng Bày [Lưu Bộ sưu tập + Tư vấn Zalo] */}
-          {featureFlags.canUseCart ? (
+          {/* Hàng dưới: Chế độ Bán Hàng (khi có giá > 0) vs Chế độ Trưng Bày / Giá Liên Hệ */}
+          {featureFlags.canUseCart && product.price > 0 ? (
           <div className="grid grid-cols-2 gap-1.5 w-full">
             <button
               type="button"

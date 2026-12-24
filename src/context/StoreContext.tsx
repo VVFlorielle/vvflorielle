@@ -832,11 +832,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
 
-  // Persistence Loaders (Enforce clean sync of exactly 54 products - 9 per category)
+  // Persistence Loaders (Enforce clean sync of real V&V Florielle bouquet catalog)
   const [products, setProducts] = useState<FlowerProduct[]>(() => {
+    const CATALOG_VERSION = 'v8_23_real_bouquets_sync';
     const catalogVersion = localStorage.getItem('vvf_products_catalog_version');
-    if (catalogVersion !== 'v7_54_products_webp_sync') {
-      localStorage.setItem('vvf_products_catalog_version', 'v7_54_products_webp_sync');
+    if (catalogVersion !== CATALOG_VERSION) {
+      localStorage.setItem('vvf_products_catalog_version', CATALOG_VERSION);
       localStorage.setItem('vvf_products', JSON.stringify(INITIAL_PRODUCTS));
       return INITIAL_PRODUCTS;
     }
@@ -846,10 +847,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) {
           const filtered = parsed.filter((p: FlowerProduct) => isProductForCurrentStore(p));
-          if (filtered.length >= 54) {
-            const requiredCats = ['khai-truong', 'sinh-nhat', 'tinh-yeu', 'lan-ho-diep', 'chuc-mung', 'chia-buon'];
-            const isComplete = requiredCats.every((cId) => filtered.filter((p: FlowerProduct) => p.categoryId === cId).length >= 9);
-            if (isComplete) return filtered.map((p: FlowerProduct) => ({ ...p, imageUrl: resolveAppAssetUrl(p.imageUrl) }));
+          if (filtered.length > 0) {
+            return filtered.map((p: FlowerProduct) => ({ ...p, imageUrl: resolveAppAssetUrl(p.imageUrl) }));
           }
         }
       } catch (e) {}
@@ -1753,22 +1752,32 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const archivedOrigIds = new Set(
         archivedProducts.map((a) => a.originalProduct?.id).filter(Boolean)
       );
+      const initialIds = new Set(INITIAL_PRODUCTS.map((p) => p.id));
+      const legacyDummyImgRegex = /\/products\/fl-(2[4-9]|[3-5][0-9])\.webp$/i;
       const storeProds = (remoteProds || []).filter(
-        (rp) => isProductForCurrentStore(rp) && !archivedOrigIds.has(rp.id)
+        (rp) =>
+          isProductForCurrentStore(rp) &&
+          !archivedOrigIds.has(rp.id) &&
+          !legacyDummyImgRegex.test(String(rp.imageUrl || ''))
       );
       if (!isMounted || storeProds.length === 0) return;
       setProducts((prev) => {
         const prodMap = new Map(prev.map((p) => [p.id, p]));
         storeProds.forEach((rp) => {
+          // Only merge custom/edited products or remote products matching our real catalog IDs
           if (prodMap.has(rp.id)) {
-            prodMap.set(rp.id, { ...prodMap.get(rp.id)!, ...rp });
+            const existing = prodMap.get(rp.id)!;
+            // Preserve local updated real catalog image/price if remote still holds legacy >350k mock values for fl-01..fl-23
+            const isLegacyRemoteMock = initialIds.has(rp.id) && rp.price > 400000;
+            if (!isLegacyRemoteMock) {
+              prodMap.set(rp.id, { ...existing, ...rp });
+            }
           } else {
             prodMap.set(rp.id, rp);
           }
         });
         const merged = Array.from(prodMap.values());
-        // Bảo tồn tối thiểu 54 mẫu hoa theo Quy Định Kỷ Luật Số 3
-        return merged.length >= 54 ? merged : prev;
+        return merged.length > 0 ? merged : prev;
       });
     }).catch(() => {});
     return () => { isMounted = false; };

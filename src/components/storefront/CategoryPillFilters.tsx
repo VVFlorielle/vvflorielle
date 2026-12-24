@@ -8,8 +8,8 @@ interface CategoryPillFiltersProps {
   setSelectedCategory: (id: CategoryId) => void;
   searchQuery: string;
   setSearchQuery: (q: string) => void;
-  priceFilter: 'all' | 'under-500' | '500-1000' | 'over-1000';
-  setPriceFilter: (p: 'all' | 'under-500' | '500-1000' | 'over-1000') => void;
+  priceFilter: 'all' | 'under-200' | '200-300' | 'over-300';
+  setPriceFilter: (p: 'all' | 'under-200' | '200-300' | 'over-300') => void;
   sortOption: 'popular' | 'price-asc' | 'price-desc' | 'newest';
   setSortOption: (s: 'popular' | 'price-asc' | 'price-desc' | 'newest') => void;
   currentCategoryName: string;
@@ -101,34 +101,34 @@ export const CategoryPillFilters: React.FC<CategoryPillFiltersProps> = ({
             Tất cả
           </button>
           <button
-            onClick={() => setPriceFilter('under-500')}
+            onClick={() => setPriceFilter('under-200')}
             className={`px-3 py-1 rounded-xl transition-all text-xs cursor-pointer ${
-              priceFilter === 'under-500'
+              priceFilter === 'under-200'
                 ? 'glass-btn-emerald-jewel font-semibold'
                 : 'glass-btn-base text-slate-600'
             }`}
           >
-            Dưới 500k
+            Dưới 200k
           </button>
           <button
-            onClick={() => setPriceFilter('500-1000')}
+            onClick={() => setPriceFilter('200-300')}
             className={`px-3 py-1 rounded-xl transition-all text-xs cursor-pointer ${
-              priceFilter === '500-1000'
+              priceFilter === '200-300'
                 ? 'glass-btn-emerald-jewel font-semibold'
                 : 'glass-btn-base text-slate-600'
             }`}
           >
-            500k - 1 triệu
+            200k - 300k
           </button>
           <button
-            onClick={() => setPriceFilter('over-1000')}
+            onClick={() => setPriceFilter('over-300')}
             className={`px-3 py-1 rounded-xl transition-all text-xs cursor-pointer ${
-              priceFilter === 'over-1000'
+              priceFilter === 'over-300'
                 ? 'glass-btn-emerald-jewel font-semibold'
                 : 'glass-btn-base text-slate-600'
             }`}
           >
-            Trên 1 triệu
+            Trên 300k
           </button>
         </div>
 

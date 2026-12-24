@@ -35,7 +35,7 @@ export const PublicStore: React.FC = () => {
   } = useStore();
 
   const [sortOption, setSortOption] = useState<'popular' | 'price-asc' | 'price-desc' | 'newest'>('popular');
-  const [priceFilter, setPriceFilter] = useState<'all' | 'under-500' | '500-1000' | 'over-1000'>('all');
+  const [priceFilter, setPriceFilter] = useState<'all' | 'under-200' | '200-300' | 'over-300'>('all');
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   const currentCategoryData = categories.find((c) => c.id === selectedCategory) || categories[0];
@@ -50,9 +50,9 @@ export const PublicStore: React.FC = () => {
       const matchFlower = p.flowerTypes?.some((f) => f.toLowerCase().includes(q));
       if (!matchName && !matchDesc && !matchFlower) return false;
     }
-    if (priceFilter === 'under-500' && p.price >= 500000) return false;
-    if (priceFilter === '500-1000' && (p.price < 500000 || p.price > 1000000)) return false;
-    if (priceFilter === 'over-1000' && p.price <= 1000000) return false;
+    if (priceFilter === 'under-200' && (p.price <= 0 || p.price >= 200000)) return false;
+    if (priceFilter === '200-300' && (p.price < 200000 || p.price > 300000)) return false;
+    if (priceFilter === 'over-300' && p.price <= 300000) return false;
     return true;
   });
 
@@ -99,7 +99,7 @@ export const PublicStore: React.FC = () => {
 
       {/* 3. Category Filter & Search Bar */}
       <CategoryPillFilters
-        categories={categories}
+        categories={categories.filter((c) => products.some((p) => p.categoryId === c.id))}
         selectedCategory={selectedCategory}
         setSelectedCategory={setSelectedCategory}
         searchQuery={searchQuery}

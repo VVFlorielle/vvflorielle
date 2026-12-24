@@ -615,9 +615,9 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                       {/* Price Row with Discount */}
                       <div className="flex items-baseline gap-2 mt-1">
                         <span className="font-black text-sm text-emerald-700">
-                          {formatPrice(product.price)}
+                          {product.price > 0 ? formatPrice(product.price) : 'Liên hệ để tham khảo'}
                         </span>
-                        {product.originalPrice && product.originalPrice > product.price && (
+                        {product.price > 0 && product.originalPrice && product.originalPrice > product.price && (
                           <span className="text-[11px] text-slate-400 line-through">
                             {formatPrice(product.originalPrice)}
                           </span>
@@ -1028,7 +1028,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                                 {p.flowerTypes?.join(', ') || p.description}
                               </div>
                               <div className="font-extrabold text-[11px] text-emerald-700 mt-0.5">
-                                {formatPrice(p.price)}
+                                {p.price > 0 ? formatPrice(p.price) : 'Liên hệ để tham khảo'}
                               </div>
                             </td>
 
@@ -1178,7 +1178,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                             </p>
                           )}
                           <div className="font-extrabold text-xs text-emerald-700 mt-0.5">
-                            {formatPrice(p.price)}
+                            {p.price > 0 ? formatPrice(p.price) : 'Liên hệ để tham khảo'}
                           </div>
                         </div>
                       </div>
