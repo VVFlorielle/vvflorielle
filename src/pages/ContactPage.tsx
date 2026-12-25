@@ -62,7 +62,7 @@ export const ContactPage: React.FC = () => {
         <div className="relative z-10 max-w-3xl mx-auto space-y-2.5 text-center flex flex-col items-center">
           <span className="inline-flex items-center justify-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10.5px] font-black tracking-wider uppercase mx-auto">
             <Sparkles className="w-3 h-3 text-emerald-600" />
-            {featureFlags.canUseCart ? (settings.address || 'Quận Cầu Giấy, TP. Hà Nội') : 'Quận Cầu Giấy, TP. Hà Nội'}
+            {settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội'}
           </span>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-emerald-950 tracking-tight text-center">
             Liên Hệ V&amp;V Florielle
@@ -104,7 +104,7 @@ export const ContactPage: React.FC = () => {
                       Khu vực phục vụ:
                     </strong>
                     <span className="text-slate-600 leading-relaxed font-medium">
-                      {featureFlags.canUseCart ? (settings.address || 'Quận Cầu Giấy, TP. Hà Nội') : 'Quận Cầu Giấy, TP. Hà Nội'}
+                      {settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội'}
                     </span>
                   </div>
                 </div>
@@ -123,7 +123,7 @@ export const ContactPage: React.FC = () => {
                   <Clock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-800 block">Giờ mở cửa hỗ trợ:</strong>
-                    <span className="text-slate-600">{settings.openingHours || '06:30 - 21:30'} (Cả tuần)</span>
+                    <span className="text-slate-600">{settings.openingHours || '07:30 - 22:00'} (Cả tuần)</span>
                   </div>
                 </div>
 
@@ -181,13 +181,13 @@ export const ContactPage: React.FC = () => {
                       {featureFlags.canUseCart ? 'Bản Đồ Chỉ Đường' : 'Khu Vực Hà Nội'}
                     </h3>
                     <p className="text-[10.5px] text-slate-400">
-                      {featureFlags.canUseCart ? (settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội') : 'Quận Cầu Giấy, TP. Hà Nội'}
+                      {settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội'}
                     </p>
                   </div>
                 </div>
 
                 <a
-                  href={featureFlags.canUseCart ? 'https://maps.google.com/?q=105+Doan+Ke+Thien+Cau+Giay+Ha+Noi' : 'https://maps.google.com/?q=Cau+Giay,+Ha+Noi'}
+                  href={`https://maps.google.com/?q=${encodeURIComponent(settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-bold flex items-center gap-1 transition-all"
@@ -201,7 +201,7 @@ export const ContactPage: React.FC = () => {
               {/* Map Embed Chiều Cao Cân Xứng Khối Thông Tin */}
               <div className="w-full h-56 sm:h-64 lg:h-[260px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 relative shadow-inner">
                 <iframe
-                  title={featureFlags.canUseCart ? 'Bản đồ chỉ đường 105 Doãn Kế Thiện' : 'Bản đồ khu vực Quận Cầu Giấy, Hà Nội'}
+                  title="Bản đồ chỉ đường 105 Doãn Kế Thiện, Phú Diễn, Hà Nội"
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.8978580045437!2d105.7744319758784!3d21.03677278750247!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x313454b56839b369%3A0xe54ef99723ec0eb!2zMTA1IMSQb8OjbbiBL4bq_IFRoaeG7h24sIE1haSBE4buLY2gsIEPhuqd1IEdp4bqleSwgSMOgIE7hu5lp!5e0!3m2!1svi!2s!4v1700000000000!5m2!1svi!2s"
                   className="w-full h-full border-0"
                   loading="lazy"
@@ -213,8 +213,8 @@ export const ContactPage: React.FC = () => {
             <div className="pt-1">
               <p className="text-[11px] text-slate-500 text-center font-medium">
                 {featureFlags.canUseCart
-                  ? '📍 Phục vụ giao hoa khu vực Quận Cầu Giấy & nội thành Hà Nội'
-                  : '📍 Phục vụ tư vấn tại khu vực Quận Cầu Giấy & Hà Nội'}
+                  ? '📍 Phục vụ giao hoa khu vực Phú Diễn, Cầu Giấy & nội thành Hà Nội'
+                  : '📍 Phục vụ tư vấn tại khu vực Phú Diễn & Hà Nội'}
               </p>
             </div>
           </div>
@@ -347,8 +347,8 @@ export const ContactPage: React.FC = () => {
                       </p>
                       <p className="text-[11px] text-slate-400 max-w-[220px] leading-relaxed mx-auto">
                         {featureFlags.canUseCart
-                          ? `${settings.address || 'Quận Cầu Giấy, TP. Hà Nội'} • Chụp ảnh gửi mẫu duyệt qua Zalo trước khi giao`
-                          : 'Quận Cầu Giấy, TP. Hà Nội • Hỗ trợ tư vấn chọn mẫu qua Hotline & Zalo'}
+                          ? `${settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội'} • Chụp ảnh gửi mẫu duyệt qua Zalo trước khi giao`
+                          : `${settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội'} • Hỗ trợ tư vấn chọn mẫu qua Hotline & Zalo`}
                       </p>
                     </div>
                   </div>

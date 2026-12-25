@@ -93,7 +93,7 @@ export const AdminLockScreenModal: React.FC = () => {
               className="w-full py-2.5 rounded-2xl text-xs text-slate-500 hover:text-rose-600 hover:bg-rose-50 font-semibold cursor-pointer transition-colors flex items-center justify-center gap-1.5"
             >
               <LogOut className="w-4 h-4" />
-              <span>Đăng xuất thoát hẳn phiên quản trị</span>
+              <span>Đăng Xuất Quản Trị</span>
             </button>
           </div>
         </form>

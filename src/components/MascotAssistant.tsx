@@ -55,7 +55,7 @@ const FAQ_CHIPS = [
   },
   {
     q: 'Địa chỉ tiệm hoa ở đâu?',
-    a: 'Tiệm Hoa V&V Florielle mở cửa từ 06:30 đến 21:30 tất cả các ngày trong tuần tại khu vực Quận Cầu Giấy, TP. Hà Nội. Bạn có thể bấm mục Liên Hệ để nhắn Zalo hoặc gọi Hotline nhé!'
+    a: 'Tiệm Hoa V&V Florielle mở cửa từ 07:30 đến 22:00 tất cả các ngày trong tuần tại 105 Doãn Kế Thiện, Phú Diễn, Hà Nội. Bạn có thể bấm mục Liên Hệ để nhắn Zalo hoặc gọi Hotline 0973.973.161 nhé!'
   }
 ];
 
@@ -74,7 +74,7 @@ const SHOWCASE_FAQ_CHIPS = [
   },
   {
     q: 'Khu vực hỗ trợ ở đâu?',
-    a: 'V&V Florielle hỗ trợ tư vấn mẫu hoa từ 06:30 đến 21:30 tất cả các ngày trong tuần tại khu vực Quận Cầu Giấy, Hà Nội. Bạn có thể xem thông tin tại mục Liên Hệ nhé!'
+    a: 'V&V Florielle hỗ trợ tư vấn mẫu hoa từ 07:30 đến 22:00 tất cả các ngày trong tuần tại 105 Doãn Kế Thiện, Phú Diễn, Hà Nội. Bạn có thể xem thông tin tại mục Liên Hệ nhé!'
   }
 ];
 

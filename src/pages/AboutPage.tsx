@@ -18,9 +18,7 @@ import {
 
 export const AboutPage: React.FC = () => {
   const { settings, setCurrentView, featureFlags } = useStore();
-  const displayAddress = featureFlags.canUseCart
-    ? settings.address || 'Quận Cầu Giấy, TP. Hà Nội'
-    : 'Quận Cầu Giấy, TP. Hà Nội';
+  const displayAddress = settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội';
 
   return (
     <div className="container pt-2 sm:pt-3 pb-3 space-y-6 sm:space-y-8 animate-in fade-in duration-300">
@@ -201,11 +199,11 @@ export const AboutPage: React.FC = () => {
           <p className="text-xs text-slate-600 leading-relaxed">
             {featureFlags.canUseCart ? (
               <>
-                Thời gian nhận hỗ trợ và làm hoa từ <strong className="text-emerald-900">06:30 đến 21:30</strong> hàng ngày tại khu vực Hà Nội. Bạn có thể chọn mẫu trực tiếp hoặc nhắn Zalo để V&amp;V Florielle tư vấn cụ thể nhé!
+                Thời gian nhận hỗ trợ và làm hoa từ <strong className="text-emerald-900">{settings.openingHours || '07:30 - 22:00'}</strong> hàng ngày tại khu vực Hà Nội. Bạn có thể chọn mẫu trực tiếp hoặc nhắn Zalo để V&amp;V Florielle tư vấn cụ thể nhé!
               </>
             ) : (
               <>
-                Thời gian hỗ trợ tư vấn từ <strong className="text-emerald-900">06:30 đến 21:30</strong> hằng ngày tại khu vực Hà Nội. Bạn có thể lưu mẫu yêu thích vào Bộ sưu tập hoặc nhắn Zalo để được hỗ trợ chi tiết!
+                Thời gian hỗ trợ tư vấn từ <strong className="text-emerald-900">{settings.openingHours || '07:30 - 22:00'}</strong> hằng ngày tại khu vực Hà Nội. Bạn có thể lưu mẫu yêu thích vào Bộ sưu tập hoặc nhắn Zalo để được hỗ trợ chi tiết!
               </>
             )}
           </p>

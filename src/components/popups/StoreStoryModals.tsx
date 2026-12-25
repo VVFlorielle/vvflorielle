@@ -56,7 +56,7 @@ export const GuaranteeModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
         </div>
       </div>
       <button onClick={onClose} className="btn-primary w-full text-xs py-2.5 rounded-xl shadow-md cursor-pointer">
-        {featureFlags.canUseCart ? 'Đã hiểu & Tiếp tục mua sắm' : 'Đã hiểu & Tiếp tục tham quan'}
+        {featureFlags.canUseCart ? 'Tiếp Tục Mua Sắm' : 'Tiếp Tục Xem'}
       </button>
     </div>
   );
@@ -81,12 +81,12 @@ export const LocationsModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
         <div className="space-y-1 pb-2 border-b border-slate-200">
           <div className="font-bold text-slate-900 flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            {featureFlags.canUseCart ? 'Tiệm Hoa V&V Florielle Cầu Giấy' : 'Khu vực Cầu Giấy, Hà Nội'}
+            V&amp;V Florielle Hà Nội
           </div>
           <p className="text-slate-600 text-xs font-medium">
-            {featureFlags.canUseCart ? settings.address : 'Quận Cầu Giấy, TP. Hà Nội'}
+            {settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội'}
           </p>
-          <p className="text-slate-500 text-[11px]">Giờ hỗ trợ: {settings.openingHours}</p>
+          <p className="text-slate-500 text-[11px]">Giờ hỗ trợ: {settings.openingHours || '07:30 - 22:00'}</p>
           {featureFlags.canUseCart && (
           <p className="text-slate-500 text-[11px]">
             Giao hỏa tốc chỉ từ 15 phút nội thành &amp; 60 phút ngoại thành Hà Nội
@@ -125,7 +125,7 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
           Dịch Vụ Hoa Tươi Nghệ Thuật Chuyên Nghiệp
         </h3>
         <p className="text-xs text-slate-500 max-w-lg mx-auto">
-          {featureFlags.canUseCart ? settings.address : 'Quận Cầu Giấy, TP. Hà Nội'} • Đáp ứng trọn vẹn mọi nhu cầu quà tặng và sự kiện
+          {settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội'} • Đáp ứng trọn vẹn mọi nhu cầu quà tặng và sự kiện
         </p>
       </div>
 
@@ -263,7 +263,7 @@ export const AboutUsModalContent: React.FC<StoryModalProps> = ({ onClose }) => {
         }}
         className="btn-primary w-full text-xs py-2.5 rounded-xl shadow-md cursor-pointer"
       >
-        Xem Trang Giới Thiệu Đầy Đủ →
+        Xem Giới Thiệu →
       </button>
     </div>
   );

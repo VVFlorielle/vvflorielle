@@ -114,9 +114,9 @@ export const ManagementOverviewHero: React.FC<ManagementOverviewHeroProps> = ({
               title={chimeOn ? 'Đang bật chuông đơn mới - Bấm để tắt' : 'Đang tắt chuông đơn - Bấm để bật'}
             >
               <img
-                src="/icons/icon-bell-3d.png"
+                src="/icons/2d/icon-bell-2d.webp"
                 alt="Chuông"
-                className={`w-3.5 h-3.5 object-contain shrink-0 transition-opacity ${chimeOn ? 'opacity-100' : 'opacity-40 grayscale'}`}
+                className={`w-4 h-4 object-contain shrink-0 transition-opacity ${chimeOn ? 'opacity-100' : 'opacity-40 grayscale'}`}
               />
               <span className="text-[11px] sm:text-xs">{chimeOn ? 'Chuông: Bật' : 'Chuông: Tắt'}</span>
             </button>

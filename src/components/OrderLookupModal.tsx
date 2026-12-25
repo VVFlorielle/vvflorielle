@@ -366,7 +366,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Nhập SĐT đặt hoa (VD: 0829440654) hoặc Mã đơn 6 số..."
+              placeholder="Nhập SĐT đặt hoa (VD: 0973973161) hoặc Mã đơn 6 số..."
               className="glass-input w-full pl-10 pr-24 py-2.5 rounded-2xl text-xs font-semibold"
             />
             <button
@@ -766,11 +766,11 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
             <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between text-xs">
               <span className="text-slate-600 text-[11.5px]">Cần hỗ trợ gấp hoặc đổi địa chỉ?</span>
               <a
-                href="tel:0829440654"
+                href="tel:0973973161"
                 className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center gap-1 text-[11px] shadow-xs cursor-pointer"
               >
                 <Phone className="w-3 h-3" />
-                <span>Hotline: 0829.440.654</span>
+                <span>Hotline: 0973.973.161</span>
               </a>
             </div>
           </div>

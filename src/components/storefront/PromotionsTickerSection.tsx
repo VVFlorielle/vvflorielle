@@ -558,8 +558,10 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
         {/* Header Section */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-rose-100/80">
           <div>
-            <h3 className="text-base sm:text-xl font-black text-slate-900 flex items-center gap-2">
-              <Gift className="w-5 h-5 text-rose-600 shrink-0" />
+            <h3 className="text-base sm:text-xl font-black text-slate-900 flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-rose-100/85 via-white/80 to-amber-50/75 border border-white/95 flex items-center justify-center shrink-0 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(244,63,94,0.12)]">
+                <img src="/icons/2d/icon-gift-2d.webp" alt="Voucher" className="w-5 h-5 object-contain" />
+              </span>
               <span>Kho Voucher &amp; Ưu Đãi Độc Quyền</span>
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -699,7 +701,7 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
               onClick={() => setIsAllVouchersModalOpen(true)}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 font-bold text-xs border border-rose-200/90 shadow-2xs transition-all cursor-pointer w-full justify-center"
             >
-              <span>Xem tất cả {visiblePromotions.length} voucher &amp; ưu đãi</span>
+              <span>Xem Tất Cả Ưu Đãi ({visiblePromotions.length})</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>

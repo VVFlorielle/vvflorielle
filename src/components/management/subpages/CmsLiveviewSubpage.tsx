@@ -173,16 +173,16 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
   const [draftContact, setDraftContact] = useState({
     badge: 'KẾT NỐI VỚI V&V FLORIELLE',
     title: 'Tiệm Hoa Thủ Công V&V Florielle Hà Nội',
-    hotline: '0906.721.442',
-    address: '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội',
-    openingHours: '06:30 - 21:30 (Mở cửa tất cả các ngày)',
+    hotline: '0973.973.161',
+    address: '105 Doãn Kế Thiện, Phú Diễn, Hà Nội',
+    openingHours: '07:30 - 22:00 (Mở cửa tất cả các ngày)',
     mapCta: 'Xem Chỉ Đường Google Maps'
   });
 
   const [draftFooter, setDraftFooter] = useState({
     brandName: 'V&V Florielle - Tiệm Hoa Tươi Nghệ Thuật',
     slogan: 'Hoa tươi thiết kế cao cấp, giao hỏa tốc 15 - 60 phút nội thành Hà Nội',
-    hotlineText: 'Hotline CSKH: 0906.721.442',
+    hotlineText: 'Hotline CSKH: 0973.973.161',
     copyright: '© 2026 V&V Florielle. Bản quyền thuộc về Tiệm Hoa Nghệ Thuật V&V Florielle.'
   });
 
@@ -828,7 +828,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               <div className="p-6 rounded-2xl bg-slate-900 text-white space-y-2">
                 <h4 className="font-bold text-sm">Vị Trí Cửa Hàng Trên Bản Đồ</h4>
                 <p className="text-xs text-slate-300">
-                  105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội
+                  105 Doãn Kế Thiện, Phú Diễn, Hà Nội
                 </p>
                 <button
                   type="button"

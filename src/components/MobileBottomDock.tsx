@@ -63,6 +63,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
     categories,
     settings,
     featureFlags,
+    openPrivateCollection,
   } = useStore();
 
   const totalCartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
@@ -215,13 +216,8 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
       setCurrentView(targetAdminView);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (!featureFlags.canUseCart) {
-      if (customer && featureFlags.canUseAccounts) {
-        try {
-          window.sessionStorage.setItem('vv_customer_target_tab', 'collection');
-        } catch {}
-        setCurrentView('customer');
-        window.dispatchEvent(new CustomEvent('vv-open-customer-collection'));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (featureFlags.canUseCollection) {
+        openPrivateCollection();
       } else {
         setCurrentView('contact');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -602,7 +598,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   <div className="font-bold text-xs text-slate-900">
                     {featureFlags.canUseCart ? 'Thông Tin Liên Hệ & Tiệm' : 'Thông Tin Liên Hệ'}
                   </div>
-                  <div className="text-[10px] text-slate-500">Hotline: {settings.hotline} • Mở cửa 06:30 - 21:30</div>
+                  <div className="text-[10px] text-slate-500">Hotline: {settings.hotline || '0973.973.161'} • Mở cửa {settings.openingHours || '07:30 - 22:00'}</div>
                 </div>
               </div>
               <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />

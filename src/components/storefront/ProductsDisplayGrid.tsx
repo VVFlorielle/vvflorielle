@@ -25,7 +25,7 @@ export const ProductsDisplayGrid: React.FC<ProductsDisplayGridProps> = ({
             onClick={onResetFilters}
             className="btn-secondary text-xs py-2 px-4 rounded-xl cursor-pointer"
           >
-            Đặt lại tất cả bộ lọc
+            Đặt Lại Bộ Lọc
           </button>
         </div>
       ) : (
@@ -48,7 +48,7 @@ export const ProductsDisplayGrid: React.FC<ProductsDisplayGridProps> = ({
                   boxShadow: '0 6px 20px var(--primary-glow, rgba(16, 185, 129, 0.25))'
                 }}
               >
-                <span>Xem thêm tất cả {totalSortedCount} mẫu hoa trên trang Bộ Sưu Tập</span>
+                <span>Xem Tất Cả Mẫu Hoa</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

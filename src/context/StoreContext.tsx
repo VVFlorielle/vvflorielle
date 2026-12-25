@@ -1,6 +1,11 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useMemo } from 'react';
 import { stripAppBase, withAppBase, resolveAppAssetUrl } from '../utils/basePath';
 import {
+  readGuestCollectionCookie,
+  writeGuestCollectionCookie,
+  clearGuestCollectionCookie
+} from '../utils/collectionCookie';
+import {
   FlowerCategory,
   FlowerProduct,
   ArchivedFlowerProduct,
@@ -411,6 +416,7 @@ interface StoreContextType {
   savedCollectionProducts: FlowerProduct[];
   isProductInCollection: (productId: string) => boolean;
   toggleProductInCollection: (productId: string) => boolean;
+  openPrivateCollection: () => void;
 
   // Weather Assistant & Admin Mascot Surcharges & Shift Hours
   weatherState: WeatherState;
@@ -1358,8 +1364,17 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        if (parsed.address && parsed.address.includes('Đồng Nai')) {
+        if (parsed.address && (parsed.address.includes('Đồng Nai') || parsed.address.includes('Cầu Giấy'))) {
           parsed.address = INITIAL_SHOP_SETTINGS.address;
+        }
+        if (parsed.hotline && (parsed.hotline.includes('0906') || parsed.hotline.includes('0829'))) {
+          parsed.hotline = INITIAL_SHOP_SETTINGS.hotline;
+        }
+        if (parsed.zalo && (parsed.zalo.includes('0906') || parsed.zalo.includes('0829'))) {
+          parsed.zalo = INITIAL_SHOP_SETTINGS.zalo;
+        }
+        if (!parsed.openingHours || parsed.openingHours.includes('06:30') || parsed.openingHours.includes('07:00')) {
+          parsed.openingHours = INITIAL_SHOP_SETTINGS.openingHours;
         }
         const merged: ShopSettings = {
           ...INITIAL_SHOP_SETTINGS,
@@ -1411,7 +1426,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return {
       isCatalogueMode,
       canUseCart: !isCatalogueMode && settings.enableCartAndOrdering !== false,
-      canUseCollection: canUseAccounts && settings.enableWishlistCollection !== false,
+      canUseCollection: settings.enableWishlistCollection !== false,
       canUseFlashSale: !isCatalogueMode && settings.enableFlashSaleCampaigns !== false,
       canUseVouchers: !isCatalogueMode && settings.enableVoucherSystem !== false,
       canUseAccounts,
@@ -4270,8 +4285,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           otpCode: otp,
           purpose: 'Xác thực tài khoản hội viên V&V Florielle',
           storeName: settings.name || 'V&V Florielle',
-          storeHotline: settings.hotline || '0906.721.442',
-          storeAddress: settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
+          storeHotline: settings.hotline || '0973.973.161',
+          storeAddress: settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội',
           storeDomain: settings.customDomain || 'https://vvflorielle.pages.dev',
           storeLogo: storeLogoUrl,
           timestamp: new Date().toISOString()
@@ -4446,8 +4461,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           otpCode: otp,
           purpose: 'Xác nhận liên kết địa chỉ Gmail mới',
           storeName: settings.name || 'V&V Florielle',
-          storeHotline: settings.hotline || '0906.721.442',
-          storeAddress: settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
+          storeHotline: settings.hotline || '0973.973.161',
+          storeAddress: settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội',
           storeDomain: settings.customDomain || 'https://vvflorielle.pages.dev',
           storeLogo: storeLogoUrl,
           timestamp: new Date().toISOString()
@@ -5545,8 +5560,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           otpCode: code,
           purpose: 'Khôi phục mã PIN bảo mật quản trị cấp 2',
           storeName: settings.name || 'V&V Florielle',
-          storeHotline: settings.hotline || '0906.721.442',
-          storeAddress: settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
+          storeHotline: settings.hotline || '0973.973.161',
+          storeAddress: settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội',
           storeDomain: settings.customDomain || 'https://vvflorielle.pages.dev',
           storeLogo: storeLogoUrl,
           timestamp: new Date().toISOString()
@@ -5615,8 +5630,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           otpCode: code,
           purpose: 'Xác thực 2FA thay đổi tài khoản ngân hàng thụ hưởng VietQR',
           storeName: settings.name || 'V&V Florielle',
-          storeHotline: settings.hotline || '0906.721.442',
-          storeAddress: settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
+          storeHotline: settings.hotline || '0973.973.161',
+          storeAddress: settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội',
           storeDomain: settings.customDomain || 'https://vvflorielle.pages.dev',
           storeLogo: storeLogoUrl,
           timestamp: new Date().toISOString()
@@ -5903,15 +5918,36 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     showToast('Đã lưu cấu hình cửa hàng!', 'success');
   };
 
+  const [guestCollectionIds, setGuestCollectionIds] = useState<string[]>(() => readGuestCollectionCookie());
+
+  // Tự động gộp Bộ sưu tập lưu tạm từ Cookie vào tài khoản khi khách đăng nhập
+  useEffect(() => {
+    if (!customer?.id) return;
+    const cookieIds = readGuestCollectionCookie();
+    if (cookieIds.length === 0) return;
+    const existing = customer.savedCollectionProductIds || [];
+    const merged = Array.from(new Set([...cookieIds, ...existing]));
+    if (merged.length !== existing.length) {
+      setCustomer((prev) => (prev ? { ...prev, savedCollectionProductIds: merged } : null));
+      setCustomers((prev) => prev.map((c) => (c.id === customer.id ? { ...c, savedCollectionProductIds: merged } : c)));
+      showToast(`❤️ Đã gộp ${merged.length - existing.length} mẫu hoa từ Cookie trình duyệt vào Tài khoản!`, 'success');
+    }
+    clearGuestCollectionCookie();
+    setGuestCollectionIds([]);
+  }, [customer?.id]);
+
   const savedCollectionProducts = useMemo(() => {
-    if (!featureFlags.canUseCollection || !customer?.savedCollectionProductIds?.length) return [];
-    const idSet = new Set(customer.savedCollectionProductIds);
+    if (!featureFlags.canUseCollection) return [];
+    const activeIds = customer ? customer.savedCollectionProductIds || [] : guestCollectionIds;
+    if (activeIds.length === 0) return [];
+    const idSet = new Set(activeIds);
     return products.filter((p) => idSet.has(p.id));
-  }, [featureFlags.canUseCollection, customer?.savedCollectionProductIds, products]);
+  }, [featureFlags.canUseCollection, customer?.savedCollectionProductIds, customer, guestCollectionIds, products]);
 
   const isProductInCollection = (productId: string): boolean => {
-    if (!featureFlags.canUseCollection || !customer?.savedCollectionProductIds) return false;
-    return customer.savedCollectionProductIds.includes(productId);
+    if (!featureFlags.canUseCollection) return false;
+    const activeIds = customer ? customer.savedCollectionProductIds || [] : guestCollectionIds;
+    return activeIds.includes(productId);
   };
 
   const toggleProductInCollection = (productId: string): boolean => {
@@ -5920,10 +5956,19 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return false;
     }
     if (!customer) {
-      showToast('🌸 Vui lòng đăng nhập Tài khoản hội viên để lưu & xem Bộ sưu tập mẫu yêu thích nhé!', 'info');
-      setAuthModalMode('customer');
-      setIsAuthModalOpen(true);
-      return false;
+      const alreadySaved = guestCollectionIds.includes(productId);
+      const nextIds = alreadySaved
+        ? guestCollectionIds.filter((id) => id !== productId)
+        : [productId, ...guestCollectionIds];
+      setGuestCollectionIds(nextIds);
+      writeGuestCollectionCookie(nextIds);
+      showToast(
+        alreadySaved
+          ? 'Đã xóa mẫu khỏi Bộ sưu tập trên trình duyệt.'
+          : '❤️ Đã lưu vào Bộ sưu tập (Cookie trình duyệt — xóa app/cookie là mất). Đăng nhập để lưu vĩnh viễn!',
+        alreadySaved ? 'info' : 'success'
+      );
+      return !alreadySaved;
     }
     const existing = customer.savedCollectionProductIds || [];
     const alreadySaved = existing.includes(productId);
@@ -5931,10 +5976,27 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setCustomer((prev) => (prev ? { ...prev, savedCollectionProductIds: nextIds } : null));
     setCustomers((prev) => prev.map((c) => (c.id === customer.id ? { ...c, savedCollectionProductIds: nextIds } : c)));
     showToast(
-      alreadySaved ? 'Đã xóa mẫu khỏi Bộ sưu tập cá nhân.' : '❤️ Đã lưu vào Bộ sưu tập (Xem trong Tài khoản của tôi)!',
+      alreadySaved ? 'Đã xóa mẫu khỏi Bộ sưu tập cá nhân.' : '❤️ Đã lưu vào Bộ sưu tập trong Tài khoản!',
       alreadySaved ? 'info' : 'success'
     );
     return !alreadySaved;
+  };
+
+  const openPrivateCollection = () => {
+    try {
+      window.sessionStorage.setItem('vv_customer_target_tab', 'collection');
+    } catch {}
+    setCurrentView('customer');
+    window.dispatchEvent(new CustomEvent('vv-open-customer-collection'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!customer) {
+      showToast(
+        'Bạn chưa đăng nhập! Đăng nhập để lưu đồng bộ vào tài khoản, hoặc đóng để xem Bộ sưu tập lưu tạm trên Cookie trình duyệt.',
+        'info'
+      );
+      setAuthModalMode('customer');
+      setIsAuthModalOpen(true);
+    }
   };
 
   const updateHeroConfig = (cfg: Partial<HeroBannerConfig>) => {
@@ -6116,6 +6178,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         savedCollectionProducts,
         isProductInCollection,
         toggleProductInCollection,
+        openPrivateCollection,
         weatherState,
         updateWeatherState,
         updateAdminWeatherMascotIcon,

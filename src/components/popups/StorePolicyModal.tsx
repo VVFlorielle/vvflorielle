@@ -314,7 +314,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
         <div className="flex items-center gap-2 text-xs">
           <PhoneCall className="w-4 h-4 text-emerald-600 shrink-0" />
           <span className="text-slate-600">
-            Hỗ trợ giải đáp chính sách: <strong className="text-emerald-700">{settings.hotline}</strong> (06:30 - 21:30)
+            Hỗ trợ giải đáp chính sách: <strong className="text-emerald-700">{settings.hotline || '0973.973.161'}</strong> ({settings.openingHours || '07:30 - 22:00'})
           </span>
         </div>
         <button

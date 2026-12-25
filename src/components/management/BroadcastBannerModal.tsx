@@ -141,7 +141,7 @@ export const BroadcastBannerModal: React.FC<BroadcastBannerModalProps> = ({
         {currentAnnouncement ? (
           <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-300 text-xs flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5">
-              <BellRing className="w-4 h-4 text-amber-600 shrink-0 mt-0.5 animate-bounce" />
+              <img src="/icons/2d/icon-bell-2d.webp" alt="Thông báo" className="w-5 h-5 object-contain shrink-0 mt-0.5 animate-bounce" />
               <div>
                 <span className="font-bold text-amber-950 block">Đang phát sóng thông báo:</span>
                 <p className="text-slate-700 mt-0.5 line-clamp-2">{currentAnnouncement}</p>

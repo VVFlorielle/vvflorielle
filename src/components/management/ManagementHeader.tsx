@@ -246,7 +246,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                 }`}
                 title="Trung tâm thông báo quản trị"
               >
-                <img src="/icons/icon-bell-3d.png" alt="Thông báo" className="w-4 h-4 object-contain shrink-0" />
+                <img src="/icons/2d/icon-bell-2d.webp" alt="Thông báo" className="w-4 h-4 object-contain shrink-0" />
                 {(pendingDepositOrders > 0 || unreadNotificationCount > 0) && (
                   <span className="absolute -top-0.5 -right-0.5 min-w-[14px] h-3.5 px-0.5 rounded-full bg-rose-600 text-white text-[8px] font-bold flex items-center justify-center shadow-md animate-pulse border border-white">
                     {pendingDepositOrders + unreadNotificationCount}
@@ -285,7 +285,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                 }`}
                 title="Trung tâm thông báo quản trị"
               >
-                <img src="/icons/icon-bell-3d.png" alt="Thông báo" className="w-4 h-4 object-contain shrink-0" />
+                <img src="/icons/2d/icon-bell-2d.webp" alt="Thông báo" className="w-4 h-4 object-contain shrink-0" />
                 {(pendingDepositOrders > 0 || unreadNotificationCount > 0) && (
                   <span className="absolute -top-0.5 -right-0.5 min-w-[15px] h-3.5 px-1 rounded-full bg-rose-600 text-white text-[8px] font-bold flex items-center justify-center shadow-md animate-pulse border border-white">
                     {pendingDepositOrders + unreadNotificationCount}
@@ -337,7 +337,9 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
               <div className="absolute top-full left-0 mt-2.5 w-[calc(100vw-24px)] max-w-sm p-3.5 rounded-2xl bg-white/95 backdrop-blur-2xl border border-white/90 shadow-[0_20px_50px_rgba(0,0,0,0.18),inset_0_1.5px_1px_rgba(255,255,255,1)] z-[70] animate-in fade-in slide-in-from-top-2 duration-200 select-none">
                 <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
                   <div className="flex items-center gap-1.5">
-                    <Bell className="w-4 h-4 text-emerald-700" />
+                    <span className="w-5 h-5 rounded-md bg-amber-100/80 border border-white flex items-center justify-center shrink-0">
+                      <img src="/icons/2d/icon-bell-2d.webp" alt="Thông báo" className="w-3.5 h-3.5 object-contain" />
+                    </span>
                     <span className="font-bold text-xs text-slate-900">Trung Tâm Thông Báo</span>
                     <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.2 rounded-full">
                       {notifications.length + pendingDepositOrders}
@@ -397,7 +399,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                   {notifications.length === 0 && pendingDepositOrders === 0 ? (
                     <div className="py-6 text-center space-y-1.5">
                       <div className="w-10 h-10 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
-                        <Bell className="w-5 h-5" />
+                        <img src="/icons/2d/icon-bell-2d.webp" alt="Thông báo" className="w-6 h-6 object-contain" />
                       </div>
                       <p className="text-xs font-medium text-slate-600">Chưa có thông báo nào mới</p>
                       <p className="text-[10px] text-slate-400 leading-snug px-3">

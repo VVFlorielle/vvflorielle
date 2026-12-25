@@ -124,27 +124,146 @@ export const CustomerPortal: React.FC = () => {
 
   if (!customer) {
     return (
-      <div className="container py-16 text-center max-w-md mx-auto space-y-4">
-        <div className="glass-panel p-8 space-y-4 rounded-[28px] shadow-xl">
-          <div className="w-16 h-16 rounded-3xl bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
-            <User className="w-8 h-8" />
+      <div className="container py-8 sm:py-12 max-w-5xl mx-auto space-y-6 animate-in fade-in">
+        {/* Khung mời đăng nhập gọn */}
+        <div className="glass-panel p-5 sm:p-7 rounded-[28px] shadow-md flex flex-col sm:flex-row items-center justify-between gap-4 border border-emerald-200/70">
+          <div className="flex items-center gap-3.5 text-center sm:text-left flex-col sm:flex-row">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <User className="w-6 h-6" />
+            </div>
+            <div className="space-y-1">
+              <h2 className="text-base sm:text-lg font-bold text-slate-800">Cổng Thành Viên &amp; Bộ Sưu Tập Riêng</h2>
+              <p className="text-xs text-slate-500 leading-relaxed max-w-xl">
+                {featureFlags.canUseCart
+                  ? 'Đăng nhập để đồng bộ Bộ sưu tập mẫu hoa, xem điểm thưởng và theo dõi đơn hàng trên mọi thiết bị.'
+                  : 'Đăng nhập để lưu vĩnh viễn Bộ sưu tập mẫu hoa yêu thích vào tài khoản của bạn.'}
+              </p>
+            </div>
           </div>
-          <h2 className="text-xl font-bold text-slate-800">Cổng Thông Tin Thành Viên</h2>
-          <p className="text-xs text-slate-500 leading-relaxed">
-            {featureFlags.canUseCart
-              ? 'Đăng nhập bằng Số điện thoại hoặc Gmail để xem điểm thưởng, đổi mã freeship và theo dõi tiến độ cắm - giao đơn hoa.'
-              : 'Đăng nhập bằng Số điện thoại hoặc Gmail để quản lý hồ sơ thành viên và lưu Bộ sưu tập mẫu hoa yêu thích.'}
-          </p>
           <button
+            type="button"
             onClick={() => {
               setAuthModalMode('customer');
               setIsAuthModalOpen(true);
             }}
-            className="btn-primary w-full text-xs py-2.5 rounded-xl shadow-md cursor-pointer"
+            className="btn-primary text-xs py-2.5 px-5 rounded-xl shadow-md cursor-pointer shrink-0 whitespace-nowrap"
           >
-            Đăng Nhập Hoặc Đăng Ký
+            Đăng Nhập / Đăng Ký
           </button>
         </div>
+
+        {/* Bộ sưu tập lưu trên Cookie trình duyệt cho khách chưa đăng nhập */}
+        {featureFlags.canUseCollection && (
+          <div className="space-y-4">
+            <div className="p-5 rounded-3xl bg-white/95 backdrop-blur-md border border-rose-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3">
+              <div className="space-y-1">
+                <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
+                  <Heart className="w-4.5 h-4.5 text-rose-500 fill-rose-500" />
+                  <span>Bộ Sưu Tập Trên Trình Duyệt ({savedCollectionProducts.length})</span>
+                </h3>
+                <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200/70 rounded-xl px-3 py-1.5 inline-block font-medium">
+                  Lưu tạm bằng Cookie trình duyệt — dữ liệu sẽ mất nếu xóa app hoặc xóa dữ liệu/cookie. Đăng nhập để lưu vĩnh viễn.
+                </p>
+              </div>
+              {savedCollectionProducts.length > 0 && (
+                <a
+                  href={`https://zalo.me/${(settings.hotline || '').replace(/[^0-9]/g, '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-xs transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Gửi Tư Vấn Qua Zalo</span>
+                </a>
+              )}
+            </div>
+
+            {savedCollectionProducts.length === 0 ? (
+              <div className="text-center py-12 rounded-3xl bg-white/80 border border-dashed border-slate-300 space-y-3">
+                <Heart className="w-10 h-10 text-rose-300 mx-auto" />
+                <div className="font-bold text-sm text-slate-700">Chưa có mẫu hoa nào trong Bộ sưu tập</div>
+                <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                  Nhấn biểu tượng tim / &quot;Bộ sưu tập&quot; ở mẫu hoa bất kỳ để lưu ngay vào Cookie trình duyệt mà không cần đăng nhập.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setCurrentView('store')}
+                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm cursor-pointer"
+                >
+                  Xem Mẫu Hoa
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {savedCollectionProducts.map((item) => (
+                  <div
+                    key={item.id}
+                    className="rounded-2xl bg-white border border-slate-200/80 shadow-xs overflow-hidden flex flex-col justify-between p-3 gap-3"
+                  >
+                    <div className="flex gap-3">
+                      <img
+                        src={item.imageUrl}
+                        alt={item.name}
+                        className="w-20 h-24 object-cover rounded-xl bg-slate-100 shrink-0 cursor-pointer"
+                        onClick={() => setSelectedProduct(item)}
+                      />
+                      <div className="min-w-0 flex-1 flex flex-col justify-between">
+                        <div>
+                          <h4
+                            onClick={() => setSelectedProduct(item)}
+                            className="font-bold text-sm text-slate-900 line-clamp-2 cursor-pointer hover:text-emerald-700"
+                          >
+                            {item.name}
+                          </h4>
+                          <div className="text-sm font-black text-[#ee4d2d] mt-1">
+                            {item.price > 0
+                              ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(item.price)
+                              : 'Liên hệ để tham khảo'}
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProduct(item)}
+                          className="text-[11px] font-semibold text-emerald-700 hover:underline flex items-center gap-1 w-fit cursor-pointer"
+                        >
+                          <Eye className="w-3.5 h-3.5" /> Xem chi tiết
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                      <button
+                        type="button"
+                        onClick={() => toggleProductInCollection(item.id)}
+                        className="flex-1 py-2 px-3 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" /> Bỏ lưu
+                      </button>
+                      {featureFlags.canUseCart && item.price > 0 ? (
+                        <button
+                          type="button"
+                          onClick={() => addToCart(item, 1, 'Đỏ Ruby', '', false)}
+                          className="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                        >
+                          <ShoppingBag className="w-3.5 h-3.5" /> Thêm giỏ
+                        </button>
+                      ) : (
+                        <a
+                          href={`https://zalo.me/${(settings.hotline || '').replace(/[^0-9]/g, '')}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 py-2 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center justify-center gap-1 transition-colors"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" /> Tư vấn
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
     );
   }
@@ -541,7 +660,7 @@ export const CustomerPortal: React.FC = () => {
                   className="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs cursor-pointer transition-all"
                 >
                   <Download className="w-4 h-4" />
-                  <span>Tải Bản Sao Dữ Liệu (.JSON)</span>
+                  <span>Tải Dữ Liệu (.JSON)</span>
                 </button>
               </div>
             </div>
@@ -565,7 +684,7 @@ export const CustomerPortal: React.FC = () => {
                   className="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-all"
                 >
                   <Trash2 className="w-4 h-4" />
-                  <span>Yêu Cầu Xóa / Ẩn Danh Hóa Tài Khoản</span>
+                  <span>Xóa/ Ẩn Tài Khoản</span>
                 </button>
               </div>
             </div>

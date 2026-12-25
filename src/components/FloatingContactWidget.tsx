@@ -140,14 +140,14 @@ export const FloatingContactWidget: React.FC = () => {
     }
   };
 
-  const cleanPhone = (settings.hotline || '0906.721.442').replace(/\D/g, '');
-  const cleanZalo = (settings.zalo || '0906.721.442').replace(/\D/g, '');
+  const cleanPhone = (settings.hotline || '0973.973.161').replace(/\D/g, '');
+  const cleanZalo = (settings.zalo || '0973.973.161').replace(/\D/g, '');
 
   const copyHotline = (e: React.MouseEvent) => {
     e.stopPropagation();
-    navigator.clipboard.writeText(settings.hotline || '0906.721.442');
+    navigator.clipboard.writeText(settings.hotline || '0973.973.161');
     setIsCopied(true);
-    showToast('Đã sao chép Hotline: ' + (settings.hotline || '0906.721.442'), 'success');
+    showToast('Đã sao chép Hotline: ' + (settings.hotline || '0973.973.161'), 'success');
     setTimeout(() => setIsCopied(false), 2000);
   };
 
@@ -272,7 +272,7 @@ export const FloatingContactWidget: React.FC = () => {
                       </span>
                     </div>
                     <p className="text-[13px] font-black text-rose-700 tracking-wide truncate">
-                      {settings.hotline || '0906.721.442'}
+                      {settings.hotline || '0973.973.161'}
                     </p>
                   </div>
                 </div>
@@ -381,7 +381,7 @@ export const FloatingContactWidget: React.FC = () => {
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-700 font-semibold truncate">
-                      {featureFlags.canUseCart ? (settings.address || 'Quận Cầu Giấy, TP. Hà Nội') : 'Quận Cầu Giấy, TP. Hà Nội'}
+                      {settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội'}
                     </p>
                     <p className="text-[10px] text-slate-500 flex items-center gap-1 mt-0.5">
                       <Clock className="w-3 h-3 text-emerald-600" />
@@ -390,7 +390,7 @@ export const FloatingContactWidget: React.FC = () => {
                   </div>
                 </div>
                 <a
-                  href={featureFlags.canUseCart ? `https://maps.google.com/?q=${encodeURIComponent(settings.address || 'Quận Cầu Giấy, TP. Hà Nội')}` : 'https://maps.google.com/?q=Cau+Giay,+Ha+Noi'}
+                  href={`https://maps.google.com/?q=${encodeURIComponent(settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội')}`}
                   target="_blank"
                   rel="noreferrer"
                   className="px-2.5 py-1.5 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 text-[11px] font-extrabold flex items-center gap-1 shadow-sm transition-all shrink-0"

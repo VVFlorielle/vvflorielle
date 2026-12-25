@@ -72,8 +72,8 @@ export const AdminLoginForm: React.FC = () => {
       recipient: targetEmail,
       otpCode: code,
       storeName: settings?.name || 'V&V Florielle',
-      storeHotline: settings?.hotline || '0906.721.442',
-      storeAddress: settings?.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
+      storeHotline: settings?.hotline || '0973.973.161',
+      storeAddress: settings?.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội',
       defaultDomain: typeof window !== 'undefined' ? window.location.origin : 'https://vvflorielle.pages.dev',
       logoVerticalUrl: settings?.logoVerticalUrl,
       customDomain: settings?.customDomain,
@@ -343,7 +343,7 @@ export const AdminLoginForm: React.FC = () => {
                 className="text-xs text-purple-700 hover:text-purple-900 font-semibold inline-flex items-center gap-1 cursor-pointer"
               >
                 <Mail className="w-3.5 h-3.5" />
-                <span>Quên mã PIN? Nhận mã OTP qua Gmail</span>
+                <span>Quên Mã PIN? (OTP Gmail)</span>
               </button>
             </div>
           </form>

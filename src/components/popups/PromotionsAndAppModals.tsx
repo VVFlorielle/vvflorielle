@@ -478,7 +478,7 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
               className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-700/25 transition-all cursor-pointer active:scale-95"
             >
               <Download className="w-4 h-4" />
-              <span>Tải Xuống Trực Tiếp (VVFlorielle.apk - 0.85MB)</span>
+              <span>Tải App apk</span>
             </a>
             <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200/70 text-[11px] text-amber-900 space-y-1">
               <div className="font-bold flex items-center gap-1">

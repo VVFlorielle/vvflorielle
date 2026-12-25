@@ -19,7 +19,7 @@ const SHOWCASE_FALLBACK_MARQUEE = [
   {
     id: 'showcase-marq-2',
     tag: 'GIỚI THIỆU',
-    text: 'V&V Florielle mở cửa từ 06:30 - 21:30 hằng ngày • Lưu mẫu hoa yêu thích vào Bộ sưu tập & liên hệ tư vấn riêng',
+    text: 'V&V Florielle mở cửa từ 07:30 - 22:00 hằng ngày • 105 Doãn Kế Thiện, Phú Diễn, Hà Nội • Lưu mẫu hoa yêu thích vào Bộ sưu tập',
     isEnabled: true,
     order: 2
   }

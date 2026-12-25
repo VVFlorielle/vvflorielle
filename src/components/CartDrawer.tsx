@@ -1030,7 +1030,7 @@ export const CartDrawer: React.FC = () => {
                   </div>
                   <p className="text-sm font-medium">Giỏ hoa hiện đang trống</p>
                   <button onClick={handleClose} className="btn-secondary text-xs py-2 px-4 rounded-xl">
-                    Khám phá mẫu hoa tươi ngay
+                    Xem Mẫu Hoa
                   </button>
                 </div>
               ) : (
@@ -1733,7 +1733,7 @@ export const CartDrawer: React.FC = () => {
                   type="submit"
                   className="btn-primary flex-1 py-2.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 shadow-md shadow-emerald-600/20"
                 >
-                  <span>Gửi đơn hoa tới tiệm kiểm tra &amp; duyệt</span>
+                  <span>Gửi Đơn Hàng</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -1891,7 +1891,7 @@ export const CartDrawer: React.FC = () => {
                   }}
                   className="btn-primary flex-1 py-2.5 text-xs font-semibold rounded-xl"
                 >
-                  Theo Dõi Đơn Hàng Của Tôi
+                  Theo Dõi Đơn
                 </button>
               </div>
             </div>
