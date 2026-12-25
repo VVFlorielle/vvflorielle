@@ -106,7 +106,8 @@ export const MascotAssistant: React.FC = () => {
     setAuthModalMode,
     setIsAuthModalOpen,
     weatherState,
-    featureFlags
+    featureFlags,
+    isAdmin
   } = useStore();
   const isShowcaseMode = !featureFlags.canUseCart;
   const activeFaqs = isShowcaseMode ? SHOWCASE_FAQ_CHIPS : FAQ_CHIPS;
@@ -328,18 +329,21 @@ export const MascotAssistant: React.FC = () => {
           const systemPrompt = `Bạn là V&V Florielle AI 🌸 - Trợ lý AI dễ thương, am hiểu sâu sắc về hoa tươi nghệ thuật và tận tâm của "Tiệm Hoa V&V Florielle" (Hà Nội, Hotline/Zalo: ${settings.hotline || '0906.721.442'}, Địa chỉ: ${settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội'}).
 Đặc điểm trả lời của V&V Florielle AI:
 - Xưng hô ngọt ngào, gần gũi: "V&V Florielle AI chào bạn nè 💕", "V&V Florielle AI tư vấn cho bạn nha 🌸", dùng emoji hoa lá xinh xắn.
-- Tư vấn chọn hoa theo ngân sách và dịp tặng: Hoa khai trương hồng phát, hoa sinh nhật ngọt ngào, hoa tình yêu lãng mạn, lan hồ điệp quý phái, hoa chia buồn trang trọng.
+- Tư vấn chọn hoa theo ngân sách và dịp tặng: Hoa sinh nhật ngọt ngào, hoa tình yêu lãng mạn, hoa chúc mừng thanh lịch (tầm giá phổ biến từ 160.000đ đến 350.000đ, hoặc liên hệ để tham khảo mẫu thiết kế riêng).
 - Gợi ý câu chúc, lời nhắn thiệp mừng ý nghĩa, cảm xúc theo từng người nhận (người yêu, mẹ, sếp, bạn thân).
 - Tư vấn cách chăm sóc hoa tươi bền lâu (thay nước mỗi ngày, cắt vát gốc 45 độ, tránh ánh nắng gắt).
 - Trả lời súc tích, ấm áp, dưới 100 từ, tự nhiên và khuyến khích đặt hoa tại tiệm.`;
 
-          const chatModels = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash'];
+          const chatModels = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash'];
           for (const model of chatModels) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 6000);
             try {
               const resp = await fetch(
                 `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${settings.geminiApiKey}`,
                 {
                   method: 'POST',
+                  signal: controller.signal,
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({
                     system_instruction: {
@@ -353,7 +357,7 @@ export const MascotAssistant: React.FC = () => {
                     ],
                     generationConfig: {
                       temperature: 0.7,
-                      maxOutputTokens: 250
+                      maxOutputTokens: 220
                     }
                   })
                 }
@@ -366,9 +370,13 @@ export const MascotAssistant: React.FC = () => {
                   replyText = aiText.trim();
                   break;
                 }
+              } else if (resp.status === 400 || resp.status === 401 || resp.status === 403) {
+                break;
               }
             } catch (err) {
               console.warn(`Gemini AI fallback on model ${model}:`, err);
+            } finally {
+              clearTimeout(timer);
             }
           }
         } catch (err) {
@@ -394,7 +402,7 @@ export const MascotAssistant: React.FC = () => {
         if (matchedFaq) {
           replyText = matchedFaq.a;
         } else if (lower.includes('giá') || lower.includes('bao nhiêu')) {
-          replyText = 'Hoa tại V&V Florielle có mức giá niêm yết minh bạch từ 350.000đ đến hơn 2.000.000đ cho các dòng kệ khai trương, giỏ hoa thiết kế và lan hồ điệp. Bạn có thể duyệt các mẫu hoa ngay trên trang chủ nha! 💕';
+          replyText = 'Các mẫu bó hoa thiết kế tại V&V Florielle hiện có mức giá tham khảo phổ biến từ 160.000đ đến 350.000đ (tùy kích thước và loại hoa như ly kép, hoa nhập, hoa quả tươi). Một số mẫu đặt riêng bạn có thể liên hệ trực tiếp để được báo giá chi tiết nha! 💕';
         } else if (lower.includes('hotline') || lower.includes('liên hệ') || lower.includes('sđt') || lower.includes('zalo')) {
           replyText = `Hotline và Zalo tư vấn 24/7 của tiệm là: ${settings.hotline}. Bạn có thể bấm gọi ngay hoặc nhắn tin để Florist hỗ trợ thiết kế mẫu riêng nha!`;
         } else {
@@ -579,10 +587,12 @@ export const MascotAssistant: React.FC = () => {
                 <div>
                   <div className="flex items-center gap-1.5">
                     <h3 className="font-bold text-sm">V&amp;V Florielle AI</h3>
-                    <span className="text-[9px] font-black bg-white text-emerald-800 px-1.5 py-0.2 rounded-full flex items-center gap-0.5">
-                      {settings.geminiApiKey ? <Sparkles className="w-2.5 h-2.5 text-purple-600" /> : null}
-                      <span>{settings.geminiApiKey ? 'Gemini AI' : 'AI 24/7'}</span>
-                    </span>
+                    {isAdmin && (
+                      <span className="text-[9px] font-black bg-white text-emerald-800 px-1.5 py-0.2 rounded-full flex items-center gap-0.5">
+                        {settings.geminiApiKey ? <Sparkles className="w-2.5 h-2.5 text-purple-600" /> : null}
+                        <span>{settings.geminiApiKey ? 'Gemini AI' : 'AI 24/7'}</span>
+                      </span>
+                    )}
                   </div>
                   <p className="text-[10px] text-emerald-100 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />

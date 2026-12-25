@@ -40,9 +40,6 @@ export interface AiBillAnalysisResult {
 }
 
 const CANDIDATE_MODELS = [
-  'gemini-2.5-flash',
-  'gemini-2.5-flash-lite',
-  'gemini-flash-latest',
   'gemini-3.5-flash-lite',
   'gemini-3.1-flash-lite',
   'gemini-3.8-flash'
@@ -170,13 +167,16 @@ Trả về DUY NHẤT một chuỗi JSON hợp lệ (không kèm markdown ngoài
         }
       };
 
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
       const response = await fetch(endpoint, {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify(requestBody)
-      });
+      }).finally(() => clearTimeout(timer));
 
       if (!response.ok) {
         const errorText = await response.text();
