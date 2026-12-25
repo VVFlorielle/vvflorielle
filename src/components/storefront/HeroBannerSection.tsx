@@ -33,8 +33,8 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
     <section className="container pt-4 sm:pt-6">
       <div className="glass-panel px-4 pt-3.5 pb-6 sm:px-10 sm:pt-4 sm:pb-10 relative overflow-hidden bg-gradient-to-br from-white/95 via-emerald-50/50 to-rose-50/30 backdrop-blur-2xl rounded-[32px] sm:rounded-[40px] border border-emerald-200/80 shadow-[0_25px_60px_-15px_rgba(5,150,105,0.16),inset_0_1.5px_2px_rgba(255,255,255,1),inset_0_0_24px_rgba(16,185,129,0.05)] text-center transition-all duration-300">
         {/* 1. ARTISTIC BOTANICAL CORNER FLOWERS (2 Top Corners: Roses, Peonies & Leaves) */}
-        <FloralCornerTopLeft className="absolute -top-1 -left-1 sm:top-0 sm:left-0 w-18 h-18 sm:w-28 sm:h-28 lg:w-36 lg:h-36 z-0 opacity-90 transition-transform duration-500 hover:scale-105 pointer-events-none" />
-        <FloralCornerTopRight className="absolute -top-1 -right-1 sm:top-0 sm:right-0 w-18 h-18 sm:w-28 sm:h-28 lg:w-36 lg:h-36 z-0 opacity-90 transition-transform duration-500 hover:scale-105 pointer-events-none" />
+        <FloralCornerTopLeft className="absolute -top-1 -left-1 sm:top-0 sm:left-0 w-16 h-16 sm:w-28 sm:h-28 lg:w-36 lg:h-36 z-0 opacity-90 transition-transform duration-500 hover:scale-105 pointer-events-none" />
+        <FloralCornerTopRight className="absolute -top-1 -right-1 sm:top-0 sm:right-0 w-16 h-16 sm:w-28 sm:h-28 lg:w-36 lg:h-36 z-0 opacity-90 transition-transform duration-500 hover:scale-105 pointer-events-none" />
 
         {/* 2. GENTLE FLOATING FLOWER PETALS */}
         <FloatingPetals />
