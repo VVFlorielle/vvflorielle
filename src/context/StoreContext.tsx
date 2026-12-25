@@ -3321,7 +3321,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           recipientRole: 'CUSTOMER',
           recipientId: currentOrder.senderPhone,
           title: `🌸 Đơn hoa #${orderId} đã được AI duyệt cọc!`,
-          message: `Trợ lý AI Flori đã xác nhận biên lai thành công (${new Intl.NumberFormat('vi-VN').format(result.transferredAmount || currentOrder.depositAmount)}đ). Florist đang bắt đầu cắm hoa cho bạn!`,
+          message: `V&V Florielle AI đã xác nhận biên lai thành công (${new Intl.NumberFormat('vi-VN').format(result.transferredAmount || currentOrder.depositAmount)}đ). Florist đang bắt đầu cắm hoa cho bạn!`,
           type: 'ORDER_STATUS',
           orderId
         });

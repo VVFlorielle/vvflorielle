@@ -139,8 +139,8 @@ export const MascotAssistant: React.FC = () => {
       id: 'msg-1',
       sender: 'mascot',
       text: !featureFlags.canUseCart
-        ? 'Chào bạn nha! Mình là Flori 🌸 - Trợ lý ảo của V&V Florielle. Bạn cần mình tư vấn chọn mẫu hoa, ý nghĩa hoa hay liên hệ hỗ trợ nè?'
-        : 'Chào bạn nha! Mình là Flori 🌸 - Trợ lý ảo của Tiệm Hoa V&V Florielle. Bạn cần mình tư vấn chọn mẫu hoa, thời gian giao hàng hay chính sách cọc đơn nè?',
+        ? 'Chào bạn nha! Mình là V&V Florielle AI 🌸. Bạn cần mình tư vấn chọn mẫu hoa, ý nghĩa hoa hay liên hệ hỗ trợ nè?'
+        : 'Chào bạn nha! Mình là V&V Florielle AI 🌸. Bạn cần mình tư vấn chọn mẫu hoa, thời gian giao hàng hay chính sách cọc đơn nè?',
       time: 'Vừa xong'
     }
   ]);
@@ -325,9 +325,9 @@ export const MascotAssistant: React.FC = () => {
       if (!replyText && settings?.geminiApiKey) {
         setIsAiThinking(true);
         try {
-          const systemPrompt = `Bạn là Flori 🌸 - Trợ lý ảo AI siêu dễ thương, am hiểu sâu sắc về hoa tươi nghệ thuật và tận tâm của "Tiệm Hoa V&V Florielle" (Hà Nội, Hotline/Zalo: ${settings.hotline || '0906.721.442'}, Địa chỉ: ${settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội'}).
-Đặc điểm trả lời của Flori:
-- Xưng hô ngọt ngào, gần gũi: "Flori chào bạn nè 💕", "Flori tư vấn cho bạn nha 🌸", dùng emoji hoa lá xinh xắn.
+          const systemPrompt = `Bạn là V&V Florielle AI 🌸 - Trợ lý AI dễ thương, am hiểu sâu sắc về hoa tươi nghệ thuật và tận tâm của "Tiệm Hoa V&V Florielle" (Hà Nội, Hotline/Zalo: ${settings.hotline || '0906.721.442'}, Địa chỉ: ${settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội'}).
+Đặc điểm trả lời của V&V Florielle AI:
+- Xưng hô ngọt ngào, gần gũi: "V&V Florielle AI chào bạn nè 💕", "V&V Florielle AI tư vấn cho bạn nha 🌸", dùng emoji hoa lá xinh xắn.
 - Tư vấn chọn hoa theo ngân sách và dịp tặng: Hoa khai trương hồng phát, hoa sinh nhật ngọt ngào, hoa tình yêu lãng mạn, lan hồ điệp quý phái, hoa chia buồn trang trọng.
 - Gợi ý câu chúc, lời nhắn thiệp mừng ý nghĩa, cảm xúc theo từng người nhận (người yêu, mẹ, sếp, bạn thân).
 - Tư vấn cách chăm sóc hoa tươi bền lâu (thay nước mỗi ngày, cắt vát gốc 45 độ, tránh ánh nắng gắt).
@@ -399,8 +399,8 @@ export const MascotAssistant: React.FC = () => {
           replyText = `Hotline và Zalo tư vấn 24/7 của tiệm là: ${settings.hotline}. Bạn có thể bấm gọi ngay hoặc nhắn tin để Florist hỗ trợ thiết kế mẫu riêng nha!`;
         } else {
           replyText = isShowcaseMode
-            ? `Cảm ơn bạn đã hỏi nè! Flori ghi nhận câu hỏi "${questionText}". Bạn có thể lưu mẫu yêu thích vào Bộ sưu tập hoặc liên hệ qua Hotline: ${settings.hotline} để được tư vấn thêm nha! 💕`
-            : `Cảm ơn bạn đã hỏi nè! Flori ghi nhận câu hỏi "${questionText}". Tiệm Hoa V&V Florielle luôn sẵn sàng hỗ trợ bạn giao hoa tươi hỏa tốc và tư vấn mẫu riêng qua Hotline: ${settings.hotline} nha! 💕`;
+            ? `Cảm ơn bạn đã hỏi nè! V&V Florielle AI ghi nhận câu hỏi "${questionText}". Bạn có thể lưu mẫu yêu thích vào Bộ sưu tập hoặc liên hệ qua Hotline: ${settings.hotline} để được tư vấn thêm nha! 💕`
+            : `Cảm ơn bạn đã hỏi nè! V&V Florielle AI ghi nhận câu hỏi "${questionText}". Tiệm Hoa V&V Florielle luôn sẵn sàng hỗ trợ bạn giao hoa tươi hỏa tốc và tư vấn mẫu riêng qua Hotline: ${settings.hotline} nha! 💕`;
         }
       }
 
@@ -487,7 +487,7 @@ export const MascotAssistant: React.FC = () => {
             </button>
             <div className="flex items-center gap-1 text-[11px] font-bold text-emerald-800 mb-0.5">
               <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-spin-slow" />
-              <span>Flori trợ lý ảo</span>
+              <span>V&amp;V Florielle AI</span>
             </div>
             <p className="text-[11px] text-slate-700 leading-snug">
               {activeTips[tipIndex % activeTips.length]}
@@ -508,7 +508,7 @@ export const MascotAssistant: React.FC = () => {
         <div
           onClick={handleMascotClick}
           className="relative group cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
-          title="Trợ lý ảo V&V Florielle (Bấm để trò chuyện)"
+          title="V&V Florielle AI (Bấm để trò chuyện)"
         >
           {/* Always display the transparent floral mascot logo with dynamic buoyant floating & swaying animation */}
           <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center select-none animate-mascot-float">
@@ -517,7 +517,7 @@ export const MascotAssistant: React.FC = () => {
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).src = '/images/mascot/mascot-1.webp';
               }}
-              alt="Linh vật AI V&V Florielle"
+              alt="V&V Florielle AI"
               className={`w-full h-full object-contain pointer-events-none filter drop-shadow-[0_6px_16px_rgba(5,150,105,0.28)] transition-all duration-300 ${
                 isOpen ? 'scale-105 drop-shadow-[0_8px_20px_rgba(4,120,87,0.45)]' : ''
               }`}
@@ -572,13 +572,13 @@ export const MascotAssistant: React.FC = () => {
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).src = '/images/mascot/mascot-1.webp';
                     }}
-                    alt="Flori"
+                    alt="V&V Florielle AI"
                     className="w-7 h-7 object-contain"
                   />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h3 className="font-bold text-sm">Flori Trợ Lý Ảo</h3>
+                    <h3 className="font-bold text-sm">V&amp;V Florielle AI</h3>
                     <span className="text-[9px] font-black bg-white text-emerald-800 px-1.5 py-0.2 rounded-full flex items-center gap-0.5">
                       {settings.geminiApiKey ? <Sparkles className="w-2.5 h-2.5 text-purple-600" /> : null}
                       <span>{settings.geminiApiKey ? 'Gemini AI' : 'AI 24/7'}</span>
@@ -593,9 +593,9 @@ export const MascotAssistant: React.FC = () => {
 
                 <div className="flex items-center gap-1">
                   <button
-                    onClick={() => testCuteVoice(isShowcaseMode ? 'Chào bạn nha! Mình là trợ lý AI nữ của V&V Florielle đây nè!' : 'Chào bạn nha! Mình là trợ lý AI nữ của Tiệm Hoa V&V Florielle đây nè!')}
+                    onClick={() => testCuteVoice(isShowcaseMode ? 'Chào bạn nha! Mình là V&V Florielle AI đây nè!' : 'Chào bạn nha! Mình là V&V Florielle AI của Tiệm Hoa V&V Florielle đây nè!')}
                     className="p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/20 transition-colors"
-                    title="Nghe thử giọng đọc AI nữ"
+                    title="Nghe thử giọng đọc AI"
                   >
                     <Volume2 className="w-4 h-4" />
                   </button>
@@ -637,7 +637,7 @@ export const MascotAssistant: React.FC = () => {
                 >
                   {msg.sender === 'mascot' && (
                     <div className="w-7 h-7 rounded-full bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0 shadow-xs border border-emerald-200 overflow-hidden">
-                      <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="Flori" className="w-5 h-5 object-contain" />
+                      <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="V&V Florielle AI" className="w-5 h-5 object-contain" />
                     </div>
                   )}
 
@@ -672,11 +672,11 @@ export const MascotAssistant: React.FC = () => {
               {isAiThinking && (
                 <div className="flex gap-2 items-start justify-start animate-in fade-in duration-200">
                   <div className="w-7 h-7 rounded-full bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0 shadow-xs border border-emerald-200 overflow-hidden">
-                    <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="Flori" className="w-5 h-5 object-contain" />
+                    <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="V&V Florielle AI" className="w-5 h-5 object-contain" />
                   </div>
                   <div className="p-2.5 px-3.5 rounded-2xl bg-white/95 text-emerald-950 rounded-tl-none border border-emerald-200 shadow-2xs flex items-center gap-2 text-xs">
                     <Sparkles className="w-3.5 h-3.5 text-emerald-600 animate-spin" />
-                    <span className="font-medium text-[11px]">Flori đang suy nghĩ câu trả lời cho bạn nè...</span>
+                    <span className="font-medium text-[11px]">V&amp;V Florielle AI đang suy nghĩ câu trả lời cho bạn nè...</span>
                   </div>
                 </div>
               )}
@@ -693,7 +693,7 @@ export const MascotAssistant: React.FC = () => {
             >
               <input
                 type="text"
-                placeholder="Hỏi Flori về hoa, dịch vụ, giao hàng..."
+                placeholder="Hỏi V&V Florielle AI về hoa, dịch vụ, giao hàng..."
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 className="glass-input flex-1 text-xs py-2 px-3 rounded-xl"

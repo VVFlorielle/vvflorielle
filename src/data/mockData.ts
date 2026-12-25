@@ -714,12 +714,12 @@ export const INITIAL_SHOP_SETTINGS: ShopSettings = {
 };
 
 export const AVAILABLE_MASCOTS = [
-  { id: 'mascot-1', name: 'Flori Vui Vẻ (Linh vật 2)', url: '/images/mascot/mascot-1.webp' },
-  { id: 'mascot-2', name: 'Flori Rạng Rỡ (Linh vật 3)', url: '/images/mascot/mascot-2.webp' },
-  { id: 'mascot-3', name: 'Flori Năng Động (Linh vật 4)', url: '/images/mascot/mascot-3.webp' },
-  { id: 'mascot-4', name: 'Flori Dịu Dàng (Linh vật 5)', url: '/images/mascot/mascot-4.webp' },
-  { id: 'mascot-5', name: 'Flori Tinh Nghịch (Linh vật 6)', url: '/images/mascot/mascot-5.webp' },
-  { id: 'mascot-6', name: 'Flori Yêu Thương (Linh vật 7)', url: '/images/mascot/mascot-6.webp' },
+  { id: 'mascot-1', name: 'V&V Florielle AI - Vui Vẻ', url: '/images/mascot/mascot-1.webp' },
+  { id: 'mascot-2', name: 'V&V Florielle AI - Rạng Rỡ', url: '/images/mascot/mascot-2.webp' },
+  { id: 'mascot-3', name: 'V&V Florielle AI - Năng Động', url: '/images/mascot/mascot-3.webp' },
+  { id: 'mascot-4', name: 'V&V Florielle AI - Dịu Dàng', url: '/images/mascot/mascot-4.webp' },
+  { id: 'mascot-5', name: 'V&V Florielle AI - Tinh Nghịch', url: '/images/mascot/mascot-5.webp' },
+  { id: 'mascot-6', name: 'V&V Florielle AI - Yêu Thương', url: '/images/mascot/mascot-6.webp' },
 ];
 
 export const AVAILABLE_FLORAL_CORNERS = [

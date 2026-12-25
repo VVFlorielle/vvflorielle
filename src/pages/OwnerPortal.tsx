@@ -406,7 +406,7 @@ export const OwnerPortal: React.FC = () => {
         {
           id: 'owner-mascot',
           title: 'Quản Lý Linh Vật',
-          description: 'Bật popup xem và đổi tức thì linh vật hoạt họa trợ lý ảo Flori của tiệm.',
+          description: 'Bật popup xem và đổi tức thì linh vật hoạt họa V&V Florielle AI của tiệm.',
           icon: <Sparkles className="w-4 h-4" />,
           actionType: 'modal',
           actionLabel: 'Mở popup',
