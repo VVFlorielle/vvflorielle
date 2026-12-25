@@ -695,7 +695,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               <img
                 src={settings.logoHorizontalUrl || '/logo-vvflorielle-horizontal.webp'}
                 alt={settings.name || (featureFlags.canUseCart ? 'Tiệm Hoa V&V Florielle' : 'V&V Florielle')}
-                className="h-9 md:h-10 lg:h-16 xl:h-22 w-auto max-w-[96px] lg:max-w-none object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.15)] transition-transform duration-300"
+                className="h-9 md:h-10 lg:h-16 xl:h-22 w-auto max-w-[125px] lg:max-w-none object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.15)] transition-transform duration-300"
               />
             </div>
           </div>
