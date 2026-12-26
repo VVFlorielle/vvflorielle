@@ -105,8 +105,8 @@ export const PrivilegeVoucherModal: React.FC<PrivilegeVoucherModalProps> = ({ is
         </button>
 
         <div className="text-center space-y-1.5 pb-3 border-b border-slate-100">
-          <div className="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 mx-auto flex items-center justify-center shadow-xs">
-            <Sparkles className="w-6 h-6 text-purple-600" />
+          <div className="w-12 h-12 rounded-2xl bg-purple-50 mx-auto flex items-center justify-center shadow-xs border border-white">
+            <img src="/icons/clay/icon-gift-3d.webp" alt="Voucher" className="w-8 h-8 object-contain" />
           </div>
           <h3 className="text-purple-900 font-extrabold text-base tracking-tight">
             Tạo Voucher Ẩn &amp; Đặc Quyền Bảo Mật

@@ -202,7 +202,7 @@ export const FloatingContactWidget: React.FC = () => {
               <X className="w-5 h-5 text-white" />
             ) : (
               <div className="flex flex-col items-center justify-center leading-none">
-                <PhoneCall className="w-4 h-4 text-white animate-bounce-subtle" />
+                <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Liên hệ" className="w-4 h-4 object-contain brightness-200 animate-bounce-subtle" />
                 <span className="text-[7.5px] font-black uppercase tracking-tighter mt-0.5 text-white/95">
                   Liên Hệ
                 </span>
@@ -212,7 +212,6 @@ export const FloatingContactWidget: React.FC = () => {
 
           {/* Desktop Hover Hint Pill */}
           <div className="hidden sm:group-hover:flex absolute right-full top-1/2 -translate-y-1/2 mr-2.5 items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/90 backdrop-blur-md border border-white/20 shadow-xl text-[11px] font-bold text-white whitespace-nowrap pointer-events-none">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
             <span>Kênh liên hệ 24/7</span>
           </div>
         </div>
@@ -231,9 +230,7 @@ export const FloatingContactWidget: React.FC = () => {
             {/* Header */}
             <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-rose-500 to-pink-500 text-white flex items-center justify-center shadow-md shadow-rose-500/25">
-                  <PhoneCall className="w-4 h-4 animate-pulse" />
-                </div>
+                <img src="/icons/clay/icon-contact-3d.webp" alt="Liên hệ" className="w-9 h-9 object-contain shrink-0" />
                 <div>
                   <h3 className="text-[15px] font-extrabold text-slate-900 leading-tight">
                     Liên Hệ V&V Florielle
@@ -259,9 +256,7 @@ export const FloatingContactWidget: React.FC = () => {
               {/* Channel 1: Hotline Gọi Trực Tiếp */}
               <div className="p-3 rounded-2xl bg-gradient-to-r from-rose-50/90 to-red-50/70 border border-rose-200/80 flex items-center justify-between gap-2.5 group hover:border-rose-300 transition-all">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-100/85 via-white to-emerald-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(225,29,72,0.12)]">
-                    <img src="/icons/2d/icon-phone-2d.webp" alt="Hotline" className="w-6 h-6 object-contain" />
-                  </div>
+                  <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Hotline" className="w-7 h-7 object-contain shrink-0" />
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span className="text-[12px] font-bold text-slate-900">
@@ -297,9 +292,7 @@ export const FloatingContactWidget: React.FC = () => {
               {/* Channel 2: Zalo Chat Tư Vấn & Gửi Ảnh Thật */}
               <div className="p-3 rounded-2xl bg-gradient-to-r from-blue-50/90 to-sky-50/70 border border-blue-200/80 flex items-center justify-between gap-2.5 group hover:border-blue-300 transition-all">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0068FF] to-[#0046B8] text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-600/30 font-black text-[11px]">
-                    Zalo
-                  </div>
+                  <img src="/icons/social/zalo.svg" alt="Zalo" className="w-8 h-8 object-contain shrink-0" />
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span className="text-[12px] font-bold text-slate-900">Chat Zalo Tiệm</span>
@@ -336,13 +329,17 @@ export const FloatingContactWidget: React.FC = () => {
                     className="p-3 rounded-2xl bg-gradient-to-r from-sky-50/90 to-indigo-50/70 border border-sky-200/80 flex items-center justify-between gap-2.5 group hover:border-sky-300 transition-all"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className={`w-9 h-9 rounded-xl text-white flex items-center justify-center shrink-0 shadow-md ${
-                        isTiktok
-                          ? 'bg-gradient-to-tr from-slate-900 to-black shadow-slate-900/30'
-                          : 'bg-gradient-to-tr from-[#00B2FF] to-[#006AFF] shadow-sky-500/30'
-                      }`}>
-                        {isMessenger ? <MessageSquare className="w-4 h-4" /> : <ExternalLink className="w-4 h-4" />}
-                      </div>
+                      <img
+                        src={
+                          isTiktok
+                            ? '/icons/social/tiktok.svg'
+                            : ch.type === 'facebook'
+                            ? '/icons/social/facebook.svg'
+                            : '/icons/social/messenger.svg'
+                        }
+                        alt={channelTitle}
+                        className="w-8 h-8 object-contain shrink-0 rounded-xl"
+                      />
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
                           <span className="text-[12px] font-bold text-slate-900 truncate">{channelTitle}</span>
@@ -371,9 +368,7 @@ export const FloatingContactWidget: React.FC = () => {
               {/* Showroom Address & Hours (Fully Dynamic) */}
               <div className="p-3 rounded-2xl bg-gradient-to-r from-emerald-50/90 to-teal-50/70 border border-emerald-200/80 flex items-center justify-between gap-2.5 group hover:border-emerald-300 transition-all">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-700 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-600/30">
-                    <MapPin className="w-4 h-4" />
-                  </div>
+                  <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="Địa chỉ" className="w-7 h-7 object-contain shrink-0" />
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span className="text-[12px] font-bold text-slate-900">
@@ -384,7 +379,7 @@ export const FloatingContactWidget: React.FC = () => {
                       {settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội'}
                     </p>
                     <p className="text-[10px] text-slate-500 flex items-center gap-1 mt-0.5">
-                      <Clock className="w-3 h-3 text-emerald-600" />
+                      <img src="/icons/2d-clean/icon-clock-2d.webp" alt="Giờ mở cửa" className="w-3 h-3 object-contain shrink-0" />
                       <span>Mở cửa: {settings.openingHours || '07:30 - 22:00'} (Mỗi ngày)</span>
                     </p>
                   </div>
@@ -403,7 +398,7 @@ export const FloatingContactWidget: React.FC = () => {
             {/* Footer note */}
             <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500">
               <span>
-                🌸 {featureFlags.canUseCart ? 'Tiệm hoa V&V Florielle hân hạnh phục vụ bạn' : 'Hoa Nghệ Thuật V&V Florielle hân hạnh hỗ trợ bạn'}
+                {featureFlags.canUseCart ? 'V&V Florielle hân hạnh phục vụ bạn' : 'Hoa Nghệ Thuật V&V Florielle hân hạnh hỗ trợ bạn'}
               </span>
               <button
                 type="button"

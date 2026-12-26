@@ -80,21 +80,13 @@ export const ActionConfirmModal: React.FC<ActionConfirmModalProps> = ({
         className="glass-modal-content max-w-sm rounded-[28px] sm:rounded-[32px] border border-white/80 bg-white/95 shadow-2xl p-6 text-center animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
-        <div
-          className={`w-14 h-14 mx-auto rounded-2xl flex items-center justify-center mb-4 ${
-            type === 'danger'
-              ? 'bg-rose-100 text-rose-600 border border-rose-200 shadow-sm shadow-rose-200/50'
-              : type === 'warning'
-              ? 'bg-amber-100 text-amber-700 border border-amber-200 shadow-sm shadow-amber-200/50'
-              : 'bg-emerald-100 text-emerald-700 border border-emerald-200 shadow-sm shadow-emerald-200/50'
-          }`}
-        >
+        <div className="w-14 h-14 mx-auto flex items-center justify-center mb-3">
           {type === 'danger' ? (
-            <Trash2 className="w-7 h-7" />
+            <img src="/icons/2d-clean/icon-trash-2d.webp" alt="Xóa" className="w-11 h-11 object-contain" />
           ) : type === 'warning' ? (
-            <AlertTriangle className="w-7 h-7" />
+            <img src="/icons/2d/icon-toast-alert-2d.webp" alt="Cảnh báo" className="w-11 h-11 object-contain" />
           ) : (
-            <CheckCircle2 className="w-7 h-7" />
+            <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="Xác nhận" className="w-11 h-11 object-contain" />
           )}
         </div>
 
@@ -188,8 +180,8 @@ export const SecurityModal: React.FC<SecurityModalProps> = ({
           >
             <X className="w-4 h-4" />
           </button>
-          <div className="w-11 h-11 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center shadow-xs mb-2">
-            <Lock className="w-5 h-5" />
+          <div className="w-11 h-11 rounded-2xl bg-amber-50 flex items-center justify-center shadow-xs mb-2 border border-white">
+            <img src="/icons/clay/icon-lock-3d.webp" alt="Bảo mật" className="w-7 h-7 object-contain" />
           </div>
           <h3 className="font-extrabold text-base sm:text-lg text-slate-800 tracking-tight">
             Bảo Mật &amp; Đổi Mật Khẩu ({roleTitle})
@@ -352,8 +344,8 @@ export const ShippingConfigModal: React.FC<ShippingConfigModalProps> = ({
           >
             <X className="w-4 h-4" />
           </button>
-          <div className="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shadow-xs mb-2">
-            <Truck className="w-5 h-5" />
+          <div className="w-11 h-11 rounded-2xl bg-sky-50 flex items-center justify-center shadow-xs mb-2 border border-white">
+            <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="Vận chuyển" className="w-7 h-7 object-contain" />
           </div>
           <h3 className="font-extrabold text-base sm:text-lg text-slate-800 tracking-tight">
             Cấu Hình Bảng Cước Vận Chuyển 4 Bậc &amp; Bán Kính
@@ -536,8 +528,8 @@ export const QuickVoucherModal: React.FC<QuickVoucherModalProps> = ({
           >
             <X className="w-4 h-4" />
           </button>
-          <div className="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shadow-xs mb-2">
-            <Gift className="w-5 h-5" />
+          <div className="w-11 h-11 rounded-2xl bg-rose-50 flex items-center justify-center shadow-xs mb-2 border border-white">
+            <img src="/icons/clay/icon-gift-3d.webp" alt="Voucher" className="w-7 h-7 object-contain" />
           </div>
           <h3 className="font-extrabold text-base sm:text-lg text-slate-800 tracking-tight">Tạo Nhanh Voucher Dịp Lễ</h3>
           <p className="text-xs text-slate-500 mt-0.5">Tạo mã ưu đãi cho ngày lễ trong 30 giây</p>
@@ -682,8 +674,8 @@ export const MascotSelectorModal: React.FC<MascotSelectorModalProps> = ({
           >
             <X className="w-4 h-4" />
           </button>
-          <div className="w-11 h-11 rounded-2xl bg-pink-100 text-pink-700 flex items-center justify-center shadow-xs mb-2">
-            <Sparkles className="w-5 h-5" />
+          <div className="w-11 h-11 rounded-2xl bg-amber-50 flex items-center justify-center shadow-xs mb-2 border border-white">
+            <img src="/icons/clay/icon-award-3d.webp" alt="Linh vật" className="w-7 h-7 object-contain" />
           </div>
           <h3 className="font-extrabold text-base sm:text-lg text-slate-800 tracking-tight">Chọn Linh Vật Tiệm Hoa (6 Mascot Mới)</h3>
           <p className="text-xs text-slate-500 mt-0.5">Admin có thể chọn và thay thế linh vật hiển thị trên giao diện</p>
@@ -859,8 +851,8 @@ export const BillPreviewModal: React.FC<BillPreviewModalProps> = ({
             <div className="space-y-3">
               {order.isBillArchived ? (
                 <div className="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-6 text-center space-y-3 shadow-inner">
-                  <div className="w-12 h-12 mx-auto rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center shadow-xs">
-                    <Cloud className="w-6 h-6 text-indigo-600" />
+                  <div className="w-12 h-12 mx-auto rounded-2xl bg-sky-50 flex items-center justify-center shadow-xs border border-white">
+                    <img src="/icons/clay/icon-cloud-drive-3d.webp" alt="Google Drive" className="w-8 h-8 object-contain" />
                   </div>
                   <div>
                     <h4 className="font-bold text-slate-800 text-sm">Biên Lai Đã Được Lưu Trữ Trên Google Drive</h4>
@@ -1301,8 +1293,8 @@ export const TempPasswordModal: React.FC<TempPasswordModalProps> = ({ data, onCl
         </div>
 
         <div className="glass-modal-body space-y-3 text-center">
-          <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-1 shadow-md border border-amber-200">
-            <KeyRound className="w-6 h-6" />
+          <div className="w-12 h-12 rounded-2xl bg-amber-50 flex items-center justify-center mx-auto mb-1 shadow-md border border-white">
+            <img src="/icons/2d-clean/icon-key-2d.webp" alt="Mật khẩu" className="w-7 h-7 object-contain" />
           </div>
 
           <div>
@@ -1655,8 +1647,8 @@ export const AddVoucherModal: React.FC<AddVoucherModalProps> = ({
           >
             <X className="w-5 h-5" />
           </button>
-          <div className="w-11 h-11 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold mb-2 shadow-xs">
-            <Gift className="w-5 h-5" />
+          <div className="w-11 h-11 rounded-2xl bg-rose-50 flex items-center justify-center font-bold mb-2 shadow-xs border border-white">
+            <img src="/icons/clay/icon-gift-3d.webp" alt="Voucher" className="w-7 h-7 object-contain" />
           </div>
           <h3 className="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">
             {voucherToEdit ? 'Chỉnh Sửa Mã Giảm Giá / Voucher' : 'Tạo Mã Giảm Giá / Voucher Ưu Đãi'}
@@ -2109,8 +2101,8 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
           >
             <X className="w-5 h-5" />
           </button>
-          <div className="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold mb-2 shadow-xs">
-            {isEditMode ? <Pencil className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
+          <div className="w-11 h-11 rounded-2xl bg-rose-50 flex items-center justify-center font-bold mb-2 shadow-xs border border-white">
+            <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="Mẫu hoa" className="w-7 h-7 object-contain" />
           </div>
           <h3 className="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">
             {isEditMode ? `Chỉnh Sửa Mẫu Hoa: ${product?.name}` : 'Thêm Mẫu Hoa Thiết Kế Mới'}
@@ -2688,8 +2680,8 @@ export const BulkDiscountModal: React.FC<BulkDiscountModalProps> = ({
           >
             <X className="w-5 h-5" />
           </button>
-          <div className="w-11 h-11 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold mb-2 shadow-xs">
-            <Percent className="w-5 h-5" />
+          <div className="w-11 h-11 rounded-2xl bg-amber-50 flex items-center justify-center font-bold mb-2 shadow-xs border border-white">
+            <img src="/icons/clay/icon-pricing-3d.webp" alt="Giảm giá" className="w-7 h-7 object-contain" />
           </div>
           <h3 className="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">Sự Kiện Giảm Giá Đồng Loạt</h3>
           <p className="text-xs text-slate-500 mt-0.5">Giảm giá % theo dịp lễ cho toàn tiệm hoặc từng danh mục</p>
@@ -2884,8 +2876,8 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
           >
             <X className="w-5 h-5" />
           </button>
-          <div className="w-11 h-11 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold mb-2 shadow-xs">
-            <UserCheck className="w-5 h-5" />
+          <div className="w-11 h-11 rounded-2xl bg-emerald-50 flex items-center justify-center font-bold mb-2 shadow-xs border border-white">
+            <img src="/icons/clay/icon-user-bright-3d.webp" alt="Khách hàng" className="w-7 h-7 object-contain" />
           </div>
           <h3 className="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">Chi Tiết Hồ Sơ Khách Hàng</h3>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -3375,8 +3367,8 @@ export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
           >
             <X className="w-5 h-5" />
           </button>
-          <div className="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold mb-2 shadow-xs">
-            {customerToEdit ? <Pencil className="w-5 h-5" /> : <UserPlus className="w-5 h-5" />}
+          <div className="w-11 h-11 rounded-2xl bg-emerald-50 flex items-center justify-center font-bold mb-2 shadow-xs border border-white">
+            <img src="/icons/clay/icon-user-bright-3d.webp" alt="Khách hàng" className="w-7 h-7 object-contain" />
           </div>
           <h3 className="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">
             {customerToEdit ? 'Chỉnh Sửa Hồ Sơ Khách Hàng' : 'Thêm Khách Hàng Thân Thiết Mới'}

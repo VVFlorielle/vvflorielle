@@ -34,9 +34,7 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
         <div className="flex items-center justify-between pb-3 sm:pb-4">
           <div>
             <h3 className="text-base sm:text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-100/85 via-white/85 to-amber-50/75 flex items-center justify-center shrink-0 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(5,150,105,0.12)]">
-                <img src="/icons/2d/icon-book-open-2d.webp" alt="Cẩm nang" className="w-5 h-5 sm:w-6 sm:h-6 object-contain" />
-              </span>
+              <img src="/icons/clay/icon-book-open-3d.webp" alt="Cẩm nang" className="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0" />
               <span>Cẩm Nang &amp; Ý Nghĩa Hoa Tươi</span>
             </h3>
             <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">

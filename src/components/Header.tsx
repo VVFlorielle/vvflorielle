@@ -294,7 +294,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   }`}
                   title="Trung tâm thông báo"
                 >
-                  <img src="/icons/2d/icon-bell-2d.webp" alt="Thông báo" className="w-4 h-4 object-contain shrink-0" />
+                  <img src="/icons/clay/icon-bell-3d.webp" alt="Thông báo" className="w-[18px] h-[18px] object-contain shrink-0" />
                   {(unreadNotificationCount > 0 || (isAdmin && pendingDepositOrders > 0)) && (
                     <span className="absolute -top-0.5 -right-0.5 min-w-[14px] h-3.5 px-0.5 rounded-full bg-rose-600 text-white text-[8px] font-bold flex items-center justify-center shadow-md animate-pulse border border-white">
                       {unreadNotificationCount + (isAdmin ? pendingDepositOrders : 0)}
@@ -313,7 +313,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   }`}
                   title="Tìm kiếm mẫu hoa"
                 >
-                  <Search className="w-4 h-4" />
+                  <img src="/icons/2d-clean/icon-search-2d.webp" alt="Tìm kiếm" className="w-4 h-4 object-contain" />
                 </button>
               </div>
 
@@ -328,7 +328,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                     <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
                       <div className="flex items-center gap-1.5">
                         <span className="w-5 h-5 rounded-md bg-amber-100/80 border border-white flex items-center justify-center shrink-0">
-                      <img src="/icons/2d/icon-bell-2d.webp" alt="Thông báo" className="w-3.5 h-3.5 object-contain" />
+                      <img src="/icons/clay/icon-bell-3d.webp" alt="Thông báo" className="w-4 h-4 object-contain" />
                     </span>
                         <span className="font-bold text-xs text-slate-900">Trung Tâm Thông Báo</span>
                         <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.2 rounded-full">
@@ -391,7 +391,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                         isAdmin ? (
                           <div className="py-6 text-center space-y-2">
                             <div className="w-10 h-10 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
-                              <img src="/icons/2d/icon-bell-2d.webp" alt="Thông báo" className="w-6 h-6 object-contain" />
+                              <img src="/icons/clay/icon-bell-3d.webp" alt="Thông báo" className="w-6 h-6 object-contain" />
                             </div>
                             <p className="text-xs font-medium text-slate-600">Chưa có thông báo nghiệp vụ nào mới</p>
                             <p className="text-[10px] text-slate-400 leading-snug px-3">
@@ -489,7 +489,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                     className="w-8 h-8 rounded-full hover:bg-white/70 active:scale-95 flex items-center justify-center transition-all shrink-0 cursor-pointer"
                     title={`Khách hàng: ${customer.fullName}`}
                   >
-                    <img src="/icons/2d/icon-user-2d.webp" alt="Khách hàng" className="w-4 h-4 object-contain shrink-0" />
+                    <img src="/icons/clay/icon-user-bright-3d.webp" alt="Khách hàng" className="w-5 h-5 object-contain shrink-0" />
                   </button>
                   <button
                     type="button"
@@ -497,7 +497,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                     title="Đăng xuất"
                     className="w-8 h-8 rounded-full text-slate-500 hover:text-rose-600 hover:bg-rose-50/80 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                   >
-                    <LogOut className="w-4 h-4" />
+                    <img src="/icons/2d-clean/icon-logout-2d.webp" alt="Đăng xuất" className="w-4 h-4 object-contain" />
                   </button>
                 </div>
               )}
@@ -513,7 +513,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       }`}
                       title="Thông tin quản trị viên & bảo mật"
                     >
-                      <img src="/icons/icon-shield-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
+                      <img src="/icons/clay/icon-shield-3d.webp" alt="Bảo mật" className="w-5 h-5 object-contain shrink-0 drop-shadow-xs" />
                     </button>
                     <button
                       type="button"
@@ -521,7 +521,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       title="Đăng xuất quản trị"
                       className="w-8 h-8 rounded-full text-slate-500 hover:text-rose-600 hover:bg-rose-50/80 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                     >
-                      <LogOut className="w-4 h-4" />
+                      <img src="/icons/2d-clean/icon-logout-2d.webp" alt="Đăng xuất" className="w-4 h-4 object-contain" />
                     </button>
                   </div>
 
@@ -535,7 +535,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       <div className="absolute top-full right-0 mt-2 w-60 p-3 rounded-2xl bg-white/95 backdrop-blur-2xl border border-white/90 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-200 select-none">
                         <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
                           <div className="w-8 h-8 rounded-xl bg-purple-50 border border-purple-200/80 flex items-center justify-center shrink-0">
-                            <img src="/icons/icon-shield-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain" />
+                            <img src="/icons/clay/icon-shield-3d.webp" alt="Bảo mật" className="w-5 h-5 object-contain" />
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="font-bold text-xs text-slate-900 truncate">
@@ -558,7 +558,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                             }}
                             className="w-full py-1.5 px-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-sm active:scale-95 cursor-pointer"
                           >
-                            <img src="/icons/icon-grid-3d.png" alt="Quản trị" className="w-3.5 h-3.5 object-contain brightness-200" />
+                            <img src="/icons/clay/icon-services-grid-3d.webp" alt="Quản trị" className="w-4 h-4 object-contain" />
                             <span>Vào Bảng Quản Trị</span>
                           </button>
                         </div>
@@ -577,7 +577,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   className={`h-10 min-[375px]:h-11 px-2.5 min-[375px]:px-3.5 rounded-full shrink-0 flex items-center gap-1 text-[11px] font-bold text-emerald-800 hover:text-emerald-950 active:scale-95 transition-all cursor-pointer ${clusterGlassClass}`}
                   title="Đăng nhập tài khoản"
                 >
-                  <img src="/icons/2d/icon-user-2d.webp" alt="Đăng nhập" className="w-4 h-4 object-contain shrink-0" />
+                  <img src="/icons/clay/icon-user-bright-3d.webp" alt="Đăng nhập" className="w-5 h-5 object-contain shrink-0" />
                   <span className="hidden min-[360px]:inline">Đăng nhập</span>
                 </button>
               )}
@@ -625,7 +625,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       className="absolute right-1.5 p-1.5 text-emerald-700 hover:bg-emerald-100/70 rounded-lg cursor-pointer transition-colors"
                       title="Tìm kiếm"
                     >
-                      <Search className="w-4 h-4" />
+                      <img src="/icons/2d-clean/icon-search-2d.webp" alt="Tìm kiếm" className="w-4 h-4 object-contain" />
                     </button>
                   </div>
                   <button
@@ -757,7 +757,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   className="px-1.5 lg:px-2.5 py-1.5 flex items-center gap-1 lg:gap-1.5 cursor-pointer whitespace-nowrap font-bold"
                   title="Xem tất cả mẫu hoa nghệ thuật"
                 >
-                  <img src="/icons/2d/icon-catalog-flower-2d.webp" alt="Mẫu hoa" className="w-[18px] h-[18px] object-contain shrink-0 drop-shadow-xs" />
+                  <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="Mẫu hoa" className="w-5 h-5 object-contain shrink-0 drop-shadow-xs" />
                   <span>Mẫu Hoa</span>
                 </button>
                 {/* Bấm mũi tên mở menu chọn các dòng hoa khác */}
@@ -813,7 +813,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                                 className="header-dropdown-icon w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
                                 style={{ backgroundColor: 'var(--primary-light, #ecfdf5)', color: 'var(--primary-color, #059669)' }}
                               >
-                                <img src="/icons/2d/icon-catalog-flower-2d.webp" alt={cat.name} className="w-5 h-5 object-contain" />
+                                <img src="/icons/clay/icon-catalog-flower-3d.webp" alt={cat.name} className="w-5 h-5 object-contain" />
                               </div>
                             )}
                             <div className="flex-1 min-w-0">
@@ -855,7 +855,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 }`}
                 style={isServiceMenuOpen ? { color: 'var(--primary-color, #059669)' } : undefined}
               >
-                <img src="/icons/2d/icon-services-2d.webp" alt="Dịch vụ" className="w-[18px] h-[18px] object-contain shrink-0 drop-shadow-xs" />
+                <img src="/icons/clay/icon-services-grid-3d.webp" alt="Dịch vụ" className="w-5 h-5 object-contain shrink-0 drop-shadow-xs" />
                 <span className="hidden lg:inline">Dịch Vụ</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isServiceMenuOpen ? 'rotate-180' : ''}`} />
               </button>
@@ -883,7 +883,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       }}
                       className="header-dropdown-item p-2 rounded-xl cursor-pointer flex items-center gap-2.5 group"
                     >
-                      <img src="/icons/2d/icon-catalog-flower-2d.webp" alt="Hoa mẫu sẵn" className="w-5 h-5 object-contain shrink-0" />
+                      <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="Hoa mẫu sẵn" className="w-5 h-5 object-contain shrink-0" />
                       <div>
                         <div className="item-title font-bold text-xs text-slate-800 transition-colors">Hoa Tươi Mẫu Sẵn</div>
                         <div className="text-[10px] text-slate-400">Các mẫu hoa thiết kế sẵn mới mỗi ngày</div>
@@ -900,7 +900,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       }}
                       className="header-dropdown-item p-2 rounded-xl cursor-pointer flex items-center gap-2.5 group"
                     >
-                      <img src="/icons/2d/icon-services-2d.webp" alt="Thiết kế riêng" className="w-5 h-5 object-contain shrink-0" />
+                      <img src="/icons/clay/icon-services-grid-3d.webp" alt="Thiết kế riêng" className="w-5 h-5 object-contain shrink-0" />
                       <div>
                         <div className="item-title font-bold text-xs text-slate-800 transition-colors">Hoa Thiết Kế Theo Yêu Cầu</div>
                         <div className="text-[10px] text-slate-400">Tự phối hoa &amp; tư vấn tone màu riêng</div>
@@ -914,7 +914,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       }}
                       className="header-dropdown-item p-2 rounded-xl cursor-pointer flex items-center gap-2.5 group"
                     >
-                      <img src="/icons/2d/icon-truck-florielle-2d.webp" alt="Giao hỏa tốc" className="w-5 h-5 object-contain shrink-0" />
+                      <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="Giao hỏa tốc" className="w-5 h-5 object-contain shrink-0" />
                       <div>
                         <div className="item-title font-bold text-xs text-slate-800 transition-colors">Giao Hoa Hỏa Tốc (Từ 15P)</div>
                         <div className="text-[10px] text-slate-400">Từ 15P nội thành &amp; 60P ngoại thành Hà Nội</div>
@@ -928,7 +928,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       }}
                       className="header-dropdown-item p-2 rounded-xl cursor-pointer flex items-center gap-2.5 group"
                     >
-                      <img src="/icons/2d/icon-pricing-2d.webp" alt="Hoa cưới sự kiện" className="w-5 h-5 object-contain shrink-0" />
+                      <img src="/icons/clay/icon-pricing-3d.webp" alt="Hoa cưới sự kiện" className="w-5 h-5 object-contain shrink-0" />
                       <div>
                         <div className="item-title font-bold text-xs text-slate-800 transition-colors">Hoa Cưới &amp; Sự Kiện</div>
                         <div className="text-[10px] text-slate-400">Hoa cưới cầm tay, cổng hoa &amp; hoa chúc mừng</div>
@@ -941,7 +941,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       }}
                       className="header-dropdown-item p-2 rounded-xl cursor-pointer flex items-center gap-2.5 border-t border-slate-100 group"
                     >
-                      <img src="/icons/2d/icon-smartphone-2d.webp" alt="Tải App APK" className="w-5 h-5 object-contain shrink-0" />
+                      <img src="/icons/2d-clean/icon-smartphone-2d.webp" alt="Tải App APK" className="w-5 h-5 object-contain shrink-0" />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5">
                           <span className="item-title font-bold text-xs text-slate-800 transition-colors">Cài Đặt &amp; Tải App APK</span>
@@ -968,7 +968,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               }`}
               title={featureFlags.canUseCart ? 'Về thương hiệu tiệm hoa V&V Florielle' : 'Về V&V Florielle'}
             >
-              <img src="/icons/icon-store-3d.png" alt="Giới thiệu" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
+              <img src="/icons/clay/icon-store-3d.webp" alt="Giới thiệu" className="w-5 h-5 object-contain shrink-0 drop-shadow-xs" />
               <span className="hidden lg:inline">Giới Thiệu</span>
             </button>
 
@@ -980,7 +980,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               className="px-1.5 lg:px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-700 hover:text-emerald-700 hover:bg-white/40 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               title="Cẩm nang chăm sóc và ý nghĩa loài hoa"
             >
-              <img src="/icons/2d/icon-book-open-2d.webp" alt="Cẩm nang" className="w-[18px] h-[18px] object-contain shrink-0 drop-shadow-xs" />
+              <img src="/icons/clay/icon-book-open-3d.webp" alt="Cẩm nang" className="w-5 h-5 object-contain shrink-0 drop-shadow-xs" />
               <span className="hidden xl:inline">Cẩm Nang</span>
             </button>
 
@@ -997,7 +997,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               }`}
               title={featureFlags.canUseCart ? 'Thông tin liên hệ V&V Florielle' : 'Liên hệ tư vấn'}
             >
-              <img src="/icons/icon-contact-3d.png" alt="Liên hệ" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
+              <img src="/icons/clay/icon-contact-3d.webp" alt="Liên hệ" className="w-5 h-5 object-contain shrink-0 drop-shadow-xs" />
               <span className="hidden lg:inline">Liên Hệ</span>
             </button>
 
@@ -1051,7 +1051,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   }`}
                   title="Trung tâm thông báo"
                 >
-                  <img src="/icons/2d/icon-bell-2d.webp" alt="Thông báo" className="w-[18px] h-[18px] object-contain shrink-0" />
+                  <img src="/icons/clay/icon-bell-3d.webp" alt="Thông báo" className="w-5 h-5 object-contain shrink-0" />
                   {(unreadNotificationCount > 0 || (isAdmin && pendingDepositOrders > 0)) && (
                     <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center shadow-md animate-pulse border border-white/80">
                       {unreadNotificationCount + (isAdmin ? pendingDepositOrders : 0)}
@@ -1070,7 +1070,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
                         <div className="flex items-center gap-1.5">
                           <span className="w-5 h-5 rounded-md bg-amber-100/80 border border-white flex items-center justify-center shrink-0">
-                      <img src="/icons/2d/icon-bell-2d.webp" alt="Thông báo" className="w-3.5 h-3.5 object-contain" />
+                      <img src="/icons/clay/icon-bell-3d.webp" alt="Thông báo" className="w-4 h-4 object-contain" />
                     </span>
                           <span className="font-bold text-xs text-slate-900">Trung Tâm Thông Báo</span>
                           <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.2 rounded-full">
@@ -1124,7 +1124,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                           isAdmin ? (
                             <div className="py-6 text-center space-y-2">
                               <div className="w-10 h-10 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
-                                <img src="/icons/2d/icon-bell-2d.webp" alt="Thông báo" className="w-6 h-6 object-contain" />
+                                <img src="/icons/clay/icon-bell-3d.webp" alt="Thông báo" className="w-6 h-6 object-contain" />
                               </div>
                               <p className="text-xs font-medium text-slate-600">Chưa có thông báo nghiệp vụ nào mới</p>
                               <p className="text-[10px] text-slate-400 leading-snug px-3">
@@ -1204,7 +1204,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                         : 'glass-btn-emerald-pill'
                     }`}
                   >
-                    <img src="/icons/2d/icon-user-2d.webp" alt="Khách hàng" className="w-4 h-4 object-contain shrink-0" />
+                    <img src="/icons/clay/icon-user-bright-3d.webp" alt="Khách hàng" className="w-5 h-5 object-contain shrink-0" />
                     <span className="font-bold">{formatCustomerShortName(customer.fullName)}</span>
                     <span className="text-[10px] bg-emerald-600 text-white font-bold px-1.5 py-0.2 rounded-full shadow-sm">
                       {customer.points.toLocaleString('vi-VN')} điểm
@@ -1215,7 +1215,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                     title="Đăng xuất khách hàng"
                     className="p-1.5 text-slate-400 hover:text-rose-600 rounded-xl hover:bg-rose-50/80 transition-colors shrink-0 cursor-pointer"
                   >
-                    <LogOut className="w-3.5 h-3.5" />
+                    <img src="/icons/2d-clean/icon-logout-2d.webp" alt="Đăng xuất" className="w-3.5 h-3.5 object-contain" />
                   </button>
                 </div>
               )}
@@ -1230,7 +1230,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   className="px-3.5 py-1.5 rounded-xl text-xs font-bold glass-btn-base flex items-center gap-1.5 text-emerald-800 hover:border-emerald-300 shrink-0 cursor-pointer"
                   title="Đăng nhập tài khoản"
                 >
-                  <img src="/icons/2d/icon-user-2d.webp" alt="Đăng nhập" className="w-4 h-4 object-contain shrink-0" />
+                  <img src="/icons/clay/icon-user-bright-3d.webp" alt="Đăng nhập" className="w-5 h-5 object-contain shrink-0" />
                   <span>Đăng nhập</span>
                 </button>
               )}
@@ -1245,7 +1245,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       className="p-1 rounded-lg hover:bg-white/80 active:scale-95 transition-all flex items-center justify-center cursor-pointer"
                       title="Thông tin quản trị viên & bảo mật"
                     >
-                      <img src="/icons/icon-shield-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain drop-shadow-xs" />
+                      <img src="/icons/clay/icon-shield-3d.webp" alt="Bảo mật" className="w-5 h-5 object-contain drop-shadow-xs" />
                     </button>
                     <span className="w-px h-3.5 bg-purple-300/70 shrink-0" />
                     <button
@@ -1254,7 +1254,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       title="Thoát quyền Quản trị"
                       className="p-1 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50/80 transition-colors cursor-pointer shrink-0"
                     >
-                      <LogOut className="w-3.5 h-3.5" />
+                      <img src="/icons/2d-clean/icon-logout-2d.webp" alt="Đăng xuất" className="w-3.5 h-3.5 object-contain" />
                     </button>
                   </div>
 
@@ -1268,7 +1268,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       <div className="absolute top-full right-0 mt-2.5 w-64 p-3.5 rounded-2xl bg-white/95 backdrop-blur-2xl border border-white/90 shadow-[0_20px_50px_rgba(0,0,0,0.18),inset_0_1.5px_1px_rgba(255,255,255,1)] z-50 animate-in fade-in slide-in-from-top-2 duration-200 select-none">
                         <div className="flex items-center gap-2.5 pb-2.5 border-b border-slate-100">
                           <div className="w-9 h-9 rounded-xl bg-purple-50 border border-purple-200/80 flex items-center justify-center shrink-0 shadow-xs">
-                            <img src="/icons/icon-shield-3d.png" alt="Bảo mật" className="w-5 h-5 object-contain" />
+                            <img src="/icons/clay/icon-shield-3d.webp" alt="Bảo mật" className="w-5 h-5 object-contain" />
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-1.5">
@@ -1305,7 +1305,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                             }}
                             className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95"
                           >
-                            <img src="/icons/icon-grid-3d.png" alt="Quản trị" className="w-3.5 h-3.5 object-contain brightness-200" />
+                            <img src="/icons/clay/icon-services-grid-3d.webp" alt="Quản trị" className="w-4 h-4 object-contain" />
                             <span>Vào Bảng Quản Trị</span>
                           </button>
                         </div>

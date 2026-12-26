@@ -27,20 +27,17 @@ export const AdminLockScreenModal: React.FC = () => {
     <div className="fixed inset-0 z-[1000000] flex items-center justify-center p-3 sm:p-5 bg-slate-900/25 backdrop-blur-md select-none animate-in fade-in duration-300">
       <div className="max-w-md w-full bg-white/95 rounded-[32px] p-6 sm:p-8 shadow-[0_25px_70px_rgba(15,23,42,0.18)] border-2 border-emerald-300/90 text-center space-y-5 animate-in zoom-in-95 duration-200">
         <div className="relative mx-auto w-20 h-20">
-          <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-purple-600 to-emerald-600 text-white flex items-center justify-center shadow-xl shadow-purple-600/20">
-            <Lock className="w-10 h-10 animate-pulse" />
+          <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-50 via-white to-orange-50 flex items-center justify-center shadow-xl border border-white">
+            <img src="/icons/clay/icon-lock-3d.webp" alt="Tạm khóa" className="w-12 h-12 object-contain" />
           </div>
-          <div className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-emerald-500 text-white border-2 border-white flex items-center justify-center shadow">
-            <ShieldCheck className="w-4 h-4" />
+          <div className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-md border border-emerald-200">
+            <img src="/icons/clay/icon-shield-3d.webp" alt="Bảo mật" className="w-5 h-5 object-contain" />
           </div>
         </div>
 
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-[11px] font-bold mb-2">
-            <span>{isSuperAdmin ? '👑 Super Admin' : '🌸 Chủ Tiệm'}</span>
-          </div>
           <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">
-            Phiên Quản Trị Đang Tạm Khóa
+            Phiên Quản Trị Đang Tạm Khóa ({isSuperAdmin ? 'Super Admin' : 'Chủ Tiệm'})
           </h2>
           <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
             Phiên làm việc đã tạm khóa để bảo vệ an toàn dữ liệu.

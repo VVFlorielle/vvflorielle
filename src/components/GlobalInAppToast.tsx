@@ -25,10 +25,10 @@ export const GlobalInAppToast: React.FC = () => {
               <img
                 src={
                   toast.type === 'success'
-                    ? '/icons/2d/icon-toast-success-2d.webp'
+                    ? '/icons/2d-clean/icon-check-circle-2d.webp'
                     : toast.type === 'error'
                     ? '/icons/2d/icon-toast-alert-2d.webp'
-                    : '/icons/2d/icon-toast-info-2d.webp'
+                    : '/icons/clay/icon-bell-3d.webp'
                 }
                 alt={toast.type || 'info'}
                 className="w-4 h-4 object-contain"
@@ -54,7 +54,7 @@ export const GlobalInAppToast: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-100/90 via-white to-yellow-50 flex items-center justify-center mx-auto border border-white shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(245,158,11,0.16)]">
-              <img src="/icons/2d/icon-bell-2d.webp" alt="Thông báo" className="w-9 h-9 object-contain" />
+              <img src="/icons/clay/icon-bell-3d.webp" alt="Thông báo" className="w-9 h-9 object-contain" />
             </div>
             <div className="space-y-1">
               <h3 className="font-extrabold text-slate-900 text-base">

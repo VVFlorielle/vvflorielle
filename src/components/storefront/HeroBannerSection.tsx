@@ -84,7 +84,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
               href={`tel:${(settings.hotline || '0973.973.161').replace(/[^0-9]/g, '')}`}
               className="btn-secondary text-xs py-3 px-6 rounded-2xl border border-slate-300/80 hover:bg-white flex items-center gap-2 transition-transform hover:scale-105"
             >
-              <img src="/icons/2d/icon-phone-2d.webp" alt="Hotline" className="w-4 h-4 object-contain shrink-0" />
+              <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Hotline" className="w-4 h-4 object-contain shrink-0" />
               <span>{displayCtaSecondary}: {settings.hotline || '0973.973.161'}</span>
             </a>
           </div>
@@ -92,19 +92,15 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
           {/* 3 Key Trust Markers Centered */}
           <div className="pt-3 border-t border-emerald-100/80 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-[11px] sm:text-xs text-slate-600 font-medium">
             <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-rose-100/80 via-white/80 to-pink-50/70 border border-white flex items-center justify-center shrink-0 shadow-2xs">
-                <img src="/icons/2d/icon-catalog-flower-2d.webp" alt="Hoa tuyển chọn" className="w-4 h-4 object-contain" />
-              </span>
+              <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="Hoa tuyển chọn" className="w-5 h-5 object-contain shrink-0" />
               <span>Hoa tươi loại 1, hoa sáp &amp; lụa cao cấp</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-emerald-100/80 via-white/80 to-teal-50/70 border border-white flex items-center justify-center shrink-0 shadow-2xs">
-                <img src="/icons/2d/icon-truck-florielle-2d.webp" alt="Giao hoa" className="w-4 h-4 object-contain" />
-              </span>
+              <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="Giao hoa" className="w-5 h-5 object-contain shrink-0" />
               <span>{isCatalogue ? 'Thiết kế tinh tế, cập nhật mẫu mới mỗi ngày' : 'Giao hỏa tốc chỉ từ 15P - 60P Hà Nội'}</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Heart className="w-4 h-4 text-rose-500 shrink-0" />
+              <img src="/icons/icon-heart-3d.png" alt="Bộ sưu tập" className="w-4 h-4 object-contain shrink-0" />
               <span>{isCatalogue ? 'Lưu mẫu yêu thích vào Bộ sưu tập cá nhân' : 'Chụp ảnh gửi mẫu hoàn thiện qua Zalo'}</span>
             </div>
           </div>

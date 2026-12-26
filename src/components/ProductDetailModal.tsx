@@ -412,7 +412,7 @@ export const ProductDetailModal: React.FC = () => {
                 rel="noopener noreferrer"
                 className="text-[11px] sm:text-xs py-2.5 px-4 flex-1 flex items-center justify-center gap-1.5 shadow-md rounded-xl font-bold transition-all active:scale-95 whitespace-nowrap bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white"
               >
-                <MessageCircle className="w-4 h-4 shrink-0" />
+                <img src="/icons/social/zalo.svg" alt="Zalo" className="w-4 h-4 object-contain shrink-0" />
                 <span>Tư Vấn Mẫu Qua Zalo</span>
               </a>
             </div>
@@ -420,25 +420,27 @@ export const ProductDetailModal: React.FC = () => {
 
             {/* Quick Social Share Bar */}
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span className="text-[11px] font-medium flex items-center gap-1">
-                <Share2 className="w-3.5 h-3.5 text-slate-400" />
+              <span className="text-[11px] font-medium flex items-center gap-1.5">
+                <img src="/icons/2d-clean/icon-share-2d.webp" alt="Chia sẻ" className="w-4 h-4 object-contain" />
                 <span>Chia sẻ mẫu hoa:</span>
               </span>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={handleShareZalo}
-                  className="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0068FF] text-[11px] font-bold border border-blue-200 flex items-center gap-1 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0068FF] text-[11px] font-bold border border-blue-200 flex items-center gap-1.5 transition-colors cursor-pointer"
                   title="Chia sẻ qua Zalo"
                 >
+                  <img src="/icons/social/zalo.svg" alt="Zalo" className="w-3.5 h-3.5 object-contain" />
                   <span>Zalo</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleShareFacebook}
-                  className="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-[11px] font-bold border border-sky-200 flex items-center gap-1 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-[11px] font-bold border border-sky-200 flex items-center gap-1.5 transition-colors cursor-pointer"
                   title="Chia sẻ lên Facebook"
                 >
+                  <img src="/icons/social/facebook.svg" alt="Facebook" className="w-3.5 h-3.5 object-contain" />
                   <span>Facebook</span>
                 </button>
                 <button
@@ -447,7 +449,11 @@ export const ProductDetailModal: React.FC = () => {
                   className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold border border-slate-200 flex items-center gap-1 transition-colors cursor-pointer"
                   title="Sao chép liên kết"
                 >
-                  {isCopied ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+                  {isCopied ? (
+                    <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="Đã chép" className="w-3.5 h-3.5 object-contain" />
+                  ) : (
+                    <img src="/icons/2d-clean/icon-copy-2d.webp" alt="Sao chép" className="w-3.5 h-3.5 object-contain" />
+                  )}
                   <span>{isCopied ? 'Đã chép' : 'Copy link'}</span>
                 </button>
               </div>

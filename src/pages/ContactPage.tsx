@@ -60,10 +60,6 @@ export const ContactPage: React.FC = () => {
 
         {/* Tiêu đề to căn giữa */}
         <div className="relative z-10 max-w-3xl mx-auto space-y-2.5 text-center flex flex-col items-center">
-          <span className="inline-flex items-center justify-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10.5px] font-black tracking-wider uppercase mx-auto">
-            <Sparkles className="w-3 h-3 text-emerald-600" />
-            {settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội'}
-          </span>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-emerald-950 tracking-tight text-center">
             Liên Hệ V&amp;V Florielle
           </h1>
@@ -82,10 +78,8 @@ export const ContactPage: React.FC = () => {
           {/* KHỐI 1: THÔNG TIN TIỆM HOA */}
           <div className="glass-panel p-5 sm:p-6 rounded-[28px] border border-emerald-200/70 shadow-sm flex flex-col justify-between space-y-4">
             <div>
-              <div className="flex items-center gap-2 mb-3 pb-2.5 border-b border-slate-100">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-100/85 via-white to-rose-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(5,150,105,0.12)]">
-                  <img src="/icons/2d/icon-map-pin-2d.webp" alt="Thông tin" className="w-6 h-6 object-contain" />
-                </div>
+              <div className="flex items-center gap-2.5 mb-3 pb-2.5 border-b border-slate-100">
+                <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="Thông tin" className="w-6 h-6 object-contain shrink-0" />
                 <div>
                   <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
                     Thông Tin V&amp;V Florielle
@@ -98,7 +92,7 @@ export const ContactPage: React.FC = () => {
 
               <div className="space-y-3 text-xs text-slate-600">
                 <div className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="Địa chỉ" className="w-4.5 h-4.5 object-contain shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-800 block">
                       Khu vực phục vụ:
@@ -110,7 +104,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <PhoneCall className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
+                  <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Hotline" className="w-4.5 h-4.5 object-contain shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-800 block">Hotline &amp; Zalo tư vấn 24/7:</strong>
                     <a href={`tel:${settings.hotline}`} className="text-emerald-700 font-bold hover:underline">
@@ -120,7 +114,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <Clock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <img src="/icons/2d-clean/icon-clock-2d.webp" alt="Giờ mở cửa" className="w-4.5 h-4.5 object-contain shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-800 block">Giờ mở cửa hỗ trợ:</strong>
                     <span className="text-slate-600">{settings.openingHours || '07:30 - 22:00'} (Cả tuần)</span>
@@ -128,7 +122,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <Mail className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <img src="/icons/2d-clean/icon-mail-2d.webp" alt="Email" className="w-4.5 h-4.5 object-contain shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-800 block">Email chăm sóc khách hàng:</strong>
                     <span className="text-slate-600">vvflorielle@gmail.com</span>
@@ -139,7 +133,7 @@ export const ContactPage: React.FC = () => {
 
             <div className="space-y-2.5 pt-2 border-t border-slate-100">
               <div className="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200/60 text-[11px] text-emerald-900 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="Cam kết" className="w-4 h-4 object-contain shrink-0" />
                 <span>
                   {featureFlags.canUseCart
                     ? 'Giao hoa hỏa tốc từ 15P nội thành & 60P ngoại thành. Chụp ảnh gửi mẫu hoàn thiện qua Zalo.'
@@ -152,16 +146,16 @@ export const ContactPage: React.FC = () => {
                   href={`tel:${settings.hotline}`}
                   className="py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
                 >
-                  <PhoneCall className="w-3.5 h-3.5" />
+                  <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Hotline" className="w-4 h-4 object-contain brightness-200 shrink-0" />
                   <span>Gọi Hotline</span>
                 </a>
                 <a
                   href={`https://zalo.me/${settings.hotline.replace(/[^0-9]/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
+                  className="py-2.5 px-3 rounded-xl bg-[#0068FF] hover:bg-blue-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
                 >
-                  <MessageCircle className="w-3.5 h-3.5" />
+                  <img src="/icons/social/zalo.svg" alt="Zalo" className="w-4 h-4 object-contain rounded shrink-0" />
                   <span>Chat Zalo</span>
                 </a>
               </div>
@@ -173,9 +167,7 @@ export const ContactPage: React.FC = () => {
             <div>
               <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-slate-100">
                 <div className="flex items-center gap-2">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-100/85 via-white to-teal-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(14,165,233,0.12)]">
-                    <img src="/icons/2d/icon-navigation-2d.webp" alt="Khu vực" className="w-6 h-6 object-contain" />
-                  </div>
+                  <img src="/icons/social/google-maps.svg" alt="Google Maps" className="w-6 h-6 object-contain shrink-0" />
                   <div>
                     <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
                       {featureFlags.canUseCart ? 'Bản Đồ Chỉ Đường' : 'Khu Vực Hà Nội'}
@@ -223,9 +215,7 @@ export const ContactPage: React.FC = () => {
         {/* HÀNG 2: 1 KHỐI TOÀN HÀNG THOÁNG ĐÃNG (GỬI LỜI NHẮN TƯ VẤN CHO FLORIST) */}
         <div className="glass-panel p-5 sm:p-7 rounded-[28px] border border-emerald-200/70 shadow-sm">
           <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-slate-100">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-100/85 via-white to-amber-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(225,29,72,0.12)]">
-              <img src="/icons/2d/icon-contact-2d.webp" alt="Gửi lời nhắn" className="w-6 h-6 object-contain" />
-            </div>
+            <img src="/icons/clay/icon-contact-3d.webp" alt="Gửi lời nhắn" className="w-7 h-7 object-contain shrink-0" />
             <div>
               <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
                 {featureFlags.canUseCart ? 'Gửi Lời Nhắn & Đặt Hoa Theo Yêu Cầu' : 'Gửi Lời Nhắn Tư Vấn Mẫu Hoa'}

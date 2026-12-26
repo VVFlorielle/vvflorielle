@@ -642,8 +642,8 @@ export const CustomerPortal: React.FC = () => {
             {/* Card 1: Right to Data Portability */}
             <div className="p-5 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-3 flex flex-col justify-between">
               <div className="space-y-2">
-                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-100/85 via-white to-teal-50/75 border border-white/95 flex items-center justify-center shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(5,150,105,0.12)]">
-                  <img src="/icons/2d/icon-orders-2d.webp" alt="Xuất dữ liệu" className="w-7 h-7 object-contain" />
+                <div className="w-11 h-11 rounded-2xl bg-emerald-50/75 flex items-center justify-center">
+                  <img src="/icons/clay/icon-orders-3d.webp" alt="Xuất dữ liệu" className="w-7 h-7 object-contain" />
                 </div>
                 <h3 className="font-extrabold text-sm text-slate-900">Quyền Trích Xuất Dữ Liệu Cá Nhân (Data Portability)</h3>
                 <p className="text-xs text-slate-500 leading-relaxed">
@@ -668,8 +668,8 @@ export const CustomerPortal: React.FC = () => {
             {/* Card 2: Right to Erasure */}
             <div className="p-5 rounded-3xl bg-white border border-rose-100 shadow-sm space-y-3 flex flex-col justify-between">
               <div className="space-y-2">
-                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-100/85 via-white to-amber-50/75 border border-white/95 flex items-center justify-center shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(225,29,72,0.12)]">
-                  <img src="/icons/2d/icon-toast-alert-2d.webp" alt="Xóa dữ liệu" className="w-7 h-7 object-contain" />
+                <div className="w-11 h-11 rounded-2xl bg-rose-50/75 flex items-center justify-center">
+                  <img src="/icons/clay/icon-lock-3d.webp" alt="Xóa dữ liệu" className="w-7 h-7 object-contain" />
                 </div>
                 <h3 className="font-extrabold text-sm text-slate-900">Quyền Xóa / Rút Lại Đồng Ý (Right to Erasure)</h3>
                 <p className="text-xs text-slate-500 leading-relaxed">

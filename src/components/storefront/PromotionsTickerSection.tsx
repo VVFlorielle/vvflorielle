@@ -559,9 +559,7 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-rose-100/80">
           <div>
             <h3 className="text-base sm:text-xl font-black text-slate-900 flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-rose-100/85 via-white/80 to-amber-50/75 border border-white/95 flex items-center justify-center shrink-0 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(244,63,94,0.12)]">
-                <img src="/icons/2d/icon-gift-2d.webp" alt="Voucher" className="w-5 h-5 object-contain" />
-              </span>
+              <img src="/icons/clay/icon-gift-3d.webp" alt="Voucher" className="w-6 h-6 object-contain shrink-0" />
               <span>Kho Voucher &amp; Ưu Đãi Độc Quyền</span>
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">

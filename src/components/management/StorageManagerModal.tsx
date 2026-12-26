@@ -142,12 +142,9 @@ export const StorageManagerModal: React.FC<StorageManagerModalProps> = ({ isOpen
             <X className="w-4 h-4" />
           </button>
 
-          <div className="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center shadow-xs mx-auto mb-1.5">
-            <HardDrive className="w-6 h-6" />
+          <div className="w-12 h-12 rounded-2xl bg-sky-50 flex items-center justify-center shadow-xs border border-white mx-auto mb-1.5">
+            <img src="/icons/clay/icon-cloud-drive-3d.webp" alt="Google Drive" className="w-8 h-8 object-contain" />
           </div>
-          <span className="text-[10px] font-extrabold text-amber-700 uppercase tracking-wider block mb-0.5">
-            TỐI ƯU HÓA HẠ TẦNG WEB
-          </span>
           <h3 className="font-extrabold text-base text-slate-800 tracking-tight">
             Quản Lý Bộ Nhớ &amp; Lưu Trữ Google Drive
           </h3>

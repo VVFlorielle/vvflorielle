@@ -280,19 +280,14 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
         </button>
 
         {/* Modal Header */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 pr-9">
           <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-100/85 via-white to-teal-50/75 flex items-center justify-center border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(5,150,105,0.14)] shrink-0">
-            <img src="/icons/2d/icon-qr-code-2d.webp" alt="Mã QR" className="w-8 h-8 object-contain" />
+            <img src="/icons/clay/icon-qr-3d.webp" alt="Mã QR" className="w-8 h-8 object-contain" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h3 className="font-serif font-black text-base sm:text-lg text-emerald-950">
-                Mã Nhận Đơn & Tích Điểm Hoa
-              </h3>
-              <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase">
-                Thành Viên
-              </span>
-            </div>
+            <h3 className="font-serif font-black text-base sm:text-lg text-emerald-950">
+              Mã Nhận Đơn & Tích Điểm Hoa
+            </h3>
             <p className="text-xs text-slate-500 mt-0.5">
               Xin chào {customer?.fullName || 'Quý khách'}! Đưa mã cho Shipper hoặc quét thiệp hoa
             </p>

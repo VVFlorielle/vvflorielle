@@ -240,7 +240,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                   className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-0 rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
                   title="Xem Bảng Giá"
                 >
-                  <img src="/icons/icon-pricing-3d.png" alt="Bảng giá" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                  <img src="/icons/clay/icon-pricing-3d.webp" alt="Bảng giá" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                   <span className="text-[9px] font-bold text-slate-800 leading-none">Bảng giá</span>
                 </button>
                 )}
@@ -256,7 +256,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                   className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-0 rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
                   title="Khám phá mẫu hoa nghệ thuật"
                 >
-                  <img src="/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                  <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="Mẫu hoa" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                   <span className="text-[9px] font-bold text-slate-800 leading-none">Mẫu hoa</span>
                 </button>
 
@@ -271,7 +271,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                   className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-0 rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
                   title="Giới thiệu câu chuyện thương hiệu"
                 >
-                  <img src="/icons/icon-services-3d.png" alt="Giới thiệu" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                  <img src="/icons/clay/icon-store-3d.webp" alt="Giới thiệu" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                   <span className="text-[9px] font-bold text-slate-800 leading-none">Giới thiệu</span>
                 </button>
 
@@ -286,7 +286,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                   className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-0 rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
                   title="Cẩm nang chăm sóc hoa tươi"
                 >
-                  <img src="/icons/icon-care-3d.png" alt="Chăm sóc" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                  <img src="/icons/clay/icon-book-open-3d.webp" alt="Chăm sóc" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                   <span className="text-[9px] font-bold text-slate-800 leading-none">Chăm sóc</span>
                 </button>
 
@@ -301,7 +301,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                   className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-0 rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
                   title="Thông tin liên hệ"
                 >
-                  <img src="/icons/icon-contact-3d.png" alt="Liên hệ" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                  <img src="/icons/clay/icon-contact-3d.webp" alt="Liên hệ" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                   <span className="text-[9px] font-bold text-slate-800 leading-none">Liên hệ</span>
                 </button>
               </nav>
@@ -341,7 +341,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
             className="flex-1 md:flex-initial md:w-[84px] h-[48px] md:h-[54px] py-1 px-1 md:px-2 rounded-2xl hover:bg-white/40 active:scale-95 transition-all cursor-pointer flex flex-col items-center justify-center shrink-0"
             title="Quay lại trang trước"
           >
-            <img src="/icons/icon-back-3d.png" alt="Quay lại" className="w-6 h-6 object-contain drop-shadow-xs" />
+            <img src="/icons/clay/icon-back-3d.webp" alt="Quay lại" className="w-6 h-6 object-contain drop-shadow-xs" />
             <span className="text-[10px] md:text-[10.5px] font-bold text-slate-700 mt-0.5 leading-snug whitespace-nowrap">
               Quay lại
             </span>
@@ -370,8 +370,8 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
               <img
                 src={
                   !featureFlags.canUseCart
-                    ? (featureFlags.canUseAccounts ? '/icons/icon-user-3d.png' : '/icons/icon-catalog-3d.png')
-                    : (isOwner ? '/icons/icon-pricing-3d.png' : (featureFlags.canUseAccounts ? '/icons/icon-user-3d.png' : '/icons/icon-catalog-3d.png'))
+                    ? (featureFlags.canUseAccounts ? '/icons/clay/icon-user-bright-3d.webp' : '/icons/clay/icon-catalog-flower-3d.webp')
+                    : (isOwner ? '/icons/clay/icon-pricing-3d.webp' : (featureFlags.canUseAccounts ? '/icons/clay/icon-user-bright-3d.webp' : '/icons/clay/icon-catalog-flower-3d.webp'))
                 }
                 alt={
                   !featureFlags.canUseCart
@@ -426,7 +426,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
             title={isStorefront ? 'Chuyển vào trung tâm quản trị' : 'Xem trang web bán hoa công khai'}
           >
             <img
-              src={isStorefront ? '/icons/icon-grid-3d.png' : '/icons/icon-store-3d.png'}
+              src={isStorefront ? '/icons/clay/icon-services-grid-3d.webp' : '/icons/clay/icon-store-3d.webp'}
               alt={isStorefront ? 'Quản trị' : 'Trang web'}
               className="w-6 h-6 object-contain drop-shadow-xs"
             />
@@ -458,8 +458,8 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
               <img
                 src={
                   !featureFlags.canUseCart
-                    ? '/icons/icon-shield-3d.png'
-                    : (isOwner ? '/icons/icon-orders-3d.png' : '/icons/icon-cms-3d.png')
+                    ? '/icons/clay/icon-shield-3d.webp'
+                    : (isOwner ? '/icons/clay/icon-orders-3d.webp' : '/icons/clay/icon-cms-3d.webp')
                 }
                 alt={!featureFlags.canUseCart ? 'Chế độ Web' : (isOwner ? 'Đơn hàng' : 'Giao diện')}
                 className="w-6 h-6 object-contain drop-shadow-xs"

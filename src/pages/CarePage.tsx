@@ -33,25 +33,25 @@ export const CarePage: React.FC = () => {
   // 1. CẨM NANG HOA TƯƠI CẮT CÀNH & LẴNG HOA
   const FRESH_FLOWER_TIPS: CareTipItem[] = [
     {
-      iconSrc: '/icons/2d/icon-scissors-2d.webp',
+      iconSrc: '/icons/2d-clean/icon-scissors-2d.webp',
       tag: 'Kích Thủy',
       title: '1. Cắt vát gốc 45° dưới vòi nước',
       desc: 'Dùng kéo hoặc dao thật sắc cắt vát chéo cuống hoa 45 độ. Thao tác dưới vòi nước chảy giúp tăng tối đa bề mặt tiếp xúc nước và chống bọt khí lọt vào mao mạch làm tắc nghẽn đường dẫn nước.'
     },
     {
-      iconSrc: '/icons/2d/icon-droplet-2d.webp',
+      iconSrc: '/icons/2d-clean/icon-droplet-2d.webp',
       tag: 'Nước Sạch',
       title: '2. Thay nước sạch mỗi sáng & Tỉa sạch lá chân',
       desc: 'Thay nước bình hoa mỗi ngày một lần vào buổi sáng. Ngắt sạch toàn bộ lá hoa nằm dưới ngấn nước cắm để ngăn vi khuẩn lên men làm đục nước, bốc mùi và gây thối gốc hoa.'
     },
     {
-      iconSrc: '/icons/2d/icon-toast-info-2d.webp',
+      iconSrc: '/icons/clay/icon-book-open-3d.webp',
       tag: 'Dưỡng Xốp',
       title: '3. Dưỡng Giỏ hoa & Lẵng hoa cắm xốp OASIS',
       desc: 'Với giỏ hoa hoặc kệ hoa cắm trên xốp ngậm nước OASIS, nhẹ nhàng rót khoảng 100 - 150ml nước sạch vào phần tâm mút xốp mỗi ngày một lần để giữ hoa tươi lâu 5 - 7 ngày.'
     },
     {
-      iconSrc: '/icons/2d/icon-sun-2d.webp',
+      iconSrc: '/icons/2d-clean/icon-sun-2d.webp',
       tag: 'Vị Trí',
       title: '4. Đặt nơi râm mát (22 - 26°C), tránh gió quạt',
       desc: 'Trưng bày bình hoa ở nơi thoáng mát. Tránh luồng gió quạt mạnh hoặc gió điều hòa thổi thẳng vào cánh hoa, và đặt cách xa ánh nắng gắt hoặc đĩa quả chín (khí ethylene làm hoa nhanh rụng).'
@@ -61,25 +61,25 @@ export const CarePage: React.FC = () => {
   // 2. CẨM NANG HOA SÁP THƠM NGHỆ THUẬT
   const SOAP_FLOWER_TIPS: CareTipItem[] = [
     {
-      iconSrc: '/icons/2d/icon-shield-2d.webp',
+      iconSrc: '/icons/clay/icon-shield-3d.webp',
       tag: 'Tuyệt Đối',
       title: '1. Tuyệt đối tránh nước & nơi có độ ẩm cao',
       desc: 'Cánh hoa sáp được chế tác từ sáp thơm tự nhiên tinh xảo. Nếu tiếp xúc với nước, sương mù hoặc đặt trong phòng ẩm mốc, cánh hoa sẽ bị mềm nhão, tan chảy và mất phom dáng ban đầu.'
     },
     {
-      iconSrc: '/icons/2d/icon-toast-info-2d.webp',
+      iconSrc: '/icons/2d-clean/icon-check-circle-2d.webp',
       tag: 'Lưu Hương',
       title: '2. Bí quyết giữ hương thơm nồng nàn suốt 3 - 5 năm',
       desc: 'Trưng bày hoa sáp trong hộp kính, tủ trưng bày hoặc phòng khách khô ráo ở nhiệt độ phòng. Hạn chế để hoa nơi có ánh nắng chiếu trực tiếp để cánh hoa không bị phai màu và bay mất tinh dầu thơm.'
     },
     {
-      iconSrc: '/icons/2d/icon-care-florielle-2d.webp',
+      iconSrc: '/icons/clay/icon-cms-3d.webp',
       tag: 'Vệ Sinh',
       title: '3. Vệ sinh bụi bằng chổi cọ mềm hoặc máy sấy mát',
       desc: 'Khi hoa sáp bám bụi sau một thời gian trưng bày, chỉ cần dùng cọ trang điểm lông mềm quét nhẹ hoặc bật máy sấy tóc ở CHẾ ĐỘ GIÓ MÁT (tuyệt đối không bật chế độ nóng) thổi nhẹ là hoa lại sạch bóng.'
     },
     {
-      iconSrc: '/icons/2d/icon-quality-flower-2d.webp',
+      iconSrc: '/icons/clay/icon-award-3d.webp',
       tag: 'Bảo Quản',
       title: '4. Tránh va đập mạnh làm vỡ vụn cánh sáp',
       desc: 'Hoa sáp có độ giòn tự nhiên ở nhiệt độ thấp. Khi vận chuyển hoặc di chuyển vị trí trang trí, cần nhẹ tay để cánh hoa giữ nguyên các lớp cánh uốn lượn mềm mại hoàn hảo.'
@@ -89,25 +89,25 @@ export const CarePage: React.FC = () => {
   // 3. CẨM NANG HOA LỤA NGHỆ THUẬT CAO CẤP
   const SILK_FLOWER_TIPS: CareTipItem[] = [
     {
-      iconSrc: '/icons/2d/icon-catalog-flower-2d.webp',
+      iconSrc: '/icons/clay/icon-catalog-flower-3d.webp',
       tag: 'Chất Liệu',
       title: '1. Vải lụa ép nhiệt cao cấp - Bền đẹp vĩnh cửu',
       desc: 'Hoa lụa tại tiệm sử dụng chất liệu lụa phủ nano cao cấp, không bám bẩn sâu và giữ màu sắc rực rỡ như hoa thật qua nhiều năm tháng, là lựa chọn hoàn hảo cho không gian sang trọng.'
     },
     {
-      iconSrc: '/icons/2d/icon-cms-2d.webp',
+      iconSrc: '/icons/clay/icon-cms-3d.webp',
       tag: 'Làm Sạch',
       title: '2. Vệ sinh định kỳ bằng khăn vi sợi hoặc cọ mềm',
       desc: 'Sau 1 - 2 tháng trưng bày, dùng chổi lông vũ hoặc khăn ẩm vi sợi lau nhẹ từng cánh hoa. Có thể dùng bình xịt khí nén chuyên dụng để thổi sạch các khe hoa uốn lượn sâu bên trong.'
     },
     {
-      iconSrc: '/icons/2d/icon-scissors-2d.webp',
+      iconSrc: '/icons/2d-clean/icon-scissors-2d.webp',
       tag: 'Tạo Dáng',
       title: '3. Cách uốn nắn & định hình lại cành hoa linh hoạt',
       desc: 'Cành hoa lụa có lõi thép mềm bọc nhựa silicon cao cấp. Bạn có thể thoải mái uốn cong, xòe rộng cành hoặc gập ngắn cuống hoa để tạo dáng bình hoa mới mẻ theo từng góc nhà.'
     },
     {
-      iconSrc: '/icons/2d/icon-sun-2d.webp',
+      iconSrc: '/icons/2d-clean/icon-sun-2d.webp',
       tag: 'Màu Sắc',
       title: '4. Giữ màu sắc tươi mới không phai theo năm tháng',
       desc: 'Để màu hoa lụa luôn giữ được sắc thái rạng rỡ nhất, nên trưng bày hoa ở khu vực trong nhà, tránh ánh nắng mặt trời gắt chiếu trực diện kéo dài nhiều giờ trong ngày.'

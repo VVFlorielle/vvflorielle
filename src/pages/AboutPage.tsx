@@ -41,11 +41,6 @@ export const AboutPage: React.FC = () => {
         </div>
 
         <div className="relative z-10 max-w-3xl mx-auto space-y-3.5 text-center flex flex-col items-center">
-          <span className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-black tracking-wider uppercase mx-auto">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-            Nghệ Thuật Trao Gửi Yêu Thương
-          </span>
-
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-emerald-950 tracking-tight leading-tight text-center">
             {featureFlags.canUseCart ? 'Tiệm Hoa Nghệ Thuật & Thiết Kế Hoa' : 'Nghệ Thuật & Thiết Kế Hoa'} <br className="hidden sm:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 to-teal-600">
@@ -77,8 +72,8 @@ export const AboutPage: React.FC = () => {
       {/* 2. CÂU CHUYỆN THƯƠNG HIỆU & SỨ MỆNH */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="glass-panel p-6 sm:p-8 rounded-[32px] border border-emerald-200/70 shadow-sm space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-100/85 via-white to-rose-50/75 flex items-center justify-center border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(5,150,105,0.12)]">
-            <img src="/icons/2d/icon-quality-flower-2d.webp" alt="Câu chuyện V&V Florielle" className="w-8 h-8 object-contain" />
+          <div className="w-12 h-12 rounded-2xl bg-white/90 border border-white flex items-center justify-center shadow-sm">
+            <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="Câu chuyện V&V Florielle" className="w-9 h-9 object-contain" />
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Câu Chuyện Của V&V Florielle</h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -133,8 +128,8 @@ export const AboutPage: React.FC = () => {
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
           <div className="glass-card p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-white/80 shadow-sm text-center space-y-1.5 sm:space-y-2">
-            <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-xl sm:rounded-2xl bg-gradient-to-br from-amber-100/85 via-white to-emerald-50/75 mx-auto flex items-center justify-center border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(245,158,11,0.12)]">
-              <img src="/icons/2d/icon-services-2d.webp" alt="Chất lượng thượng hạng" className="w-7 h-7 sm:w-8 sm:h-8 object-contain" />
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/90 border border-white mx-auto flex items-center justify-center shadow-sm">
+              <img src="/icons/clay/icon-award-3d.webp" alt="Chất lượng thượng hạng" className="w-8 h-8 object-contain" />
             </div>
             <h4 className="font-bold text-xs sm:text-sm text-slate-900">Chất Lượng Thượng Hạng</h4>
             <p className="text-[10px] sm:text-[11px] text-slate-500 leading-relaxed">
@@ -143,8 +138,8 @@ export const AboutPage: React.FC = () => {
           </div>
 
           <div className="glass-card p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-white/80 shadow-sm text-center space-y-1.5 sm:space-y-2">
-            <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-xl sm:rounded-2xl bg-gradient-to-br from-emerald-100/85 via-white to-teal-50/75 mx-auto flex items-center justify-center border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(5,150,105,0.12)]">
-              <img src="/icons/2d/icon-truck-florielle-2d.webp" alt="Mẫu hoa đa dạng" className="w-7 h-7 sm:w-8 sm:h-8 object-contain" />
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/90 border border-white mx-auto flex items-center justify-center shadow-sm">
+              <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="Mẫu hoa đa dạng" className="w-8 h-8 object-contain" />
             </div>
             <h4 className="font-bold text-xs sm:text-sm text-slate-900">
               {featureFlags.canUseCart ? 'Giao Hỏa Tốc Từ 15 Phút' : 'Mẫu Hoa Đa Dạng'}
@@ -157,8 +152,8 @@ export const AboutPage: React.FC = () => {
           </div>
 
           <div className="glass-card p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-white/80 shadow-sm text-center space-y-1.5 sm:space-y-2">
-            <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-xl sm:rounded-2xl bg-gradient-to-br from-amber-100/85 via-white to-yellow-50/75 mx-auto flex items-center justify-center border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(245,158,11,0.12)]">
-              <img src="/icons/2d/icon-camera-2d.webp" alt="Hình ảnh thực tế" className="w-7 h-7 sm:w-8 sm:h-8 object-contain" />
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/90 border border-white mx-auto flex items-center justify-center shadow-sm">
+              <img src="/icons/2d-clean/icon-camera-2d.webp" alt="Hình ảnh thực tế" className="w-7 h-7 sm:w-8 sm:h-8 object-contain" />
             </div>
             <h4 className="font-bold text-xs sm:text-sm text-slate-900">
               {featureFlags.canUseCart ? 'Chụp Ảnh Duyệt Mẫu' : 'Hình Ảnh Thực Tế'}
@@ -171,8 +166,8 @@ export const AboutPage: React.FC = () => {
           </div>
 
           <div className="glass-card p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-white/80 shadow-sm text-center space-y-1.5 sm:space-y-2">
-            <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-xl sm:rounded-2xl bg-gradient-to-br from-emerald-100/85 via-white to-rose-50/75 mx-auto flex items-center justify-center border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(5,150,105,0.12)]">
-              <img src="/icons/2d/icon-shield-2d.webp" alt="Tư vấn tận tâm" className="w-7 h-7 sm:w-8 sm:h-8 object-contain" />
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/90 border border-white mx-auto flex items-center justify-center shadow-sm">
+              <img src="/icons/clay/icon-shield-3d.webp" alt="Tư vấn tận tâm" className="w-8 h-8 object-contain" />
             </div>
             <h4 className="font-bold text-xs sm:text-sm text-slate-900">
               {featureFlags.canUseCart ? 'Bảo Hành Đổi Mới 100%' : 'Tư Vấn Tận Tâm'}

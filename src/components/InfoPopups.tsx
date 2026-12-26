@@ -68,14 +68,14 @@ export const InfoPopups: React.FC<InfoPopupsProps> = ({ activePopup, onClose }) 
         {/* Close Button Top Right */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-1.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100/80 transition-colors z-20 cursor-pointer"
+          className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-slate-100/80 hover:bg-slate-200/90 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors z-30 cursor-pointer shadow-2xs"
           title="Đóng cửa sổ"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4.5 h-4.5" />
         </button>
 
         {/* Modal Inner Contents (no-scrollbar, safe max-height above bottom dock) */}
-        <div className="p-4 sm:p-6 overflow-y-auto flex-1 no-scrollbar">
+        <div className="p-5 sm:p-6 pt-6 overflow-y-auto flex-1 no-scrollbar">
           <Suspense fallback={<div className="py-10 text-center text-xs text-slate-400 font-semibold">Đang tải nội dung...</div>}>
             {activePopup === 'custom-design' && featureFlags.canUseCart && <CustomDesignModal onClose={onClose} />}
             {activePopup === 'policy' && <StorePolicyModal onClose={onClose} />}

@@ -230,8 +230,8 @@ export const AdminLoginForm: React.FC = () => {
   return (
     <div className="w-full max-w-md mx-auto py-12 px-4 select-none">
       <div className="p-6 sm:p-8 space-y-5 rounded-[28px] shadow-xl border border-emerald-100/90 bg-white/95 backdrop-blur-2xl text-center">
-        <div className="w-16 h-16 rounded-2xl bg-purple-100 text-purple-700 mx-auto flex items-center justify-center shadow-md shadow-purple-600/10 border border-purple-200">
-          <Lock className="w-8 h-8" />
+        <div className="w-16 h-16 rounded-2xl bg-amber-50 mx-auto flex items-center justify-center shadow-md border border-white">
+          <img src="/icons/clay/icon-lock-3d.webp" alt="Đăng nhập quản trị" className="w-11 h-11 object-contain" />
         </div>
 
         <div>

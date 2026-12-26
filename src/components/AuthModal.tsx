@@ -421,7 +421,7 @@ export const AuthModal: React.FC = () => {
                 className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-100/85 via-white to-teal-50/75 mx-auto flex items-center justify-center cursor-pointer select-none transition-transform hover:scale-105 active:scale-95 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(5,150,105,0.14)]"
                 title="V&V Florielle Member"
               >
-                <img src="/icons/2d/icon-user-2d.webp" alt="Thành viên" className="w-9 h-9 object-contain" />
+                <img src="/icons/clay/icon-user-bright-3d.webp" alt="Thành viên" className="w-10 h-10 object-contain" />
               </div>
               <h3 className="font-bold text-base text-slate-900 mt-3">Đăng Nhập Thành Viên</h3>
               <p className="text-xs text-slate-500 mt-0.5">

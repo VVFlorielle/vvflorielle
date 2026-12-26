@@ -12,15 +12,9 @@ export const ShippingPolicyModal: React.FC<ShippingPolicyModalProps> = ({ onClos
   return (
     <div className="space-y-4">
       {/* Header Banner */}
-      <div className="text-center space-y-1">
-        <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-emerald-100/85 via-white to-sky-50/75 flex items-center justify-center mx-auto mb-1.5 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(14,165,233,0.12)] shrink-0">
-          <img src="/icons/2d/icon-truck-florielle-2d.webp" alt="Giao hoa hỏa tốc" className="w-8 h-8 object-contain" />
-        </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-sky-100 text-sky-900 text-[10.5px] font-bold">
-          <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" />
-          <span>Dịch Vụ Giao Hoa Cấp Tốc Hà Nội</span>
-          <span className="text-slate-400">•</span>
-          <span>Từ 15P nội thành &amp; 60P ngoại thành</span>
+      <div className="text-center space-y-1.5 px-8">
+        <div className="w-12 h-12 rounded-2xl bg-white/90 border border-white flex items-center justify-center mx-auto mb-1.5 shadow-sm shrink-0">
+          <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="Giao hoa hỏa tốc" className="w-9 h-9 object-contain" />
         </div>
         <h3 className="font-extrabold text-lg sm:text-xl text-slate-900 tracking-tight">
           Chính Sách &amp; Bảng Giá Cước Giao Hoa Hỏa Tốc

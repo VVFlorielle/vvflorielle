@@ -339,19 +339,14 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
         </button>
 
         {/* Modal Header */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 pr-9">
           <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-100/85 via-white to-orange-50/75 flex items-center justify-center border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(245,158,11,0.14)] shrink-0">
-            <img src="/icons/2d/icon-orders-2d.webp" alt="Tra cứu đơn" className="w-8 h-8 object-contain" />
+            <img src="/icons/clay/icon-orders-3d.webp" alt="Tra cứu đơn" className="w-8 h-8 object-contain" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h3 className="font-serif font-black text-base sm:text-lg text-emerald-950">
-                Tra Cứu Tiến Độ Đơn Hàng
-              </h3>
-              <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase">
-                Tiện Ích 24/7
-              </span>
-            </div>
+            <h3 className="font-serif font-black text-base sm:text-lg text-emerald-950">
+              Tra Cứu Tiến Độ Đơn Hàng
+            </h3>
             <p className="text-xs text-slate-500 mt-0.5">
               Theo dõi lộ trình cắm hoa & giao hoa trực tiếp không cần đăng nhập
             </p>

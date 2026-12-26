@@ -121,13 +121,10 @@ export const BroadcastBannerModal: React.FC<BroadcastBannerModalProps> = ({
         </button>
 
         <div className="text-center space-y-1.5 border-b border-slate-100 pb-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-500 to-amber-500 text-white shadow-md mx-auto flex items-center justify-center">
-            <Megaphone className="w-6 h-6" />
+          <div className="w-12 h-12 rounded-2xl bg-rose-50 shadow-md mx-auto flex items-center justify-center border border-white">
+            <img src="/icons/clay/icon-megaphone-3d.webp" alt="Phát sóng" className="w-8 h-8 object-contain" />
           </div>
           <div className="space-y-0.5">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold uppercase tracking-wider mb-1">
-              <span>Toàn Hệ Thống</span>
-            </div>
             <h3 className="font-extrabold text-base text-slate-900 tracking-tight">
               Phát Thông Báo Khẩn Cấp Toàn Website
             </h3>
@@ -141,7 +138,7 @@ export const BroadcastBannerModal: React.FC<BroadcastBannerModalProps> = ({
         {currentAnnouncement ? (
           <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-300 text-xs flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5">
-              <img src="/icons/2d/icon-bell-2d.webp" alt="Thông báo" className="w-5 h-5 object-contain shrink-0 mt-0.5 animate-bounce" />
+              <img src="/icons/clay/icon-bell-3d.webp" alt="Thông báo" className="w-5 h-5 object-contain shrink-0 mt-0.5 animate-bounce" />
               <div>
                 <span className="font-bold text-amber-950 block">Đang phát sóng thông báo:</span>
                 <p className="text-slate-700 mt-0.5 line-clamp-2">{currentAnnouncement}</p>

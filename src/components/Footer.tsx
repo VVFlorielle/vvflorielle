@@ -45,8 +45,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               onClick={() => onOpenPopup && onOpenPopup('locations')}
               className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/75 hover:bg-white/95 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
             >
-              <div className="w-7 h-7 min-[375px]:w-8 min-[375px]:h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-emerald-100/80 via-white/75 to-teal-50/70 flex items-center justify-center shrink-0 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(5,150,105,0.12)]">
-                <img src="/icons/2d/icon-truck-florielle-2d.webp" alt="Khu vực phục vụ" className="w-5 h-5 sm:w-7 sm:h-7 object-contain" />
+              <div className="w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-sky-50/75 flex items-center justify-center shrink-0">
+                <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="Khu vực phục vụ" className="w-6 h-6 sm:w-8 sm:h-8 object-contain" />
               </div>
               <div className="min-w-0">
                 <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
@@ -63,8 +63,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               onClick={() => onOpenPopup && onOpenPopup('guarantee')}
               className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/75 hover:bg-white/95 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
             >
-              <div className="w-7 h-7 min-[375px]:w-8 min-[375px]:h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-rose-100/80 via-white/75 to-pink-50/70 flex items-center justify-center shrink-0 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(225,29,72,0.12)]">
-                <img src="/icons/2d/icon-catalog-flower-2d.webp" alt="Hoa tuyển chọn cao cấp" className="w-5 h-5 sm:w-7 sm:h-7 object-contain" />
+              <div className="w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-rose-50/75 flex items-center justify-center shrink-0">
+                <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="Hoa tuyển chọn cao cấp" className="w-6 h-6 sm:w-8 sm:h-8 object-contain" />
               </div>
               <div className="min-w-0">
                 <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
@@ -81,8 +81,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               onClick={() => onOpenPopup && onOpenPopup('guarantee')}
               className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/75 hover:bg-white/95 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
             >
-              <div className="w-7 h-7 min-[375px]:w-8 min-[375px]:h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-amber-100/80 via-white/75 to-yellow-50/70 flex items-center justify-center shrink-0 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(245,158,11,0.12)]">
-                <img src="/icons/2d/icon-shield-2d.webp" alt="Chụp ảnh Zalo" className="w-5 h-5 sm:w-7 sm:h-7 object-contain" />
+              <div className="w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-emerald-50/75 flex items-center justify-center shrink-0">
+                <img src="/icons/clay/icon-shield-3d.webp" alt="Chụp ảnh Zalo" className="w-6 h-6 sm:w-8 sm:h-8 object-contain" />
               </div>
               <div className="min-w-0">
                 <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
@@ -100,8 +100,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 onClick={() => onOpenPopup && onOpenPopup('voucher')}
                 className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/75 hover:bg-white/95 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
               >
-                <div className="w-7 h-7 min-[375px]:w-8 min-[375px]:h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-rose-100/80 via-white/75 to-amber-50/70 flex items-center justify-center shrink-0 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(244,63,94,0.12)]">
-                  <img src="/icons/2d/icon-gift-2d.webp" alt="Voucher 30K" className="w-5 h-5 sm:w-7 sm:h-7 object-contain" />
+                <div className="w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-rose-50/75 flex items-center justify-center shrink-0">
+                  <img src="/icons/clay/icon-gift-3d.webp" alt="Voucher 30K" className="w-6 h-6 sm:w-8 sm:h-8 object-contain" />
                 </div>
                 <div className="min-w-0">
                   <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
@@ -217,18 +217,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                   <button
                     type="button"
                     onClick={() => onOpenPopup && onOpenPopup('care')}
-                    className="hover:text-emerald-700 cursor-pointer transition-colors text-emerald-700 font-semibold flex items-center gap-1 text-[11px] sm:text-xs"
+                    className="hover:text-emerald-700 cursor-pointer transition-colors text-emerald-700 font-semibold flex items-center gap-1.5 text-[11px] sm:text-xs"
                   >
-                    <img src="/icons/2d/icon-book-open-2d.webp" alt="Cẩm nang" className="w-4 h-4 object-contain shrink-0" />
+                    <img src="/icons/clay/icon-book-open-3d.webp" alt="Cẩm nang" className="w-4 h-4 object-contain shrink-0" />
                     <span>Cẩm nang chăm hoa</span>
                   </button>
                   {featureFlags.canUseCollection && (
                     <button
                       type="button"
                       onClick={openPrivateCollection}
-                      className="hover:text-rose-700 cursor-pointer transition-colors text-rose-600 font-semibold flex items-center gap-1 text-[11px] sm:text-xs"
+                      className="hover:text-rose-700 cursor-pointer transition-colors text-rose-600 font-semibold flex items-center gap-1.5 text-[11px] sm:text-xs"
                     >
-                      <Heart className="w-3.5 h-3.5 shrink-0" />
+                      <img src="/icons/icon-heart-3d.png" alt="Bộ sưu tập" className="w-4 h-4 object-contain shrink-0" />
                       <span>Bộ Sưu Tập</span>
                     </button>
                   )}
@@ -250,7 +250,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                       className="flex items-start gap-2 hover:text-emerald-700 transition-colors group"
                       title="Mở chỉ đường trên Google Maps"
                     >
-                      <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                      <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="Địa chỉ" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
                       <span className="font-medium group-hover:underline leading-snug">{addressDisplay}</span>
                     </a>
 
@@ -259,7 +259,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                       className="flex items-center gap-2 hover:text-emerald-700 transition-colors group"
                       title="Nhấn để gọi Hotline"
                     >
-                      <PhoneCall className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Hotline" className="w-4 h-4 object-contain shrink-0" />
                       <span>
                         Hotline: <strong className="text-slate-900 font-mono group-hover:text-emerald-700 group-hover:underline">{hotlineDisplay}</strong>
                       </span>
@@ -272,7 +272,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                       className="flex items-center gap-2 hover:text-sky-700 transition-colors group"
                       title="Nhấn để nhắn Zalo"
                     >
-                      <MessageCircle className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                      <img src="/icons/social/zalo.svg" alt="Zalo" className="w-4 h-4 object-contain shrink-0" />
                       <span>
                         Zalo: <strong className="text-sky-700 font-mono group-hover:underline">{hotlineDisplay}</strong>
                       </span>
@@ -284,7 +284,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                       className="flex items-center gap-2 hover:text-emerald-700 transition-colors text-left cursor-pointer"
                       title="Xem trang Liên Hệ"
                     >
-                      <Clock className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                      <img src="/icons/2d-clean/icon-clock-2d.webp" alt="Giờ mở cửa" className="w-4 h-4 object-contain shrink-0" />
                       <span>
                         Giờ mở cửa: <strong className="text-slate-800">{openingHoursDisplay}</strong>
                       </span>
@@ -306,7 +306,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 <div>
                   <div className="font-bold text-xs sm:text-sm text-slate-900 flex items-center justify-between gap-1">
                     <span className="flex items-center gap-1.5 truncate">
-                      <QrCode className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <img src="/icons/clay/icon-qr-3d.webp" alt="VietQR" className="w-5 h-5 object-contain shrink-0" />
                       <span className="truncate">Quét VietQR</span>
                     </span>
                     <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full shrink-0">

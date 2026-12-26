@@ -220,15 +220,12 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/25 mb-4">
-                <Lock className="w-7 h-7" />
+              <div className="w-14 h-14 flex items-center justify-center mx-auto mb-3">
+                <img src="/icons/clay/icon-lock-3d.webp" alt="An ninh" className="w-12 h-12 object-contain drop-shadow-sm" />
               </div>
 
               <div className="space-y-1.5 mb-5">
-                <span className="inline-block text-[10px] font-black uppercase tracking-wider text-emerald-900 bg-emerald-100 border border-emerald-300 px-3 py-0.5 rounded-full">
-                  Khu Vực An Ninh Cấp 2
-                </span>
-                <h3 className="text-lg font-black text-slate-900 tracking-tight">
+                <h3 className="text-lg font-black text-slate-900 tracking-tight pr-4">
                   Quản Lý Chế Độ Web
                 </h3>
                 <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
@@ -358,8 +355,8 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
             }`}
           >
             <div className="flex items-start justify-between gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-                <Eye className="w-6 h-6" />
+              <div className="w-12 h-12 flex items-center justify-center shrink-0">
+                <img src="/icons/clay/icon-shield-3d.webp" alt="Trưng bày" className="w-10 h-10 object-contain drop-shadow-xs" />
               </div>
               {isCatalogue ? (
                 <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-600 text-white">
@@ -395,8 +392,8 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
             }`}
           >
             <div className="flex items-start justify-between gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-                <ShoppingBag className="w-6 h-6" />
+              <div className="w-12 h-12 flex items-center justify-center shrink-0">
+                <img src="/icons/clay/icon-cart-3d.webp" alt="Bán hàng" className="w-10 h-10 object-contain drop-shadow-xs" />
               </div>
               {!isCatalogue ? (
                 <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-rose-600 text-white">

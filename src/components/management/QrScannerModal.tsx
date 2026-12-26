@@ -342,19 +342,14 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
         </button>
 
         {/* Modal Header */}
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-600 to-emerald-700 text-white flex items-center justify-center shadow-lg shadow-emerald-700/25 shrink-0">
-            <ScanLine className="w-6 h-6 stroke-[2.2] animate-pulse" />
+        <div className="flex items-center gap-3 pr-9">
+          <div className="w-12 h-12 rounded-2xl bg-indigo-50 flex items-center justify-center shadow-lg border border-white shrink-0">
+            <img src="/icons/clay/icon-qr-3d.webp" alt="Quét QR" className="w-8 h-8 object-contain" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h3 className="font-serif font-black text-base sm:text-lg text-emerald-950">
-                Quét Mã QR Đơn Hàng Giao Hoa
-              </h3>
-              <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase">
-                Shipper / Admin
-              </span>
-            </div>
+            <h3 className="font-serif font-black text-base sm:text-lg text-emerald-950">
+              Quét Mã QR Đơn Hàng Giao Hoa
+            </h3>
             <p className="text-xs text-slate-500 mt-0.5">
               Xác nhận hoàn thành giao hoa và tự động tích điểm cho khách
             </p>

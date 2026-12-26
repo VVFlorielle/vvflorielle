@@ -30,15 +30,9 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
   return (
     <div className="space-y-4 max-h-[85vh] overflow-y-auto pr-1 no-scrollbar text-slate-700">
       {/* Header Banner */}
-      <div className="text-center space-y-1">
-        <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-emerald-100/85 via-white to-teal-50/75 flex items-center justify-center mx-auto mb-1.5 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(5,150,105,0.12)] shrink-0">
-          <img src="/icons/2d/icon-shield-2d.webp" alt="Chính sách" className="w-8 h-8 object-contain" />
-        </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10.5px] font-bold border border-emerald-200">
-          <Sparkles className="w-3 h-3 text-emerald-600" />
-          <span>V&amp;V Florielle Boutique Policy</span>
-          <span className="text-slate-300">•</span>
-          <span>Áp dụng từ 2026</span>
+      <div className="text-center space-y-1.5 px-8">
+        <div className="w-12 h-12 rounded-2xl bg-white/90 border border-white flex items-center justify-center mx-auto mb-1.5 shadow-sm shrink-0">
+          <img src="/icons/clay/icon-shield-3d.webp" alt="Chính sách" className="w-8 h-8 object-contain" />
         </div>
         <h3 className="font-extrabold text-lg sm:text-xl text-slate-900 tracking-tight">
           {featureFlags.canUseCart ? 'Chính Sách Bảo Mật Và Chính Sách Mua Hàng' : 'Chính Sách Bảo Mật Thông Tin Khách Hàng'}

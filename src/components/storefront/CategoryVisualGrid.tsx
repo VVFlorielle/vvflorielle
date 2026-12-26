@@ -17,9 +17,7 @@ export const CategoryVisualGrid: React.FC<CategoryVisualGridProps> = ({
       <div className="flex items-center justify-between pb-4">
         <div>
           <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
-            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-100/85 via-white/80 to-rose-50/75 flex items-center justify-center shrink-0 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(5,150,105,0.12)]">
-              <img src="/icons/2d/icon-catalog-flower-2d.webp" alt="Danh mục hoa" className="w-5 h-5 sm:w-6 sm:h-6 object-contain" />
-            </span>
+            <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="Danh mục hoa" className="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0" />
             <span>Danh Mục Hoa Tươi Nghệ Thuật</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">

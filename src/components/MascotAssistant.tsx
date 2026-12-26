@@ -79,21 +79,19 @@ const SHOWCASE_FAQ_CHIPS = [
 ];
 
 const MASCOT_TIPS = [
-  '🌸 Tiệm Hoa V&V Florielle chào bạn nha! 💕',
-  '⚡ Giao hoa hỏa tốc chỉ từ 15 phút nội thành & 60 phút ngoại thành nè!',
-  '🎁 Tặng Voucher Freeship 100% khi tích đủ 100 điểm thưởng!',
-  '📸 Florist chụp ảnh gửi mẫu hoàn thiện qua Zalo trước khi giao nha!',
-  '🎀 Tặng kèm thiệp chúc mừng viết tay & ruy băng lụa cao cấp!',
-  '✨ Cậu cần tư vấn chọn hoa (hoa tươi, hoa sáp, hoa lụa) cứ nhắn tớ nhé! 💕',
-  '🌷 Cậu cần tư vấn chọn hoa dịp gì? Chạm vào tớ nhé! 💬'
+  'V&V Florielle rất vui được hỗ trợ bạn chọn hoa hôm nay.',
+  'Hỗ trợ giao nhanh từ 15 phút nội thành và 60 phút ngoại thành Hà Nội.',
+  'Tích đủ 100 điểm thưởng để đổi Voucher Freeship 100% phí vận chuyển.',
+  'Florist luôn chụp ảnh thực tế gửi bạn duyệt qua Zalo trước khi giao.',
+  'Tặng kèm thiệp chúc mừng viết tay và ruy băng lụa tinh tế.',
+  'Cần tư vấn chọn hoa tươi, hoa sáp hay hoa lụa? Chạm vào mình nhé!'
 ];
 
 const SHOWCASE_MASCOT_TIPS = [
-  '🌸 Hoa Nghệ Thuật V&V Florielle chào bạn nha! 💕',
-  '🌷 Khám phá Bộ sưu tập hoa tươi loại 1, hoa sáp & hoa lụa cao cấp!',
-  '🎀 Tặng kèm thiệp chúc mừng viết tay & ruy băng lụa cao cấp!',
-  '✨ Cậu cần tư vấn chọn hoa theo tone màu & dịp tặng cứ nhắn tớ nhé! 💕',
-  '❤️ Nhấn "Bộ sưu tập" để lưu các mẫu hoa yêu thích vào tài khoản!'
+  'V&V Florielle hân hạnh đồng hành cùng bạn.',
+  'Khám phá bộ sưu tập hoa tươi loại 1, hoa sáp và hoa lụa cao cấp.',
+  'Hỗ trợ tư vấn phối hoa theo tone màu, dịp tặng và ngân sách riêng.',
+  'Nhấn "Bộ sưu tập" trên mẫu yêu thích để lưu lại xem bất cứ lúc nào.'
 ];
 
 export const MascotAssistant: React.FC = () => {
@@ -124,11 +122,11 @@ export const MascotAssistant: React.FC = () => {
     const list = isShowcaseMode ? [...SHOWCASE_MASCOT_TIPS] : [...MASCOT_TIPS];
     if (!isShowcaseMode) {
       if (weatherState?.condition === 'rain') {
-        list.unshift('🌧️ Hà Nội đang mưa gió, bạn nhớ giữ ấm nha! Tiệm bọc màng chống ướt kỹ lưỡng trước khi shipper giao nhé! 🌸');
+        list.unshift('Hà Nội đang mưa gió, đơn hoa luôn được bọc màng chống ướt kỹ càng trước khi giao bạn nhé.');
       } else if (weatherState?.condition === 'cold') {
-        list.unshift('❄️ Trời Hà Nội đang trở lạnh, mọi bó hoa đều được bọc chống sốc nhiệt giữ hoa tươi nguyên bản bạn nhé! 🌸');
+        list.unshift('Trời Hà Nội đang trở lạnh, các bó hoa đều được bọc bảo vệ kỹ để giữ độ tươi nguyên bản.');
       } else if (weatherState?.condition === 'storm') {
-        list.unshift('⛈️ Ngoài trời đang có giông bão, tiệm luôn đảm bảo hoa được giao an toàn bằng xe chuyên dụng nhé! 🌸');
+        list.unshift('Thời tiết đang có giông gió, hoa luôn được vận chuyển an toàn bằng xe chuyên dụng.');
       }
     }
     return list;
@@ -140,8 +138,8 @@ export const MascotAssistant: React.FC = () => {
       id: 'msg-1',
       sender: 'mascot',
       text: !featureFlags.canUseCart
-        ? 'Chào bạn nha! Mình là V&V Florielle AI 🌸. Bạn cần mình tư vấn chọn mẫu hoa, ý nghĩa hoa hay liên hệ hỗ trợ nè?'
-        : 'Chào bạn nha! Mình là V&V Florielle AI 🌸. Bạn cần mình tư vấn chọn mẫu hoa, thời gian giao hàng hay chính sách cọc đơn nè?',
+        ? 'Chào bạn! Mình là V&V Florielle AI. Bạn cần mình tư vấn chọn mẫu hoa, ý nghĩa hoa hay liên hệ hỗ trợ ạ?'
+        : 'Chào bạn! Mình là V&V Florielle AI. Bạn cần mình tư vấn chọn mẫu hoa, thời gian giao hàng hay chính sách cọc đơn ạ?',
       time: 'Vừa xong'
     }
   ]);
@@ -493,8 +491,8 @@ export const MascotAssistant: React.FC = () => {
             >
               ×
             </button>
-            <div className="flex items-center gap-1 text-[11px] font-bold text-emerald-800 mb-0.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-spin-slow" />
+            <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-800 mb-0.5">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
               <span>V&amp;V Florielle AI</span>
             </div>
             <p className="text-[11px] text-slate-700 leading-snug">

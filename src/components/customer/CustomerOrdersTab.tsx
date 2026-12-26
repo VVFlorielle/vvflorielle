@@ -102,7 +102,7 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
       {notifPermission !== 'granted' && notifPermission !== 'unsupported' && (
         <div className="p-3 rounded-2xl bg-amber-50/80 border border-amber-200 flex items-center justify-between gap-3 flex-wrap text-xs">
           <div className="flex items-center gap-2 text-amber-900">
-            <img src="/icons/2d/icon-bell-2d.webp" alt="Thông báo" className="w-4.5 h-4.5 object-contain shrink-0" />
+            <img src="/icons/clay/icon-bell-3d.webp" alt="Thông báo" className="w-5 h-5 object-contain shrink-0" />
             <span>Bật thông báo trình duyệt / ứng dụng để nhận nhắc nhở đơn nháp &amp; trạng thái giao hoa ngay tức thì.</span>
           </div>
           <button
