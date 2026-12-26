@@ -333,8 +333,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               <>
                 {/* MOBILE & TABLET (< lg): Hàng 1 = Khối vuông Logo + Khối dài bên cạnh | Hàng 2 = 1 khung nội dung duy nhất */}
                 <div className="lg:hidden space-y-2.5 sm:space-y-4 text-xs sm:text-sm">
-                  <div className="flex items-stretch gap-2.5 sm:gap-4">
-                    <div className="w-[152px] sm:w-[196px] aspect-square shrink-0 rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 px-2 py-2.5 sm:p-4 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-1.5 sm:gap-2">
+                  <div className="flex items-center sm:items-stretch gap-2.5 sm:gap-4">
+                    <div className="w-[154px] h-[154px] sm:w-[196px] sm:h-[196px] aspect-square shrink-0 rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 px-2 py-2.5 sm:p-4 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-1.5 sm:gap-2">
                       {logoContent}
                     </div>
                     <div className="flex-1 min-w-0 rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 p-3 sm:p-5 shadow-2xs transition-colors">
