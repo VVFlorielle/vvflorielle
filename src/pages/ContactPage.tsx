@@ -83,8 +83,8 @@ export const ContactPage: React.FC = () => {
           <div className="glass-panel p-5 sm:p-6 rounded-[28px] border border-emerald-200/70 shadow-sm flex flex-col justify-between space-y-4">
             <div>
               <div className="flex items-center gap-2 mb-3 pb-2.5 border-b border-slate-100">
-                <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-                  <MapPin className="w-4.5 h-4.5" />
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-100/85 via-white to-rose-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(5,150,105,0.12)]">
+                  <img src="/icons/2d/icon-map-pin-2d.webp" alt="Thông tin" className="w-6 h-6 object-contain" />
                 </div>
                 <div>
                   <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
@@ -173,8 +173,8 @@ export const ContactPage: React.FC = () => {
             <div>
               <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-slate-100">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center shrink-0">
-                    <Navigation className="w-4.5 h-4.5" />
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-100/85 via-white to-teal-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(14,165,233,0.12)]">
+                    <img src="/icons/2d/icon-navigation-2d.webp" alt="Khu vực" className="w-6 h-6 object-contain" />
                   </div>
                   <div>
                     <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
@@ -223,8 +223,8 @@ export const ContactPage: React.FC = () => {
         {/* HÀNG 2: 1 KHỐI TOÀN HÀNG THOÁNG ĐÃNG (GỬI LỜI NHẮN TƯ VẤN CHO FLORIST) */}
         <div className="glass-panel p-5 sm:p-7 rounded-[28px] border border-emerald-200/70 shadow-sm">
           <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-slate-100">
-            <div className="w-8 h-8 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center shrink-0">
-              <Send className="w-4.5 h-4.5" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-100/85 via-white to-amber-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(225,29,72,0.12)]">
+              <img src="/icons/2d/icon-contact-2d.webp" alt="Gửi lời nhắn" className="w-6 h-6 object-contain" />
             </div>
             <div>
               <h3 className="font-extrabold text-sm sm:text-base text-slate-900">

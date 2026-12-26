@@ -112,19 +112,16 @@ export const CatalogPage: React.FC = () => {
               : 'Tuyển chọn các thiết kế hoa tươi loại 1, hoa sáp thơm nghệ thuật & hoa lụa cao cấp bền đẹp. Thiết kế thủ công tinh tế, trao gửi trọn vẹn yêu thương và lời chúc tốt đẹp nhất.'}
           </p>
 
-          <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
-            <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100/90 text-emerald-900 border border-emerald-300/80 shadow-xs">
-              {filteredProducts.length} mẫu hoa thiết kế có sẵn
-            </span>
-            {selectedCategory !== 'all' && (
+          {selectedCategory !== 'all' && (
+            <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
               <button
                 onClick={() => setSelectedCategory('all')}
                 className="text-xs text-emerald-700 hover:text-emerald-900 font-bold underline cursor-pointer"
               >
                 Xem tất cả danh mục
               </button>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </div>
 

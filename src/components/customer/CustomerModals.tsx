@@ -84,8 +84,8 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
       >
         <div className="glass-modal-header">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-              <User className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-100/85 via-white to-teal-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(5,150,105,0.12)]">
+              <img src="/icons/2d/icon-user-2d.webp" alt="Hồ sơ" className="w-6 h-6 object-contain" />
             </div>
             <div>
               <h3 className="font-bold text-sm sm:text-base text-slate-900 leading-tight">

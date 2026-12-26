@@ -13,8 +13,8 @@ export const WeddingEventModal: React.FC<WeddingEventModalProps> = ({ onClose })
     <div className="space-y-4">
       {/* Header Banner */}
       <div className="text-center space-y-1">
-        <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-1.5 shadow-sm border border-amber-200 shrink-0">
-          <Sparkles className="w-6 h-6" />
+        <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-amber-100/85 via-white to-rose-50/75 flex items-center justify-center mx-auto mb-1.5 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(245,158,11,0.12)] shrink-0">
+          <img src="/icons/2d/icon-pricing-2d.webp" alt="Hoa cưới & Sự kiện" className="w-8 h-8 object-contain" />
         </div>
         <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10.5px] font-bold">
           <Heart className="w-3 h-3 text-rose-500 fill-rose-500" />

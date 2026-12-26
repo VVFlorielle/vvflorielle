@@ -19,8 +19,8 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
   return (
     <div className="space-y-4">
       <div className="text-center space-y-1">
-        <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 mx-auto flex items-center justify-center mb-1 shadow-sm border border-amber-200 shrink-0">
-          <BookOpen className="w-6 h-6" />
+        <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-emerald-100/85 via-white to-amber-50/75 mx-auto flex items-center justify-center mb-1 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(5,150,105,0.12)] shrink-0">
+          <img src="/icons/2d/icon-book-open-2d.webp" alt="Cẩm nang chăm hoa" className="w-8 h-8 object-contain" />
         </div>
         <h3 className="font-extrabold text-lg sm:text-xl text-slate-900">
           Thư Viện Cẩm Nang Chăm Sóc &amp; Ý Nghĩa Hoa
@@ -39,7 +39,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
             careTab === 'tips' ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'
           }`}
         >
-          🌿 Giữ Hoa Tươi 7 Ngày
+          Giữ Hoa Tươi 7 Ngày
         </button>
         <button
           type="button"
@@ -48,7 +48,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
             careTab === 'meaning' ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'
           }`}
         >
-          ✨ Ý Nghĩa Loài Hoa
+          Ý Nghĩa Loài Hoa
         </button>
         <button
           type="button"
@@ -57,7 +57,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
             careTab === 'occasions' ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'
           }`}
         >
-          🎁 Chọn Theo Dịp
+          Chọn Theo Dịp
         </button>
       </div>
 
@@ -65,8 +65,8 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
       {careTab === 'tips' && (
         <div className="space-y-2.5">
           <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-              <Scissors className="w-4 h-4" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-100/85 via-white to-emerald-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(245,158,11,0.12)]">
+              <img src="/icons/2d/icon-scissors-2d.webp" alt="Cắt vát gốc" className="w-6 h-6 object-contain" />
             </div>
             <div className="text-xs text-slate-700 space-y-0.5">
               <strong className="text-slate-900 block">1. Cắt vát gốc 45 độ trước khi cắm:</strong>
@@ -77,8 +77,8 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
           </div>
 
           <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
-              <Droplets className="w-4 h-4" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-100/85 via-white to-teal-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(14,165,233,0.12)]">
+              <img src="/icons/2d/icon-droplet-2d.webp" alt="Thay nước sạch" className="w-6 h-6 object-contain" />
             </div>
             <div className="text-xs text-slate-700 space-y-0.5">
               <strong className="text-slate-900 block">2. Thay nước sạch mỗi sáng:</strong>
@@ -89,8 +89,8 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
           </div>
 
           <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-              <Sun className="w-4 h-4" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-100/85 via-white to-amber-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(5,150,105,0.12)]">
+              <img src="/icons/2d/icon-sun-2d.webp" alt="Vị trí trưng hoa" className="w-6 h-6 object-contain" />
             </div>
             <div className="text-xs text-slate-700 space-y-0.5">
               <strong className="text-slate-900 block">3. Vị trí trưng hoa lý tưởng:</strong>
@@ -101,8 +101,8 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
           </div>
 
           <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
-              <Sparkles className="w-4 h-4" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-100/85 via-white to-amber-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(225,29,72,0.12)]">
+              <img src="/icons/2d/icon-toast-info-2d.webp" alt="Chăm sóc lẵng xốp" className="w-6 h-6 object-contain" />
             </div>
             <div className="text-xs text-slate-700 space-y-0.5">
               <strong className="text-slate-900 block">4. Chăm sóc lẵng xốp / giỏ hoa:</strong>

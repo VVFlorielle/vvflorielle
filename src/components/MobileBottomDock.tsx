@@ -304,7 +304,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   }}
                   title="Mẫu hoa tươi"
                 >
-                  <img src="/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-4 h-4 object-contain shrink-0" />
+                  <img src="/icons/2d/icon-catalog-flower-2d.webp" alt="Mẫu hoa" className="w-4 h-4 object-contain shrink-0" />
                   <span className="text-[10.5px] font-bold">Mẫu Hoa</span>
                 </button>
 
@@ -317,7 +317,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   }}
                   title="Cẩm nang dưỡng hoa"
                 >
-                  <img src="/icons/icon-care-3d.png" alt="Cẩm nang" className="w-4 h-4 object-contain shrink-0" />
+                  <img src="/icons/2d/icon-book-open-2d.webp" alt="Cẩm nang" className="w-4 h-4 object-contain shrink-0" />
                   <span className="text-[10.5px] font-bold">Cẩm Nang</span>
                 </button>
 
@@ -330,7 +330,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   }}
                   title={featureFlags.canUseCart ? 'Giới thiệu tiệm hoa' : 'Về V&V Florielle'}
                 >
-                  <img src="/icons/icon-services-3d.png" alt="Giới thiệu" className="w-4 h-4 object-contain shrink-0" />
+                  <img src="/icons/2d/icon-services-2d.webp" alt="Giới thiệu" className="w-4 h-4 object-contain shrink-0" />
                   <span className="text-[10.5px] font-bold">Giới Thiệu</span>
                 </button>
 
@@ -382,7 +382,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
             {/* Header popup */}
             <div className="relative flex items-center justify-between pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <img src="/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-5 h-5 object-contain" />
+                <img src="/icons/2d/icon-catalog-flower-2d.webp" alt="Mẫu hoa" className="w-5 h-5 object-contain" />
                 <span className="font-extrabold text-xs text-slate-900 uppercase tracking-wider">Mẫu Hoa &amp; Dịch Vụ</span>
               </div>
               <button
@@ -405,7 +405,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
             >
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-                  <img src="/icons/icon-catalog-3d.png" alt="Tất cả hoa" className="w-5 h-5 object-contain" />
+                  <img src="/icons/2d/icon-catalog-flower-2d.webp" alt="Tất cả hoa" className="w-5 h-5 object-contain" />
                 </div>
                 <div>
                   <div className="font-black text-xs flex items-center gap-1.5">
@@ -431,7 +431,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                     }}
                     className="p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-100 flex items-center gap-2 cursor-pointer active:scale-95 transition-all"
                   >
-                    <Flower2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <img src="/icons/2d/icon-catalog-flower-2d.webp" alt={cat.name} className="w-4 h-4 object-contain shrink-0" />
                     <span className="text-xs font-semibold text-slate-800 truncate">{cat.name}</span>
                   </div>
                 ))}
@@ -454,7 +454,9 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   className="p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-100 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
                 >
                   <div className="flex items-center gap-2">
-                    <Palette className="w-4 h-4 text-rose-600 shrink-0" />
+                    <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-rose-100/85 via-white to-amber-50/75 border border-white flex items-center justify-center shrink-0 shadow-2xs">
+                      <img src="/icons/2d/icon-cms-2d.webp" alt="Thiết kế" className="w-4.5 h-4.5 object-contain" />
+                    </span>
                     <div>
                       <div className="text-xs font-bold text-slate-800">Hoa Thiết Kế Riêng Theo Yêu Cầu</div>
                       <div className="text-[10px] text-slate-400">
@@ -476,7 +478,9 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   className="p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-100 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
                 >
                   <div className="flex items-center gap-2">
-                    <Truck className="w-4 h-4 text-sky-600 shrink-0" />
+                    <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-100/85 via-white to-teal-50/75 border border-white flex items-center justify-center shrink-0 shadow-2xs">
+                      <img src="/icons/2d/icon-truck-florielle-2d.webp" alt="Giao hoa" className="w-4.5 h-4.5 object-contain" />
+                    </span>
                     <div>
                       <div className="text-xs font-bold text-slate-800">Giao Hoa Hỏa Tốc (Từ 15P)</div>
                       <div className="text-[10px] text-slate-400">Từ 15P nội thành &amp; 60P ngoại thành Hà Nội</div>
@@ -494,7 +498,9 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   className="p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-100 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
                 >
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
+                    <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-100/85 via-white to-rose-50/75 border border-white flex items-center justify-center shrink-0 shadow-2xs">
+                      <img src="/icons/2d/icon-pricing-2d.webp" alt="Hoa cưới" className="w-4.5 h-4.5 object-contain" />
+                    </span>
                     <div>
                       <div className="text-xs font-bold text-slate-800">Hoa Cưới &amp; Sự Kiện</div>
                       <div className="text-[10px] text-slate-400">Hoa cô dâu, trang trí tiệc &amp; hoa chúc mừng</div>
@@ -523,7 +529,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
             {/* Header popup */}
             <div className="relative flex items-center justify-between pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <img src="/icons/icon-services-3d.png" alt="Tiện ích" className="w-5 h-5 object-contain" />
+                <img src="/icons/2d/icon-services-2d.webp" alt="Tiện ích" className="w-5 h-5 object-contain" />
                 <span className="font-extrabold text-xs text-slate-900 uppercase tracking-wider">Tiện Ích &amp; Thông Tin Tiệm</span>
               </div>
               <button
@@ -546,8 +552,8 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               className="p-3 rounded-2xl bg-white hover:bg-emerald-50/80 border border-slate-200/80 flex items-center justify-between cursor-pointer active:scale-95 transition-all shadow-2xs"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                  <Flower2 className="w-4.5 h-4.5" />
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-100/85 via-white to-teal-50/75 border border-white flex items-center justify-center shrink-0 shadow-2xs">
+                  <img src="/icons/2d/icon-store-florielle-2d.webp" alt="Giới thiệu" className="w-5.5 h-5.5 object-contain" />
                 </div>
                 <div>
                   <div className="font-bold text-xs text-slate-900">
@@ -570,8 +576,8 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               className="p-3 rounded-2xl bg-white hover:bg-emerald-50/80 border border-slate-200/80 flex items-center justify-between cursor-pointer active:scale-95 transition-all shadow-2xs"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-                  <BookOpen className="w-4.5 h-4.5" />
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-100/85 via-white to-emerald-50/75 border border-white flex items-center justify-center shrink-0 shadow-2xs">
+                  <img src="/icons/2d/icon-book-open-2d.webp" alt="Cẩm nang" className="w-5.5 h-5.5 object-contain" />
                 </div>
                 <div>
                   <div className="font-bold text-xs text-slate-900">Cẩm Nang &amp; Ý Nghĩa Hoa</div>
@@ -591,8 +597,8 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               className="p-3 rounded-2xl bg-white hover:bg-emerald-50/80 border border-slate-200/80 flex items-center justify-between cursor-pointer active:scale-95 transition-all shadow-2xs"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
-                  <PhoneCall className="w-4.5 h-4.5" />
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-100/85 via-white to-teal-50/75 border border-white flex items-center justify-center shrink-0 shadow-2xs">
+                  <img src="/icons/2d/icon-phone-2d.webp" alt="Liên hệ" className="w-5.5 h-5.5 object-contain" />
                 </div>
                 <div>
                   <div className="font-bold text-xs text-slate-900">
@@ -614,8 +620,8 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               className="p-3 rounded-2xl bg-white hover:bg-emerald-50/80 border border-slate-200/80 flex items-center justify-between cursor-pointer active:scale-95 transition-all shadow-2xs"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
-                  <FileSearch className="w-4.5 h-4.5" />
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-100/85 via-white to-emerald-50/75 border border-white flex items-center justify-center shrink-0 shadow-2xs">
+                  <img src="/icons/2d/icon-orders-2d.webp" alt="Tra cứu đơn" className="w-5.5 h-5.5 object-contain" />
                 </div>
                 <div>
                   <div className="font-bold text-xs text-slate-900">Tra Cứu Tình Trạng Đơn Hàng</div>
@@ -635,8 +641,8 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               className="p-3 rounded-2xl bg-emerald-50/90 border border-emerald-300 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
-                  <Smartphone className="w-4.5 h-4.5" />
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-100/85 via-white to-teal-50/75 border border-white flex items-center justify-center shrink-0 shadow-2xs">
+                  <img src="/icons/2d/icon-smartphone-2d.webp" alt="Tải App APK" className="w-5.5 h-5.5 object-contain" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
@@ -686,7 +692,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               }`}
               title="Khám phá mẫu hoa tươi"
             >
-              <img src="/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+              <img src="/icons/2d/icon-catalog-flower-2d.webp" alt="Mẫu hoa" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Mẫu Hoa</span>
             </button>
 
@@ -801,7 +807,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 </>
               ) : (
                 <>
-                  <img src="/icons/icon-user-3d.png" alt="Tài khoản" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                  <img src="/icons/2d/icon-user-2d.webp" alt="Tài khoản" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                   <span className="text-[10px] sm:text-[10.5px] font-bold text-emerald-900 leading-snug tracking-tight truncate max-w-full text-center">
                     {customer ? customer.fullName.split(' ').slice(-1)[0] : 'Tài Khoản'}
                   </span>
@@ -848,7 +854,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               }`}
               title="Mẫu hoa & Dịch vụ"
             >
-              <img src="/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+              <img src="/icons/2d/icon-catalog-flower-2d.webp" alt="Mẫu hoa" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Mẫu Hoa</span>
             </button>
 
@@ -899,7 +905,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               }`}
               title="Tiện ích & Tra cứu"
             >
-              <img src="/icons/icon-services-3d.png" alt="Tiện ích" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+              <img src="/icons/2d/icon-services-2d.webp" alt="Tiện ích" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Tiện Ích</span>
             </button>
 
@@ -921,7 +927,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               }`}
               title="Đăng nhập tài khoản"
             >
-              <img src="/icons/icon-user-3d.png" alt="Đăng nhập" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+              <img src="/icons/2d/icon-user-2d.webp" alt="Đăng nhập" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Đăng Nhập</span>
             </button>
             ) : (

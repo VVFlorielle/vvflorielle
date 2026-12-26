@@ -20,7 +20,7 @@ import {
 type FlowerTypeFilter = 'all' | 'fresh' | 'soap' | 'silk';
 
 interface CareTipItem {
-  icon: React.ComponentType<{ className?: string }>;
+  iconSrc: string;
   title: string;
   desc: string;
   tag?: string;
@@ -33,25 +33,25 @@ export const CarePage: React.FC = () => {
   // 1. CẨM NANG HOA TƯƠI CẮT CÀNH & LẴNG HOA
   const FRESH_FLOWER_TIPS: CareTipItem[] = [
     {
-      icon: Scissors,
+      iconSrc: '/icons/2d/icon-scissors-2d.webp',
       tag: 'Kích Thủy',
       title: '1. Cắt vát gốc 45° dưới vòi nước',
       desc: 'Dùng kéo hoặc dao thật sắc cắt vát chéo cuống hoa 45 độ. Thao tác dưới vòi nước chảy giúp tăng tối đa bề mặt tiếp xúc nước và chống bọt khí lọt vào mao mạch làm tắc nghẽn đường dẫn nước.'
     },
     {
-      icon: Droplet,
+      iconSrc: '/icons/2d/icon-droplet-2d.webp',
       tag: 'Nước Sạch',
       title: '2. Thay nước sạch mỗi sáng & Tỉa sạch lá chân',
       desc: 'Thay nước bình hoa mỗi ngày một lần vào buổi sáng. Ngắt sạch toàn bộ lá hoa nằm dưới ngấn nước cắm để ngăn vi khuẩn lên men làm đục nước, bốc mùi và gây thối gốc hoa.'
     },
     {
-      icon: ThermometerSnowflake,
+      iconSrc: '/icons/2d/icon-toast-info-2d.webp',
       tag: 'Dưỡng Xốp',
       title: '3. Dưỡng Giỏ hoa & Lẵng hoa cắm xốp OASIS',
       desc: 'Với giỏ hoa hoặc kệ hoa cắm trên xốp ngậm nước OASIS, nhẹ nhàng rót khoảng 100 - 150ml nước sạch vào phần tâm mút xốp mỗi ngày một lần để giữ hoa tươi lâu 5 - 7 ngày.'
     },
     {
-      icon: Sun,
+      iconSrc: '/icons/2d/icon-sun-2d.webp',
       tag: 'Vị Trí',
       title: '4. Đặt nơi râm mát (22 - 26°C), tránh gió quạt',
       desc: 'Trưng bày bình hoa ở nơi thoáng mát. Tránh luồng gió quạt mạnh hoặc gió điều hòa thổi thẳng vào cánh hoa, và đặt cách xa ánh nắng gắt hoặc đĩa quả chín (khí ethylene làm hoa nhanh rụng).'
@@ -61,25 +61,25 @@ export const CarePage: React.FC = () => {
   // 2. CẨM NANG HOA SÁP THƠM NGHỆ THUẬT
   const SOAP_FLOWER_TIPS: CareTipItem[] = [
     {
-      icon: ShieldCheck,
+      iconSrc: '/icons/2d/icon-shield-2d.webp',
       tag: 'Tuyệt Đối',
       title: '1. Tuyệt đối tránh nước & nơi có độ ẩm cao',
       desc: 'Cánh hoa sáp được chế tác từ sáp thơm tự nhiên tinh xảo. Nếu tiếp xúc với nước, sương mù hoặc đặt trong phòng ẩm mốc, cánh hoa sẽ bị mềm nhão, tan chảy và mất phom dáng ban đầu.'
     },
     {
-      icon: Sparkles,
+      iconSrc: '/icons/2d/icon-toast-info-2d.webp',
       tag: 'Lưu Hương',
       title: '2. Bí quyết giữ hương thơm nồng nàn suốt 3 - 5 năm',
       desc: 'Trưng bày hoa sáp trong hộp kính, tủ trưng bày hoặc phòng khách khô ráo ở nhiệt độ phòng. Hạn chế để hoa nơi có ánh nắng chiếu trực tiếp để cánh hoa không bị phai màu và bay mất tinh dầu thơm.'
     },
     {
-      icon: Wind,
+      iconSrc: '/icons/2d/icon-care-florielle-2d.webp',
       tag: 'Vệ Sinh',
       title: '3. Vệ sinh bụi bằng chổi cọ mềm hoặc máy sấy mát',
       desc: 'Khi hoa sáp bám bụi sau một thời gian trưng bày, chỉ cần dùng cọ trang điểm lông mềm quét nhẹ hoặc bật máy sấy tóc ở CHẾ ĐỘ GIÓ MÁT (tuyệt đối không bật chế độ nóng) thổi nhẹ là hoa lại sạch bóng.'
     },
     {
-      icon: Sparkle,
+      iconSrc: '/icons/2d/icon-quality-flower-2d.webp',
       tag: 'Bảo Quản',
       title: '4. Tránh va đập mạnh làm vỡ vụn cánh sáp',
       desc: 'Hoa sáp có độ giòn tự nhiên ở nhiệt độ thấp. Khi vận chuyển hoặc di chuyển vị trí trang trí, cần nhẹ tay để cánh hoa giữ nguyên các lớp cánh uốn lượn mềm mại hoàn hảo.'
@@ -89,25 +89,25 @@ export const CarePage: React.FC = () => {
   // 3. CẨM NANG HOA LỤA NGHỆ THUẬT CAO CẤP
   const SILK_FLOWER_TIPS: CareTipItem[] = [
     {
-      icon: Layers,
+      iconSrc: '/icons/2d/icon-catalog-flower-2d.webp',
       tag: 'Chất Liệu',
       title: '1. Vải lụa ép nhiệt cao cấp - Bền đẹp vĩnh cửu',
       desc: 'Hoa lụa tại tiệm sử dụng chất liệu lụa phủ nano cao cấp, không bám bẩn sâu và giữ màu sắc rực rỡ như hoa thật qua nhiều năm tháng, là lựa chọn hoàn hảo cho không gian sang trọng.'
     },
     {
-      icon: Brush,
+      iconSrc: '/icons/2d/icon-cms-2d.webp',
       tag: 'Làm Sạch',
       title: '2. Vệ sinh định kỳ bằng khăn vi sợi hoặc cọ mềm',
       desc: 'Sau 1 - 2 tháng trưng bày, dùng chổi lông vũ hoặc khăn ẩm vi sợi lau nhẹ từng cánh hoa. Có thể dùng bình xịt khí nén chuyên dụng để thổi sạch các khe hoa uốn lượn sâu bên trong.'
     },
     {
-      icon: Scissors,
+      iconSrc: '/icons/2d/icon-scissors-2d.webp',
       tag: 'Tạo Dáng',
       title: '3. Cách uốn nắn & định hình lại cành hoa linh hoạt',
       desc: 'Cành hoa lụa có lõi thép mềm bọc nhựa silicon cao cấp. Bạn có thể thoải mái uốn cong, xòe rộng cành hoặc gập ngắn cuống hoa để tạo dáng bình hoa mới mẻ theo từng góc nhà.'
     },
     {
-      icon: Sun,
+      iconSrc: '/icons/2d/icon-sun-2d.webp',
       tag: 'Màu Sắc',
       title: '4. Giữ màu sắc tươi mới không phai theo năm tháng',
       desc: 'Để màu hoa lụa luôn giữ được sắc thái rạng rỡ nhất, nên trưng bày hoa ở khu vực trong nhà, tránh ánh nắng mặt trời gắt chiếu trực diện kéo dài nhiều giờ trong ngày.'
@@ -238,26 +238,23 @@ export const CarePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {FRESH_FLOWER_TIPS.map((tip, idx) => {
-              const Icon = tip.icon;
-              return (
-                <div
-                  key={idx}
-                  className="glass-panel p-5 sm:p-6 rounded-3xl border border-emerald-200/80 shadow-xs hover:shadow-md transition-all space-y-2.5 bg-gradient-to-br from-white/95 to-emerald-50/40"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center shadow-xs">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    {tip.tag && (
-                      <PeachBlossomTag tag={tip.tag} size="sm" />
-                    )}
+            {FRESH_FLOWER_TIPS.map((tip, idx) => (
+              <div
+                key={idx}
+                className="glass-panel p-5 sm:p-6 rounded-3xl border border-emerald-200/80 shadow-xs hover:shadow-md transition-all space-y-2.5 bg-gradient-to-br from-white/95 to-emerald-50/40"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-100/85 via-white to-teal-50/75 border border-white/95 flex items-center justify-center shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(5,150,105,0.12)]">
+                    <img src={tip.iconSrc} alt={tip.title} className="w-7 h-7 object-contain" />
                   </div>
-                  <h3 className="font-bold text-sm text-slate-900">{tip.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{tip.desc}</p>
+                  {tip.tag && (
+                    <PeachBlossomTag tag={tip.tag} size="sm" />
+                  )}
                 </div>
-              );
-            })}
+                <h3 className="font-bold text-sm text-slate-900">{tip.title}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{tip.desc}</p>
+              </div>
+            ))}
           </div>
         </section>
       )}
@@ -283,26 +280,23 @@ export const CarePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {SOAP_FLOWER_TIPS.map((tip, idx) => {
-              const Icon = tip.icon;
-              return (
-                <div
-                  key={idx}
-                  className="glass-panel p-5 sm:p-6 rounded-3xl border border-rose-200/80 shadow-xs hover:shadow-md transition-all space-y-2.5 bg-gradient-to-br from-white/95 to-rose-50/40"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center shadow-xs">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    {tip.tag && (
-                      <PeachBlossomTag tag={tip.tag} size="sm" />
-                    )}
+            {SOAP_FLOWER_TIPS.map((tip, idx) => (
+              <div
+                key={idx}
+                className="glass-panel p-5 sm:p-6 rounded-3xl border border-rose-200/80 shadow-xs hover:shadow-md transition-all space-y-2.5 bg-gradient-to-br from-white/95 to-rose-50/40"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-100/85 via-white to-amber-50/75 border border-white/95 flex items-center justify-center shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(225,29,72,0.12)]">
+                    <img src={tip.iconSrc} alt={tip.title} className="w-7 h-7 object-contain" />
                   </div>
-                  <h3 className="font-bold text-sm text-slate-900">{tip.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{tip.desc}</p>
+                  {tip.tag && (
+                    <PeachBlossomTag tag={tip.tag} size="sm" />
+                  )}
                 </div>
-              );
-            })}
+                <h3 className="font-bold text-sm text-slate-900">{tip.title}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{tip.desc}</p>
+              </div>
+            ))}
           </div>
         </section>
       )}
@@ -328,26 +322,23 @@ export const CarePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {SILK_FLOWER_TIPS.map((tip, idx) => {
-              const Icon = tip.icon;
-              return (
-                <div
-                  key={idx}
-                  className="glass-panel p-5 sm:p-6 rounded-3xl border border-amber-200/80 shadow-xs hover:shadow-md transition-all space-y-2.5 bg-gradient-to-br from-white/95 to-amber-50/40"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center shadow-xs">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    {tip.tag && (
-                      <PeachBlossomTag tag={tip.tag} size="sm" />
-                    )}
+            {SILK_FLOWER_TIPS.map((tip, idx) => (
+              <div
+                key={idx}
+                className="glass-panel p-5 sm:p-6 rounded-3xl border border-amber-200/80 shadow-xs hover:shadow-md transition-all space-y-2.5 bg-gradient-to-br from-white/95 to-amber-50/40"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-100/85 via-white to-emerald-50/75 border border-white/95 flex items-center justify-center shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(245,158,11,0.12)]">
+                    <img src={tip.iconSrc} alt={tip.title} className="w-7 h-7 object-contain" />
                   </div>
-                  <h3 className="font-bold text-sm text-slate-900">{tip.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{tip.desc}</p>
+                  {tip.tag && (
+                    <PeachBlossomTag tag={tip.tag} size="sm" />
+                  )}
                 </div>
-              );
-            })}
+                <h3 className="font-bold text-sm text-slate-900">{tip.title}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{tip.desc}</p>
+              </div>
+            ))}
           </div>
         </section>
       )}

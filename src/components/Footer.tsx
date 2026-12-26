@@ -219,7 +219,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                     onClick={() => onOpenPopup && onOpenPopup('care')}
                     className="hover:text-emerald-700 cursor-pointer transition-colors text-emerald-700 font-semibold flex items-center gap-1 text-[11px] sm:text-xs"
                   >
-                    <Droplets className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <img src="/icons/2d/icon-book-open-2d.webp" alt="Cẩm nang" className="w-4 h-4 object-contain shrink-0" />
                     <span>Cẩm nang chăm hoa</span>
                   </button>
                   {featureFlags.canUseCollection && (

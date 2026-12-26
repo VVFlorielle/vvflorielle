@@ -259,8 +259,8 @@ export const FloatingContactWidget: React.FC = () => {
               {/* Channel 1: Hotline Gọi Trực Tiếp */}
               <div className="p-3 rounded-2xl bg-gradient-to-r from-rose-50/90 to-red-50/70 border border-rose-200/80 flex items-center justify-between gap-2.5 group hover:border-rose-300 transition-all">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-600 to-red-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-rose-600/30">
-                    <PhoneCall className="w-4 h-4" />
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-100/85 via-white to-emerald-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(225,29,72,0.12)]">
+                    <img src="/icons/2d/icon-phone-2d.webp" alt="Hotline" className="w-6 h-6 object-contain" />
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">

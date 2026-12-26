@@ -418,10 +418,10 @@ export const AuthModal: React.FC = () => {
             <div className="text-center mb-5">
               <div
                 onClick={handleLogoSecretClick}
-                className="w-14 h-14 rounded-2xl bg-emerald-100/80 text-emerald-700 mx-auto flex items-center justify-center cursor-pointer select-none transition-transform hover:scale-105 active:scale-95 shadow-md shadow-emerald-600/10 border border-emerald-200/50"
+                className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-100/85 via-white to-teal-50/75 mx-auto flex items-center justify-center cursor-pointer select-none transition-transform hover:scale-105 active:scale-95 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(5,150,105,0.14)]"
                 title="V&V Florielle Member"
               >
-                <User className="w-7 h-7" />
+                <img src="/icons/2d/icon-user-2d.webp" alt="Thành viên" className="w-9 h-9 object-contain" />
               </div>
               <h3 className="font-bold text-base text-slate-900 mt-3">Đăng Nhập Thành Viên</h3>
               <p className="text-xs text-slate-500 mt-0.5">

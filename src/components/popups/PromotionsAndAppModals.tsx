@@ -63,8 +63,8 @@ export const VouchersModalContent: React.FC<PromoModalProps> = ({ onClose }) => 
 
   return (
     <div className="space-y-4 select-none">
-      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-100 to-amber-100 text-rose-700 flex items-center justify-center mx-auto shadow-md shadow-rose-600/10 border border-rose-200/50 shrink-0">
-        <Gift className="w-6 h-6" />
+      <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-rose-100/85 via-white to-amber-50/75 flex items-center justify-center mx-auto border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(225,29,72,0.12)] shrink-0">
+        <img src="/icons/2d/icon-gift-2d.webp" alt="Ưu đãi" className="w-8 h-8 object-contain" />
       </div>
       <div className="text-center">
         <h3 className="font-extrabold text-base text-slate-900 tracking-tight">Ưu Đãi Chào Bạn Mới</h3>
@@ -201,8 +201,8 @@ export const PromotionsModalContent: React.FC<PromoModalProps> = ({ onClose }) =
 
   return (
     <div className="space-y-4 select-none">
-      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-100 to-amber-100 text-rose-700 flex items-center justify-center mx-auto shadow-md shadow-rose-600/10 border border-rose-200/50 shrink-0">
-        <Gift className="w-6 h-6" />
+      <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-rose-100/85 via-white to-amber-50/75 flex items-center justify-center mx-auto border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(225,29,72,0.12)] shrink-0">
+        <img src="/icons/2d/icon-gift-2d.webp" alt="Ưu đãi" className="w-8 h-8 object-contain" />
       </div>
       <div className="text-center">
         <h3 className="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">
@@ -407,8 +407,8 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
   return (
     <div className="space-y-4">
       <div className="text-center space-y-1">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white flex items-center justify-center mx-auto mb-2 shadow-md shrink-0">
-          <Smartphone className="w-6 h-6" />
+        <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-emerald-100/85 via-white to-teal-50/75 flex items-center justify-center mx-auto mb-2 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(5,150,105,0.12)] shrink-0">
+          <img src="/icons/2d/icon-smartphone-2d.webp" alt="App V&V Florielle" className="w-8 h-8 object-contain" />
         </div>
         <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10.5px] font-bold">
           <span>Phiên bản v1.0.0</span>

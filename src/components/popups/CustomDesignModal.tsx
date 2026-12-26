@@ -155,8 +155,8 @@ export const CustomDesignModal: React.FC<CustomDesignModalProps> = ({ onClose })
   return (
     <form onSubmit={handleCustomDesignSubmit} className="space-y-4">
       <div className="text-center space-y-1 mb-2">
-        <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 mx-auto flex items-center justify-center mb-1.5 shadow-sm border border-rose-200 shrink-0">
-          <Palette className="w-6 h-6" />
+        <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-rose-100/85 via-white to-amber-50/75 mx-auto flex items-center justify-center mb-1.5 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(225,29,72,0.12)] shrink-0">
+          <img src="/icons/2d/icon-cms-2d.webp" alt="Thiết kế theo mẫu" className="w-8 h-8 object-contain" />
         </div>
         <h3 className="font-extrabold text-base sm:text-lg text-slate-900">
           Yêu Cầu Thiết Kế Hoa Theo Mẫu Riêng
