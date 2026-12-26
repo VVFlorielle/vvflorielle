@@ -39,10 +39,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="Khu vực phục vụ" className="w-6 h-6 sm:w-8 sm:h-8 object-contain" />
               </div>
               <div className="min-w-0">
-                <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
+                <h4 className="font-bold text-slate-800 text-[11px] sm:text-sm leading-snug">
                   {featureFlags.canUseCart ? 'Giao Hoả Tốc 15P' : 'Khu Vực Hà Nội'}
                 </h4>
-                <p className="text-[8.5px] min-[375px]:text-[9.5px] sm:text-xs text-slate-500 mt-0.5 truncate leading-relaxed">
+                <p className="text-[10px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
                   {featureFlags.canUseCart ? '15P nội & 60P ngoại thành HN.' : addressDisplay}
                 </p>
               </div>
@@ -57,10 +57,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="Hoa tuyển chọn cao cấp" className="w-6 h-6 sm:w-8 sm:h-8 object-contain" />
               </div>
               <div className="min-w-0">
-                <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
+                <h4 className="font-bold text-slate-800 text-[11px] sm:text-sm leading-snug">
                   Hoa Tuyển Chọn Cao Cấp
                 </h4>
-                <p className="text-[8.5px] min-[375px]:text-[9.5px] sm:text-xs text-slate-500 mt-0.5 truncate leading-relaxed">
+                <p className="text-[10px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
                   {featureFlags.canUseCart ? 'Hoa tươi, sáp & lụa đổi trả 2h.' : 'Hoa tươi, sáp thơm & lụa cao cấp.'}
                 </p>
               </div>
@@ -75,10 +75,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 <img src="/icons/clay/icon-shield-3d.webp" alt="Chụp ảnh Zalo" className="w-6 h-6 sm:w-8 sm:h-8 object-contain" />
               </div>
               <div className="min-w-0">
-                <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
+                <h4 className="font-bold text-slate-800 text-[11px] sm:text-sm leading-snug">
                   Chụp Ảnh Zalo
                 </h4>
-                <p className="text-[8.5px] min-[375px]:text-[9.5px] sm:text-xs text-slate-500 mt-0.5 truncate leading-relaxed">
+                <p className="text-[10px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
                   Duyệt ảnh thật trước khi giao.
                 </p>
               </div>
@@ -94,10 +94,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                   <img src="/icons/clay/icon-gift-3d.webp" alt="Voucher 30K" className="w-6 h-6 sm:w-8 sm:h-8 object-contain" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
+                  <h4 className="font-bold text-slate-800 text-[11px] sm:text-sm leading-snug">
                     Voucher 30K
                   </h4>
-                  <p className="text-[8.5px] min-[375px]:text-[9.5px] sm:text-xs text-slate-500 mt-0.5 truncate leading-relaxed">
+                  <p className="text-[10px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
                     Dùng mã VVFLORIE.
                   </p>
                 </div>
@@ -117,10 +117,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                   <img src="/icons/icon-heart-3d.png" alt="Bộ sưu tập" className="w-4 h-4 sm:w-6 sm:h-6 object-contain drop-shadow-xs" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
+                  <h4 className="font-bold text-slate-800 text-[11px] sm:text-sm leading-snug">
                     Bộ Sưu Tập Riêng
                   </h4>
-                  <p className="text-[8.5px] min-[375px]:text-[9.5px] sm:text-xs text-slate-500 mt-0.5 truncate leading-relaxed">
+                  <p className="text-[10px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
                     Lưu mẫu yêu thích trên web.
                   </p>
                 </div>
@@ -222,8 +222,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                     title="Nhấn để gọi Hotline"
                   >
                     <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Hotline" className="w-4 h-4 object-contain shrink-0" />
-                    <span className="truncate">
-                      Hotline: <strong className="text-slate-900 font-mono group-hover:text-emerald-700 group-hover:underline">{hotlineDisplay}</strong>
+                    <span className="leading-snug">
+                      Hotline: <strong className="text-slate-900 font-mono whitespace-nowrap group-hover:text-emerald-700 group-hover:underline">{hotlineDisplay}</strong>
                     </span>
                   </a>
 
@@ -235,8 +235,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                     title="Nhấn để nhắn Zalo"
                   >
                     <img src="/icons/social/zalo.svg" alt="Zalo" className="w-4 h-4 object-contain shrink-0" />
-                    <span className="truncate">
-                      Zalo: <strong className="text-sky-700 font-mono group-hover:underline">{hotlineDisplay}</strong>
+                    <span className="leading-snug">
+                      Zalo: <strong className="text-sky-700 font-mono whitespace-nowrap group-hover:underline">{hotlineDisplay}</strong>
                     </span>
                   </a>
 
@@ -247,8 +247,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                     title="Xem trang Liên Hệ"
                   >
                     <img src="/icons/2d-clean/icon-clock-2d.webp" alt="Giờ mở cửa" className="w-4 h-4 object-contain shrink-0" />
-                    <span className="truncate">
-                      Giờ mở: <strong className="text-slate-800">{openingHoursDisplay}</strong>
+                    <span className="leading-snug">
+                      Giờ mở: <strong className="text-slate-800 whitespace-nowrap">{openingHoursDisplay}</strong>
                     </span>
                   </button>
                 </div>
