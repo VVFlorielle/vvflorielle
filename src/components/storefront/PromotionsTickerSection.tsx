@@ -732,9 +732,7 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
                 <X className="w-4 h-4" />
               </button>
 
-              <div className="w-11 h-11 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center shadow-xs mb-2">
-                <Gift className="w-5 h-5" />
-              </div>
+              <img src="/icons/clay/icon-gift-3d.webp" alt="Kho Voucher" className="w-12 h-12 object-contain mx-auto mb-2 drop-shadow-xs" />
               <h3 className="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">
                 Kho Voucher &amp; Ưu Đãi Đang Áp Dụng ({visiblePromotions.length})
               </h3>

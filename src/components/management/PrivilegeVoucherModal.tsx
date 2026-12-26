@@ -118,8 +118,8 @@ export const PrivilegeVoucherModal: React.FC<PrivilegeVoucherModalProps> = ({ is
 
         {createdCodeResult ? (
           <div className="py-6 space-y-4 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-purple-100 text-purple-700 mx-auto flex items-center justify-center border border-purple-200 shadow-md">
-              <KeyRound className="w-8 h-8" />
+            <div className="w-16 h-16 mx-auto flex items-center justify-center">
+              <img src="/icons/clay/icon-lock-3d.webp" alt="Token" className="w-14 h-14 object-contain drop-shadow-sm" />
             </div>
             <div>
               <h3 className="font-extrabold text-slate-800 text-base">Đã Sinh Mã Token Bảo Mật Thành Công!</h3>

@@ -60,7 +60,7 @@ export const MarqueeSubpage: React.FC<MarqueeSubpageProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
           <div>
             <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
-              <Megaphone className="w-5 h-5 text-purple-700" />
+              <img src="/icons/clay/icon-megaphone-3d.webp" alt="Bảng tin" className="w-6 h-6 object-contain" />
               <span>Quản Lý Bảng Tin Chạy &amp; Khuyến Mãi (Marquee Ticker)</span>
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">

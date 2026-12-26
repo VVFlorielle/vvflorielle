@@ -1,16 +1,6 @@
 import React from 'react';
 import { useStore } from '../context/StoreContext';
-import {
-  PhoneCall,
-  MapPin,
-  Clock,
-  ShieldCheck,
-  QrCode,
-  Droplets,
-  FileText,
-  MessageCircle,
-  Heart
-} from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import { PopupType } from './InfoPopups';
 
 interface FooterProps {
@@ -38,8 +28,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
     <footer className="mt-4 pb-24 md:pb-10 text-slate-600 select-none">
       <div className="w-full max-w-7xl mx-auto px-2 sm:px-6">
         <div className="rounded-[22px] sm:rounded-[36px] glass-nav-luminous p-2.5 sm:p-6 md:p-8 space-y-3 sm:space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.06),inset_0_1.5px_1px_rgba(255,255,255,1)] border border-white/80">
-          {/* 1. TOP 4 COMMITMENT FEATURE CARDS */}
-          <div className="grid grid-cols-2 min-[440px]:grid-cols-4 gap-1.5 sm:gap-3.5 md:gap-4">
+          {/* 1. TOP 4 COMMITMENT FEATURE CARDS (2x2 Mobile/Tablet, 4x1 Desktop) */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3.5 md:gap-4">
             {/* Card 1: Khu Vực / Giao Hỏa Tốc */}
             <div
               onClick={() => onOpenPopup && onOpenPopup('locations')}
@@ -138,171 +128,139 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
             )}
           </div>
 
-          {/* 2. MAIN UNIFIED FOOTER GRID (Đồng bộ hoàn toàn Trưng bày & Bán hàng) */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-4 md:gap-5 text-xs sm:text-sm items-stretch">
-            {/* KHUNG 1: Ô Vuông Logo Căn Giữa Tuyệt Đối (Bỏ tên lặp lại, chỉ giữ Logo + mô tả ngành hàng) */}
-            <div
-              className={`${
-                featureFlags.canUseCart ? 'md:col-span-3' : 'md:col-span-4 lg:col-span-3'
-              } rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 p-3 sm:p-5 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-2 sm:gap-2.5 md:aspect-square`}
-            >
+          {/* 2. MAIN UNIFIED FOOTER GRID: 4 khối (2x2 Mobile/Tablet, 4 cột Desktop) */}
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-4 md:gap-5 text-xs sm:text-sm items-stretch">
+            {/* KHỐI 1: Ô Vuông Logo Căn Giữa */}
+            <div className="lg:col-span-3 rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 p-3 sm:p-5 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-2 sm:gap-2.5 lg:aspect-square">
               <img
                 src="/logo-vvflorielle-square.webp"
                 alt={settings.name || 'V&V Florielle'}
-                className="w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36 object-contain rounded-full mx-auto select-none drop-shadow-xs"
+                className="w-20 h-20 sm:w-28 sm:h-28 lg:w-32 lg:h-32 object-contain rounded-full mx-auto select-none drop-shadow-xs"
               />
-              <p className="text-[11px] sm:text-xs font-semibold text-slate-600 text-center leading-snug max-w-[200px] mx-auto">
+              <p className="text-[11px] sm:text-xs font-semibold text-slate-600 text-center leading-snug max-w-[180px] mx-auto">
                 Hoa Tươi • Hoa Sáp • Hoa Lụa
               </p>
             </div>
 
-            {/* KHUNG 2: Chia 2 Cột Rõ Ràng (Danh Mục Hoa | Thông Tin & Liên Hệ Bấm Trỏ Tới Đích) */}
-            <div
-              className={`${
-                featureFlags.canUseCart ? 'md:col-span-6' : 'md:col-span-8 lg:col-span-9'
-              } rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 p-3.5 sm:p-5 md:p-6 shadow-2xs transition-colors grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-start`}
-            >
-              {/* Cột 1: Danh Mục Hoa Thật */}
-              <div className="flex flex-col justify-between h-full space-y-2.5">
-                <div>
-                  <div className="font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5 mb-2 sm:mb-3">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-                    <span>Danh Mục Hoa</span>
-                  </div>
-                  <ul className="space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs text-slate-600">
-                    <li
-                      onClick={() => {
-                        setSelectedCategory('sinh-nhat');
-                        setCurrentView('store');
-                      }}
-                      className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1.5"
-                    >
-                      <span className="text-emerald-600 shrink-0">❖</span>
-                      <span>Hoa Sinh Nhật</span>
-                    </li>
-                    <li
-                      onClick={() => {
-                        setSelectedCategory('tinh-yeu');
-                        setCurrentView('store');
-                      }}
-                      className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1.5"
-                    >
-                      <span className="text-emerald-600 shrink-0">❖</span>
-                      <span>Hoa Tình Yêu</span>
-                    </li>
-                    <li
-                      onClick={() => {
-                        setSelectedCategory('chuc-mung');
-                        setCurrentView('store');
-                      }}
-                      className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1.5"
-                    >
-                      <span className="text-emerald-600 shrink-0">❖</span>
-                      <span>Hoa Chúc Mừng</span>
-                    </li>
-                    <li
-                      onClick={() => {
-                        setSelectedCategory('all');
-                        setCurrentView('catalog');
-                      }}
-                      className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1.5 font-semibold text-emerald-800"
-                    >
-                      <span className="text-emerald-600 shrink-0">❖</span>
-                      <span>Xem Tất Cả Mẫu Hoa</span>
-                    </li>
-                  </ul>
+            {/* KHỐI 2: Danh Mục Hoa */}
+            <div className="lg:col-span-3 rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 p-3 sm:p-5 shadow-2xs transition-colors flex flex-col justify-between space-y-2.5">
+              <div>
+                <div className="font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5 mb-2 sm:mb-3">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                  <span>Danh Mục Hoa</span>
                 </div>
-
-                <div className="pt-2 border-t border-slate-100/80 flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => onOpenPopup && onOpenPopup('care')}
-                    className="hover:text-emerald-700 cursor-pointer transition-colors text-emerald-700 font-semibold flex items-center gap-1.5 text-[11px] sm:text-xs"
+                <ul className="space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs text-slate-600">
+                  <li
+                    onClick={() => {
+                      setSelectedCategory('sinh-nhat');
+                      setCurrentView('store');
+                    }}
+                    className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1.5"
                   >
-                    <img src="/icons/clay/icon-book-open-3d.webp" alt="Cẩm nang" className="w-4 h-4 object-contain shrink-0" />
-                    <span>Cẩm nang chăm hoa</span>
-                  </button>
-                  {featureFlags.canUseCollection && (
-                    <button
-                      type="button"
-                      onClick={openPrivateCollection}
-                      className="hover:text-rose-700 cursor-pointer transition-colors text-rose-600 font-semibold flex items-center gap-1.5 text-[11px] sm:text-xs"
-                    >
-                      <img src="/icons/icon-heart-3d.png" alt="Bộ sưu tập" className="w-4 h-4 object-contain shrink-0" />
-                      <span>Bộ Sưu Tập</span>
-                    </button>
-                  )}
-                </div>
+                    <span className="text-emerald-600 shrink-0">❖</span>
+                    <span>Hoa Sinh Nhật</span>
+                  </li>
+                  <li
+                    onClick={() => {
+                      setSelectedCategory('tinh-yeu');
+                      setCurrentView('store');
+                    }}
+                    className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1.5"
+                  >
+                    <span className="text-emerald-600 shrink-0">❖</span>
+                    <span>Hoa Tình Yêu</span>
+                  </li>
+                  <li
+                    onClick={() => {
+                      setSelectedCategory('chuc-mung');
+                      setCurrentView('store');
+                    }}
+                    className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1.5"
+                  >
+                    <span className="text-emerald-600 shrink-0">❖</span>
+                    <span>Hoa Chúc Mừng</span>
+                  </li>
+                  <li
+                    onClick={() => {
+                      setSelectedCategory('all');
+                      setCurrentView('catalog');
+                    }}
+                    className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1.5 font-semibold text-emerald-800"
+                  >
+                    <span className="text-emerald-600 shrink-0">❖</span>
+                    <span>Xem Tất Cả Mẫu Hoa</span>
+                  </li>
+                </ul>
               </div>
-
-              {/* Cột 2: Thông Tin & Liên Hệ (Hiển thị đầy đủ + Nhấn trỏ thẳng Maps / Gọi / Zalo / Liên hệ) */}
-              <div className="flex flex-col justify-between h-full space-y-2.5 sm:border-l sm:border-slate-200/70 sm:pl-6">
-                <div>
-                  <div className="font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5 mb-2 sm:mb-3">
-                    <span className="w-2 h-2 rounded-full bg-teal-500 shrink-0" />
-                    <span>Thông Tin &amp; Liên Hệ</span>
-                  </div>
-                  <div className="space-y-2 text-[11px] sm:text-xs text-slate-600">
-                    <a
-                      href={mapsHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-start gap-2 hover:text-emerald-700 transition-colors group"
-                      title="Mở chỉ đường trên Google Maps"
-                    >
-                      <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="Địa chỉ" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
-                      <span className="font-medium group-hover:underline leading-snug">{addressDisplay}</span>
-                    </a>
-
-                    <a
-                      href={`tel:${cleanPhone}`}
-                      className="flex items-center gap-2 hover:text-emerald-700 transition-colors group"
-                      title="Nhấn để gọi Hotline"
-                    >
-                      <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Hotline" className="w-4 h-4 object-contain shrink-0" />
-                      <span>
-                        Hotline: <strong className="text-slate-900 font-mono group-hover:text-emerald-700 group-hover:underline">{hotlineDisplay}</strong>
-                      </span>
-                    </a>
-
-                    <a
-                      href={zaloHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 hover:text-sky-700 transition-colors group"
-                      title="Nhấn để nhắn Zalo"
-                    >
-                      <img src="/icons/social/zalo.svg" alt="Zalo" className="w-4 h-4 object-contain shrink-0" />
-                      <span>
-                        Zalo: <strong className="text-sky-700 font-mono group-hover:underline">{hotlineDisplay}</strong>
-                      </span>
-                    </a>
-
-                    <button
-                      type="button"
-                      onClick={() => setCurrentView('contact')}
-                      className="flex items-center gap-2 hover:text-emerald-700 transition-colors text-left cursor-pointer"
-                      title="Xem trang Liên Hệ"
-                    >
-                      <img src="/icons/2d-clean/icon-clock-2d.webp" alt="Giờ mở cửa" className="w-4 h-4 object-contain shrink-0" />
-                      <span>
-                        Giờ mở cửa: <strong className="text-slate-800">{openingHoursDisplay}</strong>
-                      </span>
-                    </button>
-                  </div>
-                </div>
-
-                {!featureFlags.canUseCart && (
-                  <div className="pt-2 border-t border-slate-100/80 text-[11px] text-slate-500">
-                    Xem mẫu &amp; lưu vào Bộ sưu tập cá nhân
-                  </div>
-                )}
+              <div className="pt-2 border-t border-slate-100/80 text-[10.5px] sm:text-[11px] text-slate-500">
+                Chọn hoa theo từng dịp tặng
               </div>
             </div>
 
-            {/* KHUNG 3 (Chỉ hiện thêm ở Chế độ Bán hàng): Quét VietQR & Quy định cọc */}
-            {featureFlags.canUseCart && (
-              <div className="md:col-span-3 rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 p-3.5 sm:p-5 shadow-2xs space-y-2.5 transition-colors flex flex-col justify-between">
+            {/* KHỐI 3: Thông Tin & Liên Hệ */}
+            <div className="lg:col-span-3 rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 p-3 sm:p-5 shadow-2xs transition-colors flex flex-col justify-between space-y-2.5">
+              <div>
+                <div className="font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5 mb-2 sm:mb-3">
+                  <span className="w-2 h-2 rounded-full bg-teal-500 shrink-0" />
+                  <span>Thông Tin &amp; Liên Hệ</span>
+                </div>
+                <div className="space-y-2 text-[11px] sm:text-xs text-slate-600">
+                  <a
+                    href={mapsHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-2 hover:text-emerald-700 transition-colors group"
+                    title="Mở chỉ đường trên Google Maps"
+                  >
+                    <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="Địa chỉ" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
+                    <span className="font-medium group-hover:underline leading-snug">{addressDisplay}</span>
+                  </a>
+
+                  <a
+                    href={`tel:${cleanPhone}`}
+                    className="flex items-center gap-2 hover:text-emerald-700 transition-colors group"
+                    title="Nhấn để gọi Hotline"
+                  >
+                    <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Hotline" className="w-4 h-4 object-contain shrink-0" />
+                    <span className="truncate">
+                      Hotline: <strong className="text-slate-900 font-mono group-hover:text-emerald-700 group-hover:underline">{hotlineDisplay}</strong>
+                    </span>
+                  </a>
+
+                  <a
+                    href={zaloHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 hover:text-sky-700 transition-colors group"
+                    title="Nhấn để nhắn Zalo"
+                  >
+                    <img src="/icons/social/zalo.svg" alt="Zalo" className="w-4 h-4 object-contain shrink-0" />
+                    <span className="truncate">
+                      Zalo: <strong className="text-sky-700 font-mono group-hover:underline">{hotlineDisplay}</strong>
+                    </span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => setCurrentView('contact')}
+                    className="flex items-center gap-2 hover:text-emerald-700 transition-colors text-left cursor-pointer"
+                    title="Xem trang Liên Hệ"
+                  >
+                    <img src="/icons/2d-clean/icon-clock-2d.webp" alt="Giờ mở cửa" className="w-4 h-4 object-contain shrink-0" />
+                    <span className="truncate">
+                      Giờ mở: <strong className="text-slate-800">{openingHoursDisplay}</strong>
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <div className="pt-2 border-t border-slate-100/80 text-[10.5px] sm:text-[11px] text-slate-500">
+                Hỗ trợ tư vấn mỗi ngày
+              </div>
+            </div>
+
+            {/* KHỐI 4: Hỗ Trợ & Cẩm Nang (Trưng bày) hoặc Quét VietQR (Bán hàng) */}
+            {featureFlags.canUseCart ? (
+              <div className="lg:col-span-3 rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 p-3 sm:p-5 shadow-2xs space-y-2.5 transition-colors flex flex-col justify-between">
                 <div>
                   <div className="font-bold text-xs sm:text-sm text-slate-900 flex items-center justify-between gap-1">
                     <span className="flex items-center gap-1.5 truncate">
@@ -341,46 +299,88 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                     onClick={() => onOpenPopup && onOpenPopup('policy')}
                     className="text-left text-[11px] text-emerald-700 hover:text-emerald-900 font-bold flex items-center gap-1 cursor-pointer hover:underline transition-colors"
                   >
-                    <FileText className="w-3.5 h-3.5 shrink-0" />
+                    <img src="/icons/clay/icon-book-open-3d.webp" alt="Quy định" className="w-4 h-4 object-contain shrink-0" />
                     <span>Quy định cọc &amp; hoàn hủy ↗</span>
                   </button>
+                </div>
+              </div>
+            ) : (
+              <div className="lg:col-span-3 rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 p-3 sm:p-5 shadow-2xs transition-colors flex flex-col justify-between space-y-2.5">
+                <div>
+                  <div className="font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5 mb-2 sm:mb-3">
+                    <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0" />
+                    <span>Hỗ Trợ &amp; Cẩm Nang</span>
+                  </div>
+                  <div className="space-y-2 text-[11px] sm:text-xs text-slate-600">
+                    <button
+                      type="button"
+                      onClick={() => onOpenPopup && onOpenPopup('care')}
+                      className="w-full text-left hover:text-emerald-700 cursor-pointer transition-colors text-emerald-700 font-semibold flex items-center gap-2"
+                    >
+                      <img src="/icons/clay/icon-book-open-3d.webp" alt="Cẩm nang" className="w-4 h-4 object-contain shrink-0" />
+                      <span>Cẩm nang chăm hoa</span>
+                    </button>
+                    {featureFlags.canUseCollection && (
+                      <button
+                        type="button"
+                        onClick={openPrivateCollection}
+                        className="w-full text-left hover:text-rose-700 cursor-pointer transition-colors text-rose-600 font-semibold flex items-center gap-2"
+                      >
+                        <img src="/icons/icon-heart-3d.png" alt="Bộ sưu tập" className="w-4 h-4 object-contain shrink-0" />
+                        <span>Bộ Sưu Tập Riêng</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => onOpenPopup && onOpenPopup('guarantee')}
+                      className="w-full text-left hover:text-emerald-700 cursor-pointer transition-colors font-medium flex items-center gap-2"
+                    >
+                      <img src="/icons/clay/icon-shield-3d.webp" alt="Cam kết" className="w-4 h-4 object-contain shrink-0" />
+                      <span>Cam kết chất lượng</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onOpenPopup && onOpenPopup('policy')}
+                      className="w-full text-left hover:text-emerald-700 cursor-pointer transition-colors font-medium flex items-center gap-2"
+                    >
+                      <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="Bảo mật" className="w-4 h-4 object-contain shrink-0" />
+                      <span>Chính sách bảo mật</span>
+                    </button>
+                  </div>
+                </div>
+                <div className="pt-2 border-t border-slate-100/80 text-[10.5px] sm:text-[11px] text-slate-500">
+                  Xem mẫu &amp; lưu vào Bộ sưu tập cá nhân
                 </div>
               </div>
             )}
           </div>
 
-          {/* 3. BOTTOM COPYRIGHT & SHORTENED POLICY LINKS */}
-          <div className="pt-2 sm:pt-4 border-t border-white/80 flex flex-col md:flex-row items-center justify-between text-[8.5px] min-[375px]:text-[9.5px] sm:text-xs text-slate-400 gap-1.5 sm:gap-2 text-center md:text-left">
-            <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-2">
-              <div className="truncate">
-                © {new Date().getFullYear()} {settings.name}. All rights reserved.
-              </div>
-              <span className="hidden sm:inline">•</span>
-              <div className="flex items-center flex-wrap gap-2 text-[8px] min-[375px]:text-[9px] sm:text-[11px] text-slate-500 font-medium shrink-0">
-                <span>V&amp;V Florielle</span>
-                <span>•</span>
-                <span>Hoa Tươi • Hoa Sáp • Hoa Lụa</span>
-                {settings.businessOwnerInfo && (
-                  <>
-                    <span>•</span>
-                    <span className="text-slate-600 font-semibold">{settings.businessOwnerInfo}</span>
-                  </>
-                )}
-                {!featureFlags.isCatalogueMode && settings.bctVerifiedBadgeUrl && (
-                  <a
-                    href={settings.bctVerifiedBadgeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-600 text-white text-[9px] font-bold shadow-xs hover:bg-sky-700 transition-colors"
-                  >
-                    <ShieldCheck className="w-3 h-3" />
-                    <span>Đã Thông Báo BCT</span>
-                  </a>
-                )}
-              </div>
+          {/* 3. BOTTOM COPYRIGHT & SHORTENED POLICY LINKS (2 rows Mobile/Tablet, 1 row Desktop) */}
+          <div className="pt-2.5 sm:pt-4 border-t border-white/80 flex flex-col lg:flex-row items-center justify-between text-[10px] sm:text-xs text-slate-500 gap-1.5 lg:gap-4 text-center lg:text-left">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-1.5 gap-y-0.5 text-[10px] sm:text-[11px] font-medium">
+              <span>© {new Date().getFullYear()} {settings.name || 'V&V Florielle'}</span>
+              <span>•</span>
+              <span>Hoa Tươi • Hoa Sáp • Hoa Lụa</span>
+              {settings.businessOwnerInfo && (
+                <>
+                  <span>•</span>
+                  <span className="text-slate-600 font-semibold">{settings.businessOwnerInfo}</span>
+                </>
+              )}
+              {!featureFlags.isCatalogueMode && settings.bctVerifiedBadgeUrl && (
+                <a
+                  href={settings.bctVerifiedBadgeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-600 text-white text-[9px] font-bold shadow-xs hover:bg-sky-700 transition-colors"
+                >
+                  <ShieldCheck className="w-3 h-3" />
+                  <span>Đã Thông Báo BCT</span>
+                </a>
+              )}
             </div>
 
-            <div className="flex items-center flex-wrap justify-center gap-2 sm:gap-3 text-[8px] min-[375px]:text-[9px] sm:text-[11px] text-slate-600 font-semibold shrink-0">
+            <div className="flex items-center flex-wrap justify-center lg:justify-end gap-x-2.5 gap-y-1 text-[10px] sm:text-[11px] text-slate-600 font-semibold shrink-0">
               <button
                 type="button"
                 onClick={() => onOpenPopup && onOpenPopup('policy')}

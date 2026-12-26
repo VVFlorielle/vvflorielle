@@ -308,8 +308,8 @@ export const AddressBookModal: React.FC<AddressBookModalProps> = ({
       >
         <div className="glass-modal-header">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-              <BookmarkCheck className="w-5 h-5" />
+            <div className="w-10 h-10 flex items-center justify-center shrink-0">
+              <img src="/icons/clay/icon-book-open-3d.webp" alt="Sổ địa chỉ" className="w-9 h-9 object-contain drop-shadow-xs" />
             </div>
             <div>
               <h3 className="font-bold text-sm sm:text-base text-slate-900 leading-tight">
@@ -334,7 +334,7 @@ export const AddressBookModal: React.FC<AddressBookModalProps> = ({
         <div className="glass-modal-body space-y-3">
           {savedAddresses.length === 0 ? (
             <div className="py-12 text-center text-slate-400 space-y-2">
-              <MapPin className="w-10 h-10 mx-auto text-slate-300" />
+              <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="Địa chỉ" className="w-10 h-10 mx-auto object-contain" />
               <p className="text-xs font-semibold">Chưa có mẫu địa chỉ người nhận nào.</p>
               <p className="text-[11px] text-slate-400">
                 Lưu sẵn địa chỉ người thân, người yêu, đối tác để 1 chạm là đặt ngay!

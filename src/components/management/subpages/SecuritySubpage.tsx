@@ -1191,7 +1191,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
         <div className="border-b border-slate-200/80 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
-              <Bot className="w-5 h-5 text-purple-600" />
+              <img src="/icons/clay/icon-bot-ai-3d.webp" alt="AI" className="w-6 h-6 object-contain shrink-0" />
               <span>Khóa Bảo Mật Google Gemini AI (Duyệt Cọc Tự Động &amp; Trợ Lý Flori)</span>
             </h3>
             <p className="text-xs text-slate-500">

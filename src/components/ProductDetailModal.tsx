@@ -147,9 +147,7 @@ export const ProductDetailModal: React.FC = () => {
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-emerald-50/90 via-teal-50/50 to-rose-50/70 text-emerald-800 p-4 text-center select-none">
-                  <div className="w-14 h-14 rounded-full bg-emerald-100/80 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shadow-inner mb-2">
-                    <Sparkles className="w-6 h-6 text-emerald-600 animate-pulse" />
-                  </div>
+                  <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="V&V Florielle" className="w-14 h-14 object-contain mb-2 drop-shadow-sm" />
                   <span className="text-sm font-bold text-slate-800">V&V Florielle Studio</span>
                   <span className="text-xs text-emerald-700 font-medium mt-0.5">Tuyệt Tác Hoa Nghệ Thuật Thủ Công</span>
                 </div>

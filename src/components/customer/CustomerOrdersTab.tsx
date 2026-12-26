@@ -144,7 +144,7 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
       {/* Orders List Content */}
       {orders.length === 0 && mergedCancelledHistory.length === 0 ? (
         <div className="glass-panel p-12 text-center text-slate-400 space-y-3 rounded-3xl border border-slate-200">
-          <ShoppingBag className="w-12 h-12 mx-auto text-slate-300" />
+          <img src="/icons/clay/icon-orders-3d.webp" alt="Đơn hàng" className="w-12 h-12 mx-auto object-contain drop-shadow-xs" />
           <p className="text-sm font-medium">Chưa có đơn hàng nào trong mục này</p>
           <button
             onClick={onGoToStore}

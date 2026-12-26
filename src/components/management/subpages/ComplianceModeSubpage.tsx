@@ -335,7 +335,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-5">
         <div>
           <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <Scale className="w-5 h-5 text-slate-700" />
+            <img src="/icons/clay/icon-scale-legal-3d.webp" alt="Chế độ Web" className="w-6 h-6 object-contain shrink-0" />
             1. Chọn Chế Độ Hoạt Động Toàn Trang
           </h3>
           <p className="text-xs text-slate-500 mt-1">
@@ -446,7 +446,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
           title="Trợ lý AI Tư vấn Hỏi đáp (Mascot AI)"
           badge="Độc lập"
           description="Khi ở chế độ Trưng bày, trợ lý AI tự động chuyển sang chế độ tư vấn mẫu & chỉ dẫn liên hệ Hotline/Zalo (ẩn thao tác thêm giỏ)."
-          icon={<Bot className="w-5 h-5" />}
+          icon={<img src="/icons/clay/icon-bot-ai-3d.webp" alt="Trợ lý AI" className="w-6 h-6 object-contain" />}
           accentColor="sky"
         />
       </div>
@@ -454,7 +454,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
       {/* Khối 3: 5 Công Tắc Chi Tiết & Pháp Lý (Chỉ mở khi ở Chế độ Bán Hàng) */}
       {isCatalogue ? (
         <div className="bg-slate-50 rounded-3xl border border-dashed border-slate-300 p-6 text-center space-y-2">
-          <ShieldCheck className="w-8 h-8 text-emerald-600 mx-auto" />
+          <img src="/icons/clay/icon-shield-3d.webp" alt="An toàn" className="w-10 h-10 mx-auto object-contain drop-shadow-xs" />
           <h4 className="font-bold text-slate-800 text-sm">
             5 Công tắc Thương Mại & Hồ Sơ Bán Hàng Đang Được Ẩn An Toàn
           </h4>
@@ -485,7 +485,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
                   title="Giỏ hàng & Đặt đơn trực tuyến"
                   badge="Công tắc #1"
                   description="Bật/tắt nút Thêm vào giỏ, Drawer giỏ hàng, Đặt đơn hàng, Tra cứu đơn và Lịch sử đơn trong Tài khoản."
-                  icon={<ShoppingCart className="w-5 h-5" />}
+                  icon={<img src="/icons/clay/icon-cart-3d.webp" alt="Giỏ hàng" className="w-6 h-6 object-contain" />}
                   accentColor="rose"
                 />
 
@@ -499,7 +499,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
                   title="Bộ sưu tập yêu thích (Chỉ xem trong Tài khoản)"
                   badge="Công tắc #2"
                   description="Cho phép khách lưu mẫu yêu thích vào danh sách riêng bên trong Tài khoản Hội viên (không hiển thị icon giỏ hàng bên ngoài)."
-                  icon={<Heart className="w-5 h-5" />}
+                  icon={<img src="/icons/clay/icon-heart-clay-3d.webp" alt="Bộ sưu tập" className="w-6 h-6 object-contain" />}
                   accentColor="indigo"
                 />
               </div>
@@ -525,7 +525,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
                   title="Chương trình Sale & Giờ vàng (Flash Sale)"
                   badge="Công tắc #3 • Riêng"
                   description="Tắt riêng đồng hồ đếm ngược Giờ vàng, badge giảm giá % và giá gạch ngang trên toàn bộ thẻ sản phẩm."
-                  icon={<Flame className="w-5 h-5" />}
+                  icon={<img src="/icons/2d-clean/icon-flame-2d.webp" alt="Sale" className="w-6 h-6 object-contain" />}
                   accentColor="amber"
                 />
 
@@ -539,7 +539,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
                   title="Hệ thống Mã Voucher & Đổi điểm"
                   badge="Công tắc #4 • Riêng"
                   description="Tắt riêng Kho Voucher, popup tặng mã, ví Voucher trong Tài khoản khách và dừng sweep hết hạn mã nền."
-                  icon={<Ticket className="w-5 h-5" />}
+                  icon={<img src="/icons/clay/icon-ticket-3d.webp" alt="Voucher" className="w-6 h-6 object-contain" />}
                   accentColor="violet"
                 />
 
@@ -553,7 +553,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
                   title="Hệ thống Tài khoản Khách hàng / Hội viên"
                   badge="Công tắc #5"
                   description="Bật/tắt nút Đăng nhập / Hội viên trên thanh tiêu đề và Cổng thông tin khách hàng."
-                  icon={<UserCheck className="w-5 h-5" />}
+                  icon={<img src="/icons/clay/icon-user-bright-3d.webp" alt="Hội viên" className="w-6 h-6 object-contain" />}
                   accentColor="emerald"
                 />
               </div>

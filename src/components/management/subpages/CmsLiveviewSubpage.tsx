@@ -1557,7 +1557,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
         <div className="fixed inset-0 z-[100050] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-150">
           <div className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl border border-slate-100 space-y-4">
             <div className="w-12 h-12 flex items-center justify-center mx-auto">
-              <img src="/icons/2d/icon-toast-alert-2d.webp" alt="Cảnh báo" className="w-10 h-10 object-contain" />
+              <img src="/icons/clay/icon-alert-3d.webp" alt="Cảnh báo" className="w-10 h-10 object-contain drop-shadow-xs" />
             </div>
             <div className="text-center space-y-1">
               <h3 className="font-extrabold text-base text-slate-900">Hủy Các Thay Đổi?</h3>

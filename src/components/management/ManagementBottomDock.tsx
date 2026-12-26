@@ -399,7 +399,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
               className="w-12 md:w-14 h-12 md:h-14 -mt-3.5 md:-mt-4 rounded-full bg-gradient-to-tr from-amber-500 via-orange-500 to-amber-400 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_24px_rgba(249,115,22,0.45)] md:shadow-[0_0_0_4px_rgba(255,255,255,0.95),0_8px_24px_rgba(249,115,22,0.45)] flex items-center justify-center hover:scale-105 active:scale-95 transition-transform duration-200 cursor-pointer group shrink-0 mx-0.5 md:mx-1"
               title="Quét mã QR đơn hàng hoặc tạo QR thanh toán"
             >
-              <ScanLine className="w-5 h-5 md:w-6 md:h-6 group-hover:animate-pulse" />
+              <img src="/icons/clay/icon-scan-qr-3d.webp" alt="Quét QR" className="w-7 h-7 md:w-8 md:h-8 object-contain drop-shadow-sm group-hover:scale-110 transition-transform" />
               <span className="sr-only">Tạo QR / Quét QR</span>
             </button>
           ) : (
@@ -409,7 +409,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
               className="w-12 md:w-14 h-12 md:h-14 -mt-3.5 md:-mt-4 rounded-full bg-gradient-to-tr from-emerald-600 via-teal-600 to-emerald-500 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_24px_rgba(5,150,105,0.4)] md:shadow-[0_0_0_4px_rgba(255,255,255,0.95),0_8px_24px_rgba(5,150,105,0.4)] flex items-center justify-center hover:scale-105 active:scale-95 transition-transform duration-200 cursor-pointer group shrink-0 mx-0.5 md:mx-1"
               title="Quản lý Giao diện Website"
             >
-              <LayoutTemplate className="w-5 h-5 md:w-6 md:h-6 group-hover:scale-110 transition-transform" />
+              <img src="/icons/clay/icon-cms-3d.webp" alt="Giao diện" className="w-7 h-7 md:w-8 md:h-8 object-contain drop-shadow-sm group-hover:scale-110 transition-transform" />
               <span className="sr-only">Giao diện</span>
             </button>
           )}

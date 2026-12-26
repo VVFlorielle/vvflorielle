@@ -244,7 +244,7 @@ export const AdminLoginForm: React.FC = () => {
         {/* BRUTE-FORCE LOCKOUT BANNER */}
         {bruteForce.isLocked && (
           <div className="p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-900 text-xs space-y-2 text-center animate-in fade-in duration-200">
-            <ShieldAlert className="w-8 h-8 text-rose-600 mx-auto" />
+            <img src="/icons/clay/icon-alert-3d.webp" alt="Cảnh báo" className="w-10 h-10 mx-auto object-contain drop-shadow-xs" />
             <div className="font-extrabold text-sm text-rose-900">
               Tài Khoản Đang Bị Tạm Khóa An Ninh!
             </div>

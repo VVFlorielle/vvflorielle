@@ -325,7 +325,7 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
             TÀI CHÍNH &amp; DÒNG TIỀN
           </small>
           <h2 className="font-extrabold text-sm sm:text-lg text-slate-900 tracking-tight flex items-center justify-center gap-2">
-            <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-700" />
+            <img src="/icons/clay/icon-analytics-3d.webp" alt="Doanh thu" className="w-6 h-6 object-contain" />
             <span>{title}</span>
           </h2>
         </div>

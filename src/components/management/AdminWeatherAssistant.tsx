@@ -217,32 +217,32 @@ export const AdminWeatherAssistant: React.FC = () => {
     {
       condition: 'sunny',
       label: 'Nắng ráo / Đẹp trời',
-      icon: Sun,
-      color: 'text-amber-500 bg-amber-50 border-amber-200',
+      icon: '/icons/clay/icon-weather-sun-3d.webp',
+      color: 'bg-amber-50/70 border-amber-200',
       currentSurcharge: 0,
       description: 'Thời tiết chuẩn, giao hoa nhanh chóng và an toàn.'
     },
     {
       condition: 'rain',
       label: 'Mưa gió / Đường ướt',
-      icon: CloudRain,
-      color: 'text-blue-600 bg-blue-50 border-blue-200',
+      icon: '/icons/clay/icon-weather-rain-3d.webp',
+      color: 'bg-blue-50/70 border-blue-200',
       currentSurcharge: weatherSurcharges?.rain ?? 5000,
       description: 'Hỗ trợ shipper bọc màng chống ướt chuyên dụng và đi lại an toàn.'
     },
     {
       condition: 'cold',
       label: 'Lạnh giá rét buốt',
-      icon: Snowflake,
-      color: 'text-cyan-600 bg-cyan-50 border-cyan-200',
+      icon: '/icons/clay/icon-weather-snow-3d.webp',
+      color: 'bg-cyan-50/70 border-cyan-200',
       currentSurcharge: weatherSurcharges?.cold ?? 5000,
       description: 'Bọc túi chống sốc nhiệt bảo vệ cánh hoa nguyên bản.'
     },
     {
       condition: 'storm',
       label: 'Mưa bão lớn / Ngập lụt',
-      icon: CloudLightning,
-      color: 'text-purple-600 bg-purple-50 border-purple-200',
+      icon: '/icons/clay/icon-weather-storm-3d.webp',
+      color: 'bg-purple-50/70 border-purple-200',
       currentSurcharge: weatherSurcharges?.storm ?? 5000,
       description: 'Bọc túi bảo vệ hoa 2 lớp cao cấp và giao bằng xe ô tô chuyên dụng.'
     }
@@ -303,11 +303,11 @@ export const AdminWeatherAssistant: React.FC = () => {
           />
 
           {/* Current weather badge (Bottom Right) */}
-          <div className="absolute bottom-0 right-0 p-1 rounded-full bg-white/95 shadow-md border border-slate-200/80 pointer-events-none">
-            {weatherState.condition === 'sunny' && <Sun className="w-3.5 h-3.5 text-amber-500" />}
-            {weatherState.condition === 'rain' && <CloudRain className="w-3.5 h-3.5 text-blue-500" />}
-            {weatherState.condition === 'cold' && <Snowflake className="w-3.5 h-3.5 text-cyan-500" />}
-            {weatherState.condition === 'storm' && <CloudLightning className="w-3.5 h-3.5 text-purple-600" />}
+          <div className="absolute bottom-0 right-0 p-1 rounded-full bg-white/95 shadow-md border border-slate-200/80 pointer-events-none flex items-center justify-center">
+            {weatherState.condition === 'sunny' && <img src="/icons/clay/icon-weather-sun-3d.webp" alt="Nắng" className="w-4 h-4 object-contain" />}
+            {weatherState.condition === 'rain' && <img src="/icons/clay/icon-weather-rain-3d.webp" alt="Mưa" className="w-4 h-4 object-contain" />}
+            {weatherState.condition === 'cold' && <img src="/icons/clay/icon-weather-snow-3d.webp" alt="Lạnh" className="w-4 h-4 object-contain" />}
+            {weatherState.condition === 'storm' && <img src="/icons/clay/icon-weather-storm-3d.webp" alt="Bão" className="w-4 h-4 object-contain" />}
           </div>
 
           {/* Surcharge tag if active (Top Right) */}
@@ -405,7 +405,7 @@ export const AdminWeatherAssistant: React.FC = () => {
                   <form onSubmit={handleSaveShiftHours} className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-2.5">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-emerald-950 flex items-center gap-1.5">
-                        <Clock className="w-4 h-4 text-emerald-700" />
+                        <img src="/icons/2d-clean/icon-clock-2d.webp" alt="Giờ hoạt động" className="w-4 h-4 object-contain shrink-0" />
                         <span>Giờ Hoạt Động Tiệm Hoa (2 Ca):</span>
                       </span>
                       <button
@@ -421,7 +421,7 @@ export const AdminWeatherAssistant: React.FC = () => {
                       {/* Ca sáng */}
                       <div className="p-2.5 rounded-xl bg-white border border-emerald-100 space-y-1.5">
                         <span className="font-bold text-[11px] text-slate-700 flex items-center gap-1">
-                          <Sunrise className="w-3.5 h-3.5 text-amber-500" />
+                          <img src="/icons/clay/icon-weather-sunrise-3d.webp" alt="Ca sáng" className="w-4 h-4 object-contain" />
                           <span>Ca Sáng:</span>
                         </span>
                         <div className="flex items-center gap-1.5">
@@ -444,7 +444,7 @@ export const AdminWeatherAssistant: React.FC = () => {
                       {/* Ca chiều / tối */}
                       <div className="p-2.5 rounded-xl bg-white border border-emerald-100 space-y-1.5">
                         <span className="font-bold text-[11px] text-slate-700 flex items-center gap-1">
-                          <Moon className="w-3.5 h-3.5 text-indigo-500" />
+                          <img src="/icons/clay/icon-weather-moon-3d.webp" alt="Ca tối" className="w-4 h-4 object-contain" />
                           <span>Ca Chiều/Tối:</span>
                         </span>
                         <div className="flex items-center gap-1.5">
@@ -577,7 +577,6 @@ export const AdminWeatherAssistant: React.FC = () => {
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {weatherOptions.map((opt) => {
-                        const Icon = opt.icon;
                         const isSelected = weatherState.condition === opt.condition;
                         return (
                           <button
@@ -590,8 +589,8 @@ export const AdminWeatherAssistant: React.FC = () => {
                                 : 'bg-white border-slate-200 hover:border-emerald-200 hover:bg-slate-50'
                             }`}
                           >
-                            <div className={`p-2 rounded-xl shrink-0 border ${opt.color}`}>
-                              <Icon className="w-4 h-4" />
+                            <div className={`p-1.5 rounded-xl shrink-0 border ${opt.color}`}>
+                              <img src={opt.icon} alt={opt.label} className="w-6 h-6 object-contain" />
                             </div>
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center justify-between">

@@ -488,7 +488,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
               <div className="space-y-2 max-h-[300px] overflow-y-auto pr-1">
                 {deliveryOrders.length === 0 ? (
                   <div className="p-8 text-center text-slate-400 text-xs">
-                    <CheckCircle2 className="w-8 h-8 mx-auto text-emerald-500 mb-2" />
+                    <img src="/icons/clay/icon-check-3d.webp" alt="Hoàn tất" className="w-10 h-10 mx-auto mb-2 object-contain" />
                     <span>Tuyệt vời! Hiện không có đơn hàng nào đang chờ giao.</span>
                   </div>
                 ) : (
@@ -530,8 +530,8 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
           <div className="space-y-4 pt-1 animate-in zoom-in-95 duration-200">
             {isSuccess ? (
               <div className="p-8 rounded-3xl bg-emerald-50 border border-emerald-300 text-center space-y-3">
-                <div className="w-16 h-16 rounded-full bg-emerald-600 text-white flex items-center justify-center mx-auto shadow-xl shadow-emerald-600/30">
-                  <CheckCircle2 className="w-10 h-10" />
+                <div className="w-16 h-16 flex items-center justify-center mx-auto">
+                  <img src="/icons/clay/icon-check-3d.webp" alt="Thành công" className="w-14 h-14 object-contain drop-shadow-md" />
                 </div>
                 <h4 className="font-bold text-lg text-emerald-950">Giao Hàng Thành Công!</h4>
                 <p className="text-xs text-slate-600">

@@ -488,7 +488,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                 {editSettings.enableAutoApproveDeposit ? (
                   editSettings.geminiApiKey ? (
                     <>
-                      <Bot className="w-5 h-5 text-purple-600 shrink-0 mt-0.5" />
+                      <img src="/icons/clay/icon-bot-ai-3d.webp" alt="AI" className="w-6 h-6 object-contain shrink-0 mt-0.5" />
                       <div>
                         <strong className="font-bold text-purple-950 block mb-0.5">
                           🤖 Đang BẬT Trợ Lý Google Gemini AI Duyệt Cọc Tự Động:
@@ -498,7 +498,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                     </>
                   ) : (
                     <>
-                      <ShieldAlert className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+                      <img src="/icons/clay/icon-alert-3d.webp" alt="Cảnh báo" className="w-6 h-6 object-contain shrink-0 mt-0.5" />
                       <div>
                         <strong className="font-bold text-rose-950 block mb-0.5">
                           ⚠️ Cảnh báo an toàn tài chính (Đang BẬT Tự Động Duyệt Cọc):
@@ -512,7 +512,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                   )
                 ) : (
                   <>
-                    <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+                    <img src="/icons/clay/icon-shield-3d.webp" alt="Bảo mật" className="w-6 h-6 object-contain shrink-0 mt-0.5" />
                     <div>
                       <strong className="font-bold text-emerald-900 block mb-0.5">
                         🛡️ Đang kích hoạt Chế Độ Kiểm Soát Chặt Chẽ (Khuyến nghị chuẩn):
@@ -717,7 +717,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
           <div>
             <h3 className="font-bold text-base text-slate-800 flex items-center gap-2">
-              <Share2 className="w-5 h-5 text-purple-700" />
+              <img src="/icons/clay/icon-contact-3d.webp" alt="Kênh liên hệ" className="w-6 h-6 object-contain" />
               <span>Quản Lý Kênh Liên Hệ Đa Nền Tảng (Floating Contact Widget)</span>
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">

@@ -128,8 +128,8 @@ export const CustomerPortal: React.FC = () => {
         {/* Khung mời đăng nhập gọn */}
         <div className="glass-panel p-5 sm:p-7 rounded-[28px] shadow-md flex flex-col sm:flex-row items-center justify-between gap-4 border border-emerald-200/70">
           <div className="flex items-center gap-3.5 text-center sm:text-left flex-col sm:flex-row">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-              <User className="w-6 h-6" />
+            <div className="w-12 h-12 flex items-center justify-center shrink-0">
+              <img src="/icons/clay/icon-user-bright-3d.webp" alt="Thành viên" className="w-11 h-11 object-contain drop-shadow-sm" />
             </div>
             <div className="space-y-1">
               <h2 className="text-base sm:text-lg font-bold text-slate-800">Cổng Thành Viên &amp; Bộ Sưu Tập Riêng</h2>
@@ -180,7 +180,7 @@ export const CustomerPortal: React.FC = () => {
 
             {savedCollectionProducts.length === 0 ? (
               <div className="text-center py-12 rounded-3xl bg-white/80 border border-dashed border-slate-300 space-y-3">
-                <Heart className="w-10 h-10 text-rose-300 mx-auto" />
+                <img src="/icons/clay/icon-heart-clay-3d.webp" alt="Bộ sưu tập" className="w-12 h-12 object-contain mx-auto drop-shadow-xs" />
                 <div className="font-bold text-sm text-slate-700">Chưa có mẫu hoa nào trong Bộ sưu tập</div>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
                   Nhấn biểu tượng tim / &quot;Bộ sưu tập&quot; ở mẫu hoa bất kỳ để lưu ngay vào Cookie trình duyệt mà không cần đăng nhập.

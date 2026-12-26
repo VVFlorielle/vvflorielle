@@ -27,7 +27,7 @@ export const GlobalInAppToast: React.FC = () => {
                   toast.type === 'success'
                     ? '/icons/2d-clean/icon-check-circle-2d.webp'
                     : toast.type === 'error'
-                    ? '/icons/2d/icon-toast-alert-2d.webp'
+                    ? '/icons/clay/icon-alert-3d.webp'
                     : '/icons/clay/icon-bell-3d.webp'
                 }
                 alt={toast.type || 'info'}

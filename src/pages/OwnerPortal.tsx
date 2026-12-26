@@ -248,7 +248,7 @@ export const OwnerPortal: React.FC = () => {
     {
       groupId: 'compliance',
       groupTitle: 'Chế Độ Web & Kho Mẫu',
-      groupIcon: <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />,
+      groupIcon: <img src="/icons/clay/icon-shield-3d.webp" alt="Chế độ Web" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />,
       items: [
         {
           id: 'owner-compliance',
@@ -256,7 +256,7 @@ export const OwnerPortal: React.FC = () => {
           description: isCatalogue
             ? 'Đang bật chế độ Trưng bày giới thiệu. Mở khóa bằng PIN 2FA để chuyển đổi tính năng.'
             : 'Đang bật chế độ Bán hàng (6 công tắc tùy chỉnh). Mở khóa bằng PIN 2FA để điều chỉnh.',
-          icon: <ShieldCheck className="w-5 h-5 text-emerald-600" />,
+          icon: <img src="/icons/clay/icon-shield-3d.webp" alt="Quản lý chế độ Web" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'page',
           actionLabel: 'Mở (PIN 2FA)',
           badge: isCatalogue ? 'Trưng bày' : 'Bán hàng',

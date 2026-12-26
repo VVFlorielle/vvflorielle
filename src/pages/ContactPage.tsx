@@ -226,8 +226,8 @@ export const ContactPage: React.FC = () => {
 
           {isSubmitted ? (
             <div className="py-8 text-center rounded-2xl bg-emerald-50/90 border border-emerald-200 space-y-2.5 animate-in zoom-in-95">
-              <div className="w-12 h-12 rounded-full bg-emerald-600 text-white mx-auto flex items-center justify-center shadow-md">
-                <CheckCircle2 className="w-6 h-6" />
+              <div className="w-14 h-14 mx-auto flex items-center justify-center">
+                <img src="/icons/clay/icon-check-3d.webp" alt="Thành công" className="w-12 h-12 object-contain drop-shadow-sm" />
               </div>
               <h4 className="font-bold text-sm text-emerald-950">Đã Gửi Lời Nhắn Thành Công!</h4>
               <p className="text-xs text-emerald-800 px-4">

@@ -71,9 +71,7 @@ const ProductThumbnail: React.FC<{
         />
       ) : (
         <div className="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-br from-emerald-100/60 to-teal-50 text-emerald-800 select-none">
-          <div className="w-9 h-9 rounded-full bg-white/80 shadow-2xs flex items-center justify-center text-emerald-700 mb-1">
-            <Flower2 className="w-5 h-5 animate-pulse" />
-          </div>
+          <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="V&V Florielle" className="w-10 h-10 mb-1 object-contain" />
           <span className="text-[10px] font-bold text-emerald-950 line-clamp-1">{name}</span>
           <span className="text-[9px] text-emerald-700/80">V&amp;V Florielle Studio</span>
         </div>
@@ -669,7 +667,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
           {/* Empty State */}
           {filteredProducts.length === 0 && (
             <div className="p-8 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2">
-              <Flower2 className="w-8 h-8 text-slate-400 mx-auto" />
+              <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="Mẫu hoa" className="w-10 h-10 mx-auto object-contain drop-shadow-xs" />
               <p className="font-bold text-sm text-slate-700">Không tìm thấy mẫu hoa phù hợp</p>
               <p className="text-xs text-slate-500">
                 Thử thay đổi từ khóa tìm kiếm hoặc bấm &quot;Thêm Mẫu Hoa Mới&quot; để tạo mẫu hoa thiết kế.
@@ -748,8 +746,8 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
             {/* 1. POPUP HEADER */}
             <div className="p-4 sm:p-5 border-b border-slate-200/80 flex items-center justify-between gap-3 bg-gradient-to-r from-orange-50/90 via-amber-50/70 to-rose-50/90 shrink-0">
               <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-orange-600 via-amber-600 to-rose-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-orange-500/25">
-                  <Archive className="w-5 h-5 text-white" />
+                <div className="w-10 h-10 flex items-center justify-center shrink-0">
+                  <img src="/icons/clay/icon-orders-3d.webp" alt="Kho lưu trữ" className="w-9 h-9 object-contain drop-shadow-xs" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -1234,7 +1232,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
             </div>
           ) : (
             <div className="p-8 sm:p-12 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2.5">
-              <FolderArchive className="w-10 h-10 text-slate-400 mx-auto" />
+              <img src="/icons/clay/icon-orders-3d.webp" alt="Kho lưu trữ" className="w-12 h-12 mx-auto object-contain drop-shadow-xs" />
               <h4 className="font-bold text-sm text-slate-700">Kho Bản Nháp &amp; Đã Xóa Đang Trống</h4>
               <p className="text-xs text-slate-500 max-w-md mx-auto">
                 Hiện không có mẫu hoa nào nằm trong kho lưu trữ đã xóa. Khi bạn xóa bất kỳ mẫu hoa nào ở danh mục bán, mẫu hoa đó sẽ được chuyển vào đây để bảo toàn an toàn.

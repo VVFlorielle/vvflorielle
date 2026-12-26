@@ -109,7 +109,7 @@ export const FloatingCartWidget: React.FC = () => {
 
       {/* Main Draggable Cart Orb (Supermarket Orange, Frameless Glassmorphism with Glowing White Cart Icon) */}
       <div className="relative w-[60px] h-[60px] sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-amber-500 via-orange-500 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white border-2 border-white/95 shadow-[0_10px_28px_rgba(249,115,22,0.48),inset_0_2px_4px_rgba(255,255,255,0.85)] flex items-center justify-center group-hover:scale-108 active:scale-95 transition-all duration-200">
-        <ShoppingCart className="w-7 h-7 sm:w-7.5 sm:h-7.5 text-white stroke-[2.3] filter drop-shadow-[0_0_8px_rgba(255,255,255,0.9)] group-hover:scale-110 transition-transform pointer-events-none select-none" />
+        <img src="/icons/clay/icon-cart-3d.webp" alt="Giỏ hàng" className="w-9 h-9 sm:w-10 sm:h-10 object-contain drop-shadow-md group-hover:scale-110 transition-transform pointer-events-none select-none" />
 
         {/* Badge Count - Only display when items exist */}
         {totalCartCount > 0 && (

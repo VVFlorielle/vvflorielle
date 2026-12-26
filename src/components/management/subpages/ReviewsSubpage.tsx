@@ -354,7 +354,7 @@ export const ReviewsSubpage: React.FC = () => {
       {/* 3. Review Cards List */}
       {filteredReviews.length === 0 ? (
         <div className="bg-white rounded-3xl p-12 text-center border border-dashed border-slate-200">
-          <Star className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+          <img src="/icons/clay/icon-star-3d.webp" alt="Đánh giá" className="w-12 h-12 mx-auto mb-3 object-contain drop-shadow-xs" />
           <p className="text-sm font-bold text-slate-700">Không tìm thấy đánh giá nào</p>
           <p className="text-xs text-slate-500 mt-1">
             {searchQuery || starFilter !== 'ALL'

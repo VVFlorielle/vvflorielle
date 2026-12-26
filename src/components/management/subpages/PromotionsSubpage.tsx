@@ -106,7 +106,7 @@ export const PromotionsSubpage: React.FC<PromotionsSubpageProps> = ({
       <div className="flex flex-col gap-3 border-b border-slate-200 pb-3">
         <div className="text-center space-y-0.5">
           <h3 className="font-bold text-base text-slate-800 flex items-center justify-center gap-2">
-            <Gift className="w-5 h-5 text-rose-600" />
+            <img src="/icons/clay/icon-ticket-3d.webp" alt="Voucher" className="w-6 h-6 object-contain" />
             <span>Quản Lý Voucher &amp; Mã Khuyến Mại ({promotions.length})</span>
           </h3>
           <p className="text-xs text-slate-500">

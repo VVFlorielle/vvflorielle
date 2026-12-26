@@ -85,8 +85,8 @@ export const AboutPage: React.FC = () => {
         </div>
 
         <div className="glass-panel p-6 sm:p-8 rounded-[32px] border border-emerald-200/70 shadow-sm space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center shadow-md">
-            <Heart className="w-6 h-6" />
+          <div className="w-12 h-12 rounded-2xl bg-rose-50/90 flex items-center justify-center shadow-md border border-white/95">
+            <img src="/icons/clay/icon-heart-clay-3d.webp" alt="Tâm huyết" className="w-8 h-8 object-contain" />
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Tâm Huyết &amp; Giá Trị Cốt Lõi</h2>
           <div className="space-y-3 pt-1">

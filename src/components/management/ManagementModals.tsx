@@ -82,11 +82,11 @@ export const ActionConfirmModal: React.FC<ActionConfirmModalProps> = ({
       >
         <div className="w-14 h-14 mx-auto flex items-center justify-center mb-3">
           {type === 'danger' ? (
-            <img src="/icons/2d-clean/icon-trash-2d.webp" alt="Xóa" className="w-11 h-11 object-contain" />
+            <img src="/icons/clay/icon-trash-3d.webp" alt="Xóa" className="w-12 h-12 object-contain drop-shadow-sm" />
           ) : type === 'warning' ? (
-            <img src="/icons/2d/icon-toast-alert-2d.webp" alt="Cảnh báo" className="w-11 h-11 object-contain" />
+            <img src="/icons/clay/icon-alert-3d.webp" alt="Cảnh báo" className="w-12 h-12 object-contain drop-shadow-sm" />
           ) : (
-            <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="Xác nhận" className="w-11 h-11 object-contain" />
+            <img src="/icons/clay/icon-check-3d.webp" alt="Xác nhận" className="w-12 h-12 object-contain drop-shadow-sm" />
           )}
         </div>
 

@@ -161,7 +161,7 @@ export const CustomerRewardsTab: React.FC<CustomerRewardsTabProps> = ({
       <div className="glass-panel p-5 sm:p-6 rounded-3xl space-y-4 border border-rose-200/80 shadow-sm bg-gradient-to-br from-white/95 to-rose-50/30">
         <div className="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-rose-100">
           <div className="flex items-center gap-2">
-            <Ticket className="w-5 h-5 text-rose-600" />
+            <img src="/icons/clay/icon-ticket-3d.webp" alt="Voucher" className="w-6 h-6 object-contain drop-shadow-xs" />
             <h3 className="font-bold text-base text-slate-900">
               Kho Mã Giảm Giá Trong Ví Của Bạn ({walletStacks.reduce((s, w) => s + w.count, 0)} lượt khả dụng)
             </h3>
@@ -252,7 +252,7 @@ export const CustomerRewardsTab: React.FC<CustomerRewardsTabProps> = ({
       <div className="glass-panel p-6 rounded-3xl space-y-6 border border-emerald-200/80 shadow-sm bg-gradient-to-br from-white/95 to-emerald-50/30">
         <div className="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">
-            <Gift className="w-5 h-5 text-emerald-600" />
+            <img src="/icons/clay/icon-gift-3d.webp" alt="Đổi thưởng" className="w-6 h-6 object-contain drop-shadow-xs" />
             <h3 className="font-bold text-base text-slate-900">
               Kho Đổi Điểm Thưởng Lấy Voucher Đặc Quyền (Tối Đa 1.000.000₫)
             </h3>
