@@ -218,27 +218,27 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
             );
 
             const contactBlock = (
-              <div className="flex flex-col justify-between h-full space-y-2.5">
-                <div>
-                  <div className="font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5 mb-2 sm:mb-3">
+              <div className="flex flex-col justify-between h-full space-y-2.5 text-center lg:text-left items-center lg:items-stretch">
+                <div className="w-full">
+                  <div className="font-bold text-xs sm:text-sm text-slate-900 flex items-center justify-center lg:justify-start gap-1.5 mb-2 sm:mb-3">
                     <span className="w-2 h-2 rounded-full bg-teal-500 shrink-0" />
                     <span>Thông Tin &amp; Liên Hệ</span>
                   </div>
-                  <div className="space-y-2 text-[11px] sm:text-xs text-slate-600">
+                  <div className="space-y-2 text-[11px] sm:text-xs text-slate-600 flex flex-col items-center lg:items-start">
                     <a
                       href={mapsHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-start gap-2 hover:text-emerald-700 transition-colors group"
+                      className="flex items-center lg:items-start justify-center lg:justify-start gap-2 hover:text-emerald-700 transition-colors group"
                       title="Mở chỉ đường trên Google Maps"
                     >
-                      <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="Địa chỉ" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
+                      <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="Địa chỉ" className="w-4 h-4 object-contain shrink-0 lg:mt-0.5" />
                       <span className="font-medium group-hover:underline leading-snug">{addressDisplay}</span>
                     </a>
 
                     <a
                       href={`tel:${cleanPhone}`}
-                      className="flex items-center gap-2 hover:text-emerald-700 transition-colors group"
+                      className="flex items-center justify-center lg:justify-start gap-2 hover:text-emerald-700 transition-colors group"
                       title="Nhấn để gọi Hotline"
                     >
                       <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Hotline" className="w-4 h-4 object-contain shrink-0" />
@@ -251,7 +251,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                       href={zaloHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 hover:text-sky-700 transition-colors group"
+                      className="flex items-center justify-center lg:justify-start gap-2 hover:text-sky-700 transition-colors group"
                       title="Nhấn để nhắn Zalo"
                     >
                       <img src="/icons/social/zalo.svg" alt="Zalo" className="w-4 h-4 object-contain shrink-0" />
@@ -263,7 +263,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                     <button
                       type="button"
                       onClick={() => setCurrentView('contact')}
-                      className="flex items-center gap-2 hover:text-emerald-700 transition-colors text-left cursor-pointer"
+                      className="flex items-center justify-center lg:justify-start gap-2 hover:text-emerald-700 transition-colors text-center lg:text-left cursor-pointer"
                       title="Xem trang Liên Hệ"
                     >
                       <img src="/icons/2d-clean/icon-clock-2d.webp" alt="Giờ mở cửa" className="w-4 h-4 object-contain shrink-0" />
@@ -275,7 +275,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 </div>
 
                 {!featureFlags.canUseCart && (
-                  <div className="pt-2 border-t border-slate-100/80 text-[11px] text-slate-500">
+                  <div className="w-full pt-2 border-t border-slate-100/80 text-[11px] text-slate-500 text-center lg:text-left">
                     Xem mẫu &amp; lưu vào Bộ sưu tập cá nhân
                   </div>
                 )}

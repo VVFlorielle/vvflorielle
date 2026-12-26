@@ -988,3 +988,79 @@ body {
   }
 }
 
+/* ========================================================
+   MOBILE & TABLET (< 1024px): CĂN GIỮA THẺ / HÀNG LẺ CUỐI
+   (3 ô -> 2 trên 1 dưới ở giữa; KHÔNG đụng Desktop >= 1024px)
+   ======================================================== */
+@media (max-width: 1023.98px) {
+  .mob-odd-center {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+
+  .mob-odd-center > .col-span-full {
+    width: 100% !important;
+  }
+
+  .mob-cols-2 {
+    --mob-cols: 2;
+    --mob-gap: 0.625rem;
+    gap: var(--mob-gap) !important;
+  }
+
+  .mob-cols-2-md-3 {
+    --mob-cols: 2;
+    --mob-gap: 0.625rem;
+    gap: var(--mob-gap) !important;
+  }
+
+  .mob-cols-1-sm-2 {
+    --mob-cols: 1;
+    --mob-gap: 1rem;
+    gap: var(--mob-gap) !important;
+  }
+
+  .mob-cols-1-md-2 {
+    --mob-cols: 1;
+    --mob-gap: 0.875rem;
+    gap: var(--mob-gap) !important;
+  }
+
+  .mob-cols-1-sm-3 {
+    --mob-cols: 1;
+    --mob-gap: 1rem;
+    gap: var(--mob-gap) !important;
+  }
+
+  .mob-odd-center > *:not(.col-span-full) {
+    width: calc((100% - (var(--mob-cols, 2) - 1) * var(--mob-gap, 0.75rem) - 0.5px) / var(--mob-cols, 2)) !important;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .mob-cols-2 {
+    --mob-gap: 1rem;
+  }
+  .mob-cols-2-md-3 {
+    --mob-gap: 0.875rem;
+  }
+  .mob-cols-1-sm-2 {
+    --mob-cols: 2;
+  }
+  .mob-cols-1-sm-3 {
+    --mob-cols: 3;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .mob-cols-2-md-3 {
+    --mob-cols: 3;
+    --mob-gap: 1rem;
+  }
+  .mob-cols-1-md-2 {
+    --mob-cols: 2;
+    --mob-gap: 1rem;
+  }
+}
+

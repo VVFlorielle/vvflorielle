@@ -194,7 +194,7 @@ export const CustomerPortal: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mob-odd-center mob-cols-1-sm-2">
                 {savedCollectionProducts.map((item) => (
                   <div
                     key={item.id}
@@ -542,7 +542,7 @@ export const CustomerPortal: React.FC = () => {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mob-odd-center mob-cols-1-sm-2">
               {savedCollectionProducts.map((item) => (
                 <div
                   key={item.id}

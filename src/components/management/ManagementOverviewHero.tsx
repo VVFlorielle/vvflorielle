@@ -141,7 +141,7 @@ export const ManagementOverviewHero: React.FC<ManagementOverviewHeroProps> = ({
       </div>
 
       {/* 4 Quick Stat Counters (Bright, Clean, Elegant Glass Cards) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-4 sm:mt-5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-4 sm:mt-5 mob-odd-center mob-cols-2">
         {stats.map((stat) => {
           const classes = getColorClasses(stat.color, stat.isActive);
           return (

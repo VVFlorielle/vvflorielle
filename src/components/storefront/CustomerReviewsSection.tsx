@@ -1012,7 +1012,7 @@ export const CustomerReviewsSection: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4.5">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4.5 mob-odd-center mob-cols-1-md-2">
                   {paginatedReviews.map((rev) => {
                     const revInitial = rev.customerName ? rev.customerName.charAt(0).toUpperCase() : 'K';
 

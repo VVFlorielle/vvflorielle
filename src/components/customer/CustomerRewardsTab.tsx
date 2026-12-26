@@ -176,7 +176,7 @@ export const CustomerRewardsTab: React.FC<CustomerRewardsTabProps> = ({
             Ví của bạn hiện chưa có mã khả dụng nào. Hãy lưu ưu đãi ở trang chủ hoặc đổi Hoa Xu bên dưới!
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1 mob-odd-center mob-cols-1-sm-2">
             {walletStacks.map(({ code, sample, count }) => {
               const isShip = sample.voucherScope === 'SHIPPING' || sample.discountType === 'FREESHIP';
               return (
@@ -269,7 +269,7 @@ export const CustomerRewardsTab: React.FC<CustomerRewardsTabProps> = ({
               <Truck className="w-4 h-4 text-sky-600" />
               <span>🚚 Voucher Vận Chuyển (Freeship 10K - 30K)</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mob-odd-center mob-cols-1-sm-3">
               {shippingRewards.map(renderRewardCard)}
             </div>
           </div>
@@ -282,7 +282,7 @@ export const CustomerRewardsTab: React.FC<CustomerRewardsTabProps> = ({
               <Tag className="w-4 h-4 text-emerald-600" />
               <span>🌸 Voucher Giảm Trực Tiếp Tiền Hoa (50K - 1.000.000₫)</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mob-odd-center mob-cols-1-sm-2">
               {flowerRewards.map(renderRewardCard)}
             </div>
           </div>

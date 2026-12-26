@@ -534,7 +534,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
           )}
 
           {/* 2 CỘT MOBILE, 3-4 CỘT TABLET/DESKTOP */}
-          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4 mob-odd-center mob-cols-2-md-3">
             {displayedProducts.map((product) => {
               const isSelected = selectedActiveProductIds.includes(product.id);
               const discountPercent =

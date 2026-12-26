@@ -353,7 +353,7 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
           </div>
 
           {/* Lưới 4 Sản Phẩm Deal - Phương Án 1: Hiển thị giá sau áp voucher chuẩn TMĐT */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mob-odd-center mob-cols-2">
             {flashDealProducts.map((p, idx) => {
               const deal = getPairedCampaignVoucher(p.price);
               const matchedVoucher = deal.voucher;
@@ -585,7 +585,7 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
         </div>
 
         {/* Lưới Voucher Thường Nhật & Sự Kiện (Đã Lọc Sạch Những Mã Chưa Tới Ngày) */}
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3.5">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3.5 mob-odd-center mob-cols-2">
           {homepagePromotions.map((promo) => {
             const cat = getVoucherCategory(promo);
             const CatIcon = cat.icon;

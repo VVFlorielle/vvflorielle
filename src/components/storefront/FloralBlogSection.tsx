@@ -86,7 +86,7 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
           )}
 
           {/* B. 4 bài nhỏ xếp 2 cột mini gọn gàng */}
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2 mob-odd-center mob-cols-2">
             {compactArticles.map((art) => (
               <div
                 key={art.id}

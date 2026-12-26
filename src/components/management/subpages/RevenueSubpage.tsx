@@ -446,7 +446,7 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
       </div>
 
       {/* 6 Key Financial KPI Cards (Pastel Glassmorphic Tiles) */}
-      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4 mob-odd-center mob-cols-2">
         {/* 1. Tổng Giao Dịch */}
         <div className="p-4 rounded-2xl bg-purple-50/80 border border-purple-200/90 shadow-2xs">
           <div className="flex items-center justify-between text-xs font-bold text-purple-900">
