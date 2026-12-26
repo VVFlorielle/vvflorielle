@@ -92,7 +92,7 @@ export const ContactPage: React.FC = () => {
 
               <div className="space-y-3 text-xs text-slate-600">
                 <div className="flex items-start gap-2.5">
-                  <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="Địa chỉ" className="w-4.5 h-4.5 object-contain shrink-0 mt-0.5" />
+                  <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="Địa chỉ" className="w-5 h-5 object-contain shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-800 block">
                       Khu vực phục vụ:
@@ -104,7 +104,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Hotline" className="w-4.5 h-4.5 object-contain shrink-0 mt-0.5" />
+                  <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Hotline" className="w-5 h-5 object-contain shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-800 block">Hotline &amp; Zalo tư vấn 24/7:</strong>
                     <a href={`tel:${settings.hotline}`} className="text-emerald-700 font-bold hover:underline">
@@ -114,7 +114,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <img src="/icons/2d-clean/icon-clock-2d.webp" alt="Giờ mở cửa" className="w-4.5 h-4.5 object-contain shrink-0 mt-0.5" />
+                  <img src="/icons/2d-clean/icon-clock-2d.webp" alt="Giờ mở cửa" className="w-5 h-5 object-contain shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-800 block">Giờ mở cửa hỗ trợ:</strong>
                     <span className="text-slate-600">{settings.openingHours || '07:30 - 22:00'} (Cả tuần)</span>
@@ -122,7 +122,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <img src="/icons/2d-clean/icon-mail-2d.webp" alt="Email" className="w-4.5 h-4.5 object-contain shrink-0 mt-0.5" />
+                  <img src="/icons/2d-clean/icon-mail-2d.webp" alt="Email" className="w-5 h-5 object-contain shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-800 block">Email chăm sóc khách hàng:</strong>
                     <span className="text-slate-600">vvflorielle@gmail.com</span>

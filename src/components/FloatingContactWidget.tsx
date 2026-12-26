@@ -335,6 +335,8 @@ export const FloatingContactWidget: React.FC = () => {
                             ? '/icons/social/tiktok.svg'
                             : ch.type === 'facebook'
                             ? '/icons/social/facebook.svg'
+                            : ch.type === 'maps'
+                            ? '/icons/social/google-maps.svg'
                             : '/icons/social/messenger.svg'
                         }
                         alt={channelTitle}
