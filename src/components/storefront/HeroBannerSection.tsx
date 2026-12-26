@@ -89,19 +89,19 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
             </a>
           </div>
 
-          {/* 3 Key Trust Markers Centered */}
-          <div className="pt-3 border-t border-emerald-100/80 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-[11px] sm:text-xs text-slate-600 font-medium">
-            <div className="flex items-center gap-2">
-              <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="Hoa tuyển chọn" className="w-5 h-5 object-contain shrink-0" />
-              <span>Hoa tươi loại 1, hoa sáp &amp; lụa cao cấp</span>
+          {/* 3 Key Trust Markers Centered (Tam giác 2 trên 1 dưới ở Mobile/Tablet, 1 hàng ngang trên Desktop) */}
+          <div className="pt-3 border-t border-emerald-100/80 grid grid-cols-2 lg:flex lg:flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-6 lg:gap-8 text-[10.5px] sm:text-xs text-slate-600 font-medium">
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+              <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="Hoa tuyển chọn" className="w-4 h-4 sm:w-5 sm:h-5 object-contain shrink-0" />
+              <span className="leading-snug">Hoa tươi loại 1, hoa sáp &amp; lụa cao cấp</span>
             </div>
-            <div className="flex items-center gap-2">
-              <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="Giao hoa" className="w-5 h-5 object-contain shrink-0" />
-              <span>{isCatalogue ? 'Thiết kế tinh tế, cập nhật mẫu mới mỗi ngày' : 'Giao hỏa tốc chỉ từ 15P - 60P Hà Nội'}</span>
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+              <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="Giao hoa" className="w-4 h-4 sm:w-5 sm:h-5 object-contain shrink-0" />
+              <span className="leading-snug">{isCatalogue ? 'Thiết kế tinh tế, cập nhật mẫu mới mỗi ngày' : 'Giao hỏa tốc chỉ từ 15P - 60P Hà Nội'}</span>
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="col-span-2 lg:col-span-1 flex items-center justify-center gap-1.5">
               <img src="/icons/icon-heart-3d.png" alt="Bộ sưu tập" className="w-4 h-4 object-contain shrink-0" />
-              <span>{isCatalogue ? 'Lưu mẫu yêu thích vào Bộ sưu tập cá nhân' : 'Chụp ảnh gửi mẫu hoàn thiện qua Zalo'}</span>
+              <span className="leading-snug">{isCatalogue ? 'Lưu mẫu yêu thích vào Bộ sưu tập cá nhân' : 'Chụp ảnh gửi mẫu hoàn thiện qua Zalo'}</span>
             </div>
           </div>
         </div>

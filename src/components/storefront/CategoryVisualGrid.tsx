@@ -18,7 +18,7 @@ export const CategoryVisualGrid: React.FC<CategoryVisualGridProps> = ({
         <div>
           <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
             <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="Danh mục hoa" className="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0" />
-            <span>Danh Mục Hoa Tươi Nghệ Thuật</span>
+            <span>Kệ Trưng Bày</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             Tuyển chọn theo từng sự kiện ý nghĩa, thiết kế sang trọng &amp; hoa tươi mới mỗi ngày
