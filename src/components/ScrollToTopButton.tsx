@@ -56,13 +56,13 @@ export const ScrollToTopButton: React.FC = () => {
     <div
       className={`fixed z-40 select-none pointer-events-auto transition-all duration-300 animate-in fade-in zoom-in-75 ${
         isMobile
-          ? 'left-3.5 right-auto bottom-[calc(142px+env(safe-area-inset-bottom,0px))]'
+          ? 'left-2.5 right-auto bottom-[calc(78px+env(safe-area-inset-bottom,0px))]'
           : 'left-auto right-6 bottom-[230px] min-[1024px]:bottom-52'
       } ${
         isScrolling ? 'opacity-35 hover:opacity-100 scale-90' : 'opacity-90 hover:opacity-100 scale-100'
       }`}
       style={{
-        left: isMobile ? '14px' : 'auto',
+        left: isMobile ? '10px' : 'auto',
         right: isMobile ? 'auto' : '24px',
       }}
     >
