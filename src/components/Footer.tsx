@@ -135,7 +135,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 <img
                   src="/logo-vvflorielle-square.webp"
                   alt={settings.name || 'V&V Florielle'}
-                  className="w-20 h-20 sm:w-24 sm:h-24 lg:w-32 lg:h-32 object-contain rounded-full mx-auto select-none drop-shadow-xs"
+                  className="w-[114px] h-[114px] sm:w-[144px] sm:h-[144px] lg:w-[156px] lg:h-[156px] xl:w-[204px] xl:h-[204px] object-contain rounded-full mx-auto select-none drop-shadow-xs"
                 />
                 <p className="text-[9px] min-[375px]:text-[9.5px] sm:text-xs font-semibold text-slate-600 text-center leading-tight whitespace-nowrap">
                   Hoa Tươi • Hoa Sáp • Hoa Lụa
@@ -144,19 +144,19 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
             );
 
             const categoriesBlock = (
-              <div className="flex flex-col justify-between h-full space-y-2.5">
+              <div className="flex flex-col justify-between h-full space-y-2.5 min-w-0">
                 <div>
-                  <div className="font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5 mb-2 sm:mb-3">
+                  <div className="font-bold text-[11px] min-[375px]:text-xs sm:text-sm text-slate-900 flex items-center gap-1.5 mb-2 sm:mb-3">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
                     <span>Danh Mục Hoa</span>
                   </div>
-                  <ul className="space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs text-slate-600">
+                  <ul className="space-y-1.5 sm:space-y-2 text-[10px] min-[375px]:text-[11px] sm:text-xs text-slate-600">
                     <li
                       onClick={() => {
                         setSelectedCategory('sinh-nhat');
                         setCurrentView('store');
                       }}
-                      className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1.5"
+                      className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1 min-[375px]:gap-1.5"
                     >
                       <span className="text-emerald-600 shrink-0">❖</span>
                       <span>Hoa Sinh Nhật</span>
@@ -166,7 +166,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                         setSelectedCategory('tinh-yeu');
                         setCurrentView('store');
                       }}
-                      className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1.5"
+                      className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1 min-[375px]:gap-1.5"
                     >
                       <span className="text-emerald-600 shrink-0">❖</span>
                       <span>Hoa Tình Yêu</span>
@@ -176,7 +176,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                         setSelectedCategory('chuc-mung');
                         setCurrentView('store');
                       }}
-                      className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1.5"
+                      className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1 min-[375px]:gap-1.5"
                     >
                       <span className="text-emerald-600 shrink-0">❖</span>
                       <span>Hoa Chúc Mừng</span>
@@ -186,7 +186,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                         setSelectedCategory('all');
                         setCurrentView('catalog');
                       }}
-                      className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1.5 font-semibold text-emerald-800"
+                      className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1 min-[375px]:gap-1.5 font-semibold text-emerald-800"
                     >
                       <span className="text-emerald-600 shrink-0">❖</span>
                       <span>Xem Tất Cả Mẫu Hoa</span>
@@ -194,22 +194,22 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                   </ul>
                 </div>
 
-                <div className="pt-2 border-t border-slate-100/80 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <div className="pt-2 border-t border-slate-100/80 flex flex-wrap items-center gap-x-2.5 sm:gap-x-3 gap-y-1.5">
                   <button
                     type="button"
                     onClick={() => onOpenPopup && onOpenPopup('care')}
-                    className="hover:text-emerald-700 cursor-pointer transition-colors text-emerald-700 font-semibold flex items-center gap-1.5 text-[11px] sm:text-xs"
+                    className="hover:text-emerald-700 cursor-pointer transition-colors text-emerald-700 font-semibold flex items-center gap-1 min-[375px]:gap-1.5 text-[10px] min-[375px]:text-[11px] sm:text-xs text-left"
                   >
-                    <img src="/icons/clay/icon-book-open-3d.webp" alt="Cẩm nang" className="w-4 h-4 object-contain shrink-0" />
+                    <img src="/icons/clay/icon-book-open-3d.webp" alt="Cẩm nang" className="w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain shrink-0" />
                     <span>Cẩm nang chăm hoa</span>
                   </button>
                   {featureFlags.canUseCollection && (
                     <button
                       type="button"
                       onClick={openPrivateCollection}
-                      className="hover:text-rose-700 cursor-pointer transition-colors text-rose-600 font-semibold flex items-center gap-1.5 text-[11px] sm:text-xs"
+                      className="hover:text-rose-700 cursor-pointer transition-colors text-rose-600 font-semibold flex items-center gap-1 min-[375px]:gap-1.5 text-[10px] min-[375px]:text-[11px] sm:text-xs text-left"
                     >
-                      <img src="/icons/icon-heart-3d.png" alt="Bộ sưu tập" className="w-4 h-4 object-contain shrink-0" />
+                      <img src="/icons/icon-heart-3d.png" alt="Bộ sưu tập" className="w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain shrink-0" />
                       <span>Bộ Sưu Tập</span>
                     </button>
                   )}
@@ -218,30 +218,30 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
             );
 
             const contactBlock = (
-              <div className="flex flex-col justify-between h-full space-y-2.5 text-center lg:text-left items-center lg:items-stretch">
+              <div className={`flex flex-col justify-between h-full space-y-2.5 min-w-0 ${featureFlags.canUseCart ? 'text-center sm:text-left items-center sm:items-stretch' : 'text-left items-start'}`}>
                 <div className="w-full">
-                  <div className="font-bold text-xs sm:text-sm text-slate-900 flex items-center justify-center lg:justify-start gap-1.5 mb-2 sm:mb-3">
+                  <div className={`font-bold text-[11px] min-[375px]:text-xs sm:text-sm text-slate-900 flex items-center gap-1.5 mb-2 sm:mb-3 ${featureFlags.canUseCart ? 'justify-center sm:justify-start' : 'justify-start'}`}>
                     <span className="w-2 h-2 rounded-full bg-teal-500 shrink-0" />
                     <span>Thông Tin &amp; Liên Hệ</span>
                   </div>
-                  <div className="space-y-2 text-[11px] sm:text-xs text-slate-600 flex flex-col items-center lg:items-start">
+                  <div className={`space-y-1.5 sm:space-y-2 text-[10px] min-[375px]:text-[10.5px] sm:text-xs text-slate-600 flex flex-col ${featureFlags.canUseCart ? 'items-center sm:items-start' : 'items-start'}`}>
                     <a
                       href={mapsHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center lg:items-start justify-center lg:justify-start gap-2 hover:text-emerald-700 transition-colors group"
+                      className={`flex items-start gap-1.5 sm:gap-2 hover:text-emerald-700 transition-colors group ${featureFlags.canUseCart ? 'justify-center sm:justify-start' : 'justify-start'}`}
                       title="Mở chỉ đường trên Google Maps"
                     >
-                      <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="Địa chỉ" className="w-4 h-4 object-contain shrink-0 lg:mt-0.5" />
+                      <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="Địa chỉ" className="w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain shrink-0 mt-0.5" />
                       <span className="font-medium group-hover:underline leading-snug">{addressDisplay}</span>
                     </a>
 
                     <a
                       href={`tel:${cleanPhone}`}
-                      className="flex items-center justify-center lg:justify-start gap-2 hover:text-emerald-700 transition-colors group"
+                      className={`flex items-center gap-1.5 sm:gap-2 hover:text-emerald-700 transition-colors group ${featureFlags.canUseCart ? 'justify-center sm:justify-start' : 'justify-start'}`}
                       title="Nhấn để gọi Hotline"
                     >
-                      <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Hotline" className="w-4 h-4 object-contain shrink-0" />
+                      <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Hotline" className="w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain shrink-0" />
                       <span className="leading-snug">
                         Hotline: <strong className="text-slate-900 font-mono whitespace-nowrap group-hover:text-emerald-700 group-hover:underline">{hotlineDisplay}</strong>
                       </span>
@@ -251,10 +251,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                       href={zaloHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center lg:justify-start gap-2 hover:text-sky-700 transition-colors group"
+                      className={`flex items-center gap-1.5 sm:gap-2 hover:text-sky-700 transition-colors group ${featureFlags.canUseCart ? 'justify-center sm:justify-start' : 'justify-start'}`}
                       title="Nhấn để nhắn Zalo"
                     >
-                      <img src="/icons/social/zalo.svg" alt="Zalo" className="w-4 h-4 object-contain shrink-0" />
+                      <img src="/icons/social/zalo.svg" alt="Zalo" className="w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain shrink-0" />
                       <span className="leading-snug">
                         Zalo: <strong className="text-sky-700 font-mono whitespace-nowrap group-hover:underline">{hotlineDisplay}</strong>
                       </span>
@@ -263,10 +263,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                     <button
                       type="button"
                       onClick={() => setCurrentView('contact')}
-                      className="flex items-center justify-center lg:justify-start gap-2 hover:text-emerald-700 transition-colors text-center lg:text-left cursor-pointer"
+                      className={`flex items-center gap-1.5 sm:gap-2 hover:text-emerald-700 transition-colors cursor-pointer ${featureFlags.canUseCart ? 'justify-center sm:justify-start text-center sm:text-left' : 'justify-start text-left'}`}
                       title="Xem trang Liên Hệ"
                     >
-                      <img src="/icons/2d-clean/icon-clock-2d.webp" alt="Giờ mở cửa" className="w-4 h-4 object-contain shrink-0" />
+                      <img src="/icons/2d-clean/icon-clock-2d.webp" alt="Giờ mở cửa" className="w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain shrink-0" />
                       <span className="leading-snug">
                         Giờ mở: <strong className="text-slate-800 whitespace-nowrap">{openingHoursDisplay}</strong>
                       </span>
@@ -275,7 +275,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 </div>
 
                 {!featureFlags.canUseCart && (
-                  <div className="w-full pt-2 border-t border-slate-100/80 text-[11px] text-slate-500 text-center lg:text-left">
+                  <div className="w-full pt-2 border-t border-slate-100/80 text-[10px] min-[375px]:text-[11px] text-slate-500 text-left leading-snug">
                     Xem mẫu &amp; lưu vào Bộ sưu tập cá nhân
                   </div>
                 )}
@@ -331,30 +331,47 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
 
             return (
               <>
-                {/* MOBILE & TABLET (< lg): Hàng 1 = Khối vuông Logo + Khối dài bên cạnh | Hàng 2 = 1 khung nội dung duy nhất */}
-                <div className="lg:hidden space-y-2.5 sm:space-y-4 text-xs sm:text-sm">
-                  <div className="flex items-center sm:items-stretch gap-2.5 sm:gap-4">
-                    <div className="w-[154px] h-[154px] sm:w-[196px] sm:h-[196px] aspect-square shrink-0 rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 px-2 py-2.5 sm:p-4 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-1.5 sm:gap-2">
-                      {logoContent}
+                {/* MOBILE & TABLET (< lg) */}
+                {featureFlags.canUseCart ? (
+                  /* Chế độ Bán hàng (4 khối): Hàng 1 = Logo vuông + Danh mục | Hàng 2 = Thông Tin & Liên Hệ + VietQR */
+                  <div className="lg:hidden space-y-2.5 sm:space-y-4 text-xs sm:text-sm">
+                    <div className="flex items-center sm:items-stretch gap-2.5 sm:gap-4">
+                      <div className="w-[154px] h-[154px] sm:w-[196px] sm:h-[196px] aspect-square shrink-0 rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 px-2 py-2 sm:p-3 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-1 sm:gap-1.5">
+                        {logoContent}
+                      </div>
+                      <div className="flex-1 min-w-0 rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 p-3 sm:p-5 shadow-2xs transition-colors">
+                        {categoriesBlock}
+                      </div>
                     </div>
-                    <div className="flex-1 min-w-0 rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 p-3 sm:p-5 shadow-2xs transition-colors">
-                      {categoriesBlock}
-                    </div>
-                  </div>
 
-                  <div className={`rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 p-3.5 sm:p-5 shadow-2xs transition-colors ${featureFlags.canUseCart ? 'grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-start' : ''}`}>
-                    {contactBlock}
-                    {featureFlags.canUseCart && (
+                    <div className="rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 p-3.5 sm:p-5 shadow-2xs transition-colors grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-start">
+                      {contactBlock}
                       <div className="pt-3 sm:pt-0 sm:border-l sm:border-slate-200/70 sm:pl-6">
                         {vietQrBlock}
                       </div>
-                    )}
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  /* Chế độ Trưng bày (3 khối): Hàng 1 = 1 khung Logo vuông căn giữa | Hàng 2 = 1 khung gộp 2 cột song song */
+                  <div className="lg:hidden space-y-2.5 sm:space-y-4 text-xs sm:text-sm">
+                    <div className="flex justify-center">
+                      <div className="w-[154px] h-[154px] sm:w-[196px] sm:h-[196px] aspect-square shrink-0 rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 px-2 py-2 sm:p-3 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-1 sm:gap-1.5">
+                        {logoContent}
+                      </div>
+                    </div>
 
-                {/* DESKTOP (>= lg): Giữ nguyên bố cục chuẩn ban đầu (Ảnh 5) */}
+                    <div className="rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 p-2.5 min-[375px]:p-3 sm:p-5 shadow-2xs transition-colors grid grid-cols-2 gap-2.5 min-[375px]:gap-3 sm:gap-6 items-stretch">
+                      {categoriesBlock}
+                      <div className="border-l border-slate-200/70 pl-2.5 min-[375px]:pl-3 sm:pl-6 h-full min-w-0">
+                        {contactBlock}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* DESKTOP (>= lg): Giữ nguyên bố cục chuẩn ban đầu */}
                 <div className="hidden lg:grid lg:grid-cols-12 gap-5 text-sm items-stretch">
-                  <div className="lg:col-span-3 rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 p-5 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-2.5 aspect-square">
+                  <div className="lg:col-span-3 rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 p-4 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-2 aspect-square">
                     {logoContent}
                   </div>
                   <div className={`${featureFlags.canUseCart ? 'lg:col-span-6' : 'lg:col-span-9'} rounded-2xl bg-white/65 hover:bg-white/80 backdrop-blur-md border border-white/85 p-6 shadow-2xs transition-colors grid grid-cols-2 gap-6 items-start`}>
