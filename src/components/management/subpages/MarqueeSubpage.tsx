@@ -294,7 +294,7 @@ export const MarqueeSubpage: React.FC<MarqueeSubpageProps> = ({
                         className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer"
                         title="Xóa dòng tin"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-4 h-4 object-contain" />
                       </button>
                     </div>
                   </>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { resolveAppAssetUrl } from '../utils/basePath';
+import { useThemeMode } from '../utils/themeMode';
 
 const GATEWAY_ORIGIN = 'https://vvbrandgateway.pages.dev';
 const BUMMI_ORIGIN = 'https://bummi.pages.dev';
@@ -34,8 +35,34 @@ function resolvePeerUrls(): { snackUrl: string; gatewayUrl: string } {
 export const SmartFloatingSwitcher: React.FC = () => {
   const isEmbedded = typeof window !== 'undefined' && window.self !== window.top;
   const { snackUrl, gatewayUrl } = resolvePeerUrls();
+  const { themeMode, cycleThemeMode } = useThemeMode();
   const [isActive, setIsActive] = useState(false);
   const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const themeMeta =
+    themeMode === 'dark'
+      ? {
+          label: 'Giao diện: Tối',
+          icon: '/icons/clay/icon-weather-moon-3d.webp',
+          circleClass:
+            'bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-950 border-indigo-400/80 shadow-[0_6px_20px_rgba(30,58,138,0.45),inset_0_1px_1px_rgba(255,255,255,0.28)] group-hover:ring-sky-400/80',
+          badgeClass: 'bg-slate-900/95 text-sky-200 border border-indigo-400/30',
+        }
+      : themeMode === 'auto'
+      ? {
+          label: 'Giao diện: Tự động',
+          icon: '/icons/2d-clean/icon-theme-auto-2d.webp',
+          circleClass:
+            'bg-gradient-to-br from-sky-500 via-blue-700 to-indigo-950 border-sky-200/90 shadow-[0_6px_20px_rgba(37,99,235,0.35),inset_0_1.5px_1px_rgba(255,255,255,0.75)] group-hover:ring-sky-300/85',
+          badgeClass: 'bg-indigo-900/95 text-sky-100 border border-sky-300/30',
+        }
+      : {
+          label: 'Giao diện: Sáng',
+          icon: '/icons/clay/icon-weather-sun-3d.webp',
+          circleClass:
+            'bg-gradient-to-br from-sky-400 via-blue-500 to-cyan-500 border-white/95 shadow-[0_6px_20px_rgba(14,165,233,0.38),inset_0_1.5px_1px_rgba(255,255,255,0.85)] group-hover:ring-sky-300/90',
+          badgeClass: 'bg-sky-600/95 text-white',
+        };
 
   const wakeUp = () => {
     setIsActive(true);
@@ -112,6 +139,37 @@ export const SmartFloatingSwitcher: React.FC = () => {
           Quán Ăn Bummi
         </span>
       </a>
+
+      {/* Nút 3: Chuyển Chế Độ Sáng / Tối / Tự động (Mặc định: Sáng) */}
+      <button
+        type="button"
+        onClick={() => {
+          wakeUp();
+          cycleThemeMode();
+        }}
+        onFocus={wakeUp}
+        title={`${themeMeta.label} (Bấm để đổi Sáng / Tối / Tự động)`}
+        aria-label={`${themeMeta.label} (Bấm để đổi)`}
+        className="group relative flex items-center cursor-pointer"
+      >
+        <div
+          className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full backdrop-blur-xl border-2 p-2 transition-all duration-300 group-hover:scale-105 group-hover:ring-2 active:scale-95 overflow-hidden flex items-center justify-center relative ${themeMeta.circleClass}`}
+        >
+          <img
+            src={resolveAppAssetUrl(themeMeta.icon)}
+            alt={themeMeta.label}
+            className="w-full h-full object-contain drop-shadow-sm"
+          />
+          {themeMode === 'auto' && (
+            <span className="absolute -bottom-0.5 inset-x-0 text-center text-[7px] font-black uppercase tracking-tighter text-white bg-black/55 leading-tight py-[1px]">
+              Auto
+            </span>
+          )}
+        </div>
+        <span className={`pointer-events-none absolute left-full ml-2.5 px-3 py-1.5 rounded-full backdrop-blur-md text-[11px] font-bold tracking-wide whitespace-nowrap shadow-lg opacity-0 -translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 group-focus:opacity-100 group-focus:translate-x-0 transition-all duration-200 ${themeMeta.badgeClass}`}>
+          {themeMeta.label}
+        </span>
+      </button>
     </div>
   );
 };

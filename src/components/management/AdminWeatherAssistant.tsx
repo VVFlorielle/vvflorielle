@@ -337,7 +337,7 @@ export const AdminWeatherAssistant: React.FC = () => {
                     : 'left-1/2 -translate-x-1/2'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-400 shrink-0" />
+              <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
               <span>Thời tiết Hà Nội sao rồi bạn ơi?</span>
               <div
                 className={`absolute -bottom-1 w-2.5 h-2.5 bg-white border-r border-b border-emerald-300/90 rotate-45 ${
@@ -484,7 +484,7 @@ export const AdminWeatherAssistant: React.FC = () => {
                   <div className="p-3.5 rounded-2xl bg-purple-50/70 border border-purple-200/80 space-y-2">
                     <div className="flex items-center justify-between text-xs font-bold text-slate-800">
                       <span className="flex items-center gap-1.5 text-purple-950">
-                        <Clock className="w-3.5 h-3.5 text-purple-600" />
+                        <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                         <span>Phụ Phí Giao Giờ Đặc Biệt:</span>
                       </span>
                       <button
@@ -762,7 +762,7 @@ export const AdminWeatherAssistant: React.FC = () => {
 
                   {/* C. Trạng Thái Đồng Bộ */}
                   <div className="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200/90 text-emerald-950 text-xs flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <img src="/icons/clay/icon-shield-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                     <span className="text-[11px] leading-relaxed">
                       Toàn bộ cấu hình giờ mở cửa tiệm, phụ phí thời tiết &amp; phụ phí ngoài giờ tự động đồng bộ ngay lập tức ra giỏ hàng khách hàng.
                     </span>

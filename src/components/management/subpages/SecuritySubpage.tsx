@@ -479,7 +479,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs shadow-sm transition-all cursor-pointer"
               title="Khóa lại khu vực an ninh ngay lập tức"
             >
-              <Lock className="w-3.5 h-3.5 text-amber-400" />
+              <img src="/icons/clay/icon-lock-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
               <span className="hidden sm:inline">Khóa Lại</span>
             </button>
           )}
@@ -522,7 +522,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
             <form onSubmit={handleUnlockSecurity} className="space-y-4">
               <div className="space-y-1.5 text-left">
                 <div className="relative">
-                  <KeyRound className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                  <img src="/icons/2d-clean/icon-key-2d.webp" alt="" className="w-4 h-4 object-contain absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     ref={pinInputRef}
                     type={showPinInput ? 'text' : 'password'}
@@ -653,7 +653,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                <QrCode className="w-3.5 h-3.5 text-emerald-700" />
+                <img src="/icons/clay/icon-qr-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                 <span>Phương Thức Hiển Thị Mã QR Cho Người Mua Quét Cọc</span>
               </span>
               <p className="text-[11px] text-slate-500">
@@ -702,7 +702,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
                   onClick={() => fileInputRef.current?.click()}
                   className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow-sm"
                 >
-                  <Upload className="w-3.5 h-3.5" />
+                  <img src="/icons/clay/icon-upload-image-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                   <span>Chọn Ảnh Mã QR Từ Máy Tính / Điện Thoại</span>
                 </button>
                 <div className="text-[11px] text-slate-500 flex-1">
@@ -845,7 +845,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
 
             <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-900 text-xs space-y-1">
               <p className="font-bold flex items-center gap-1.5">
-                <Lock className="w-4 h-4 text-amber-700" />
+                <img src="/icons/clay/icon-lock-3d.webp" alt="" className="w-4 h-4 object-contain" />
                 <span>Bảo Vệ Tử Huyệt Dòng Tiền V&amp;V Florielle</span>
               </p>
               <p className="text-[11px] text-amber-800 leading-relaxed">
@@ -928,7 +928,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
         <div className="border-b border-slate-200 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
-              <KeyRound className="w-4 h-4 text-purple-700" />
+              <img src="/icons/2d-clean/icon-key-2d.webp" alt="" className="w-4 h-4 object-contain" />
               <span>Đổi Mật Khẩu Đăng Nhập &amp; Mã PIN Cấp 2</span>
             </h3>
             <p className="text-xs text-slate-500">Chuyển đổi giữa 2 tab để cập nhật thông tin bảo mật quản trị</p>
@@ -1206,7 +1206,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
                   : 'bg-slate-100 text-slate-600 border border-slate-200'
               }`}
             >
-              <Sparkles className="w-3 h-3 text-purple-600" />
+              <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
               <span>{geminiApiKeyInput.trim() ? 'Đã Cấu Hình Khóa' : 'Chưa Có Khóa'}</span>
             </span>
           </div>
@@ -1277,7 +1277,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
           <div className="p-3.5 rounded-2xl bg-purple-100/60 border border-purple-200 flex items-center justify-between gap-3">
             <div className="space-y-0.5">
               <label htmlFor="quickAutoApproveToggle" className="text-xs font-bold text-purple-950 flex items-center gap-1.5 cursor-pointer">
-                <Bot className="w-4 h-4 text-purple-700" />
+                <img src="/icons/clay/icon-bot-ai-3d.webp" alt="" className="w-4 h-4 object-contain" />
                 <span>Bật AI Tự Động Quét Bill &amp; Duyệt Cọc VietQR</span>
               </label>
               <p className="text-[11px] text-purple-800/80">
@@ -1317,7 +1317,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
             {isTestingKey ? (
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
             ) : (
-              <Sparkles className="w-3.5 h-3.5 text-purple-600" />
+              <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
             )}
             <span>{isTestingKey ? 'Đang kiểm tra kết nối...' : 'Kiểm Tra Kết Nối AI'}</span>
           </button>
@@ -1359,7 +1359,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
               onClick={handleRevokeTrustedDevices}
               className="btn-secondary py-1.5 px-3 text-xs rounded-xl flex items-center gap-1.5 cursor-pointer text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition-colors shadow-2xs font-bold shrink-0"
             >
-              <Trash2 className="w-3.5 h-3.5 text-rose-600" />
+              <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
               <span>Thu Hồi Tất Cả</span>
             </button>
           )}
@@ -1559,7 +1559,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
                       title="Gỡ thiết bị này khỏi danh sách tin cậy 2FA"
                       className="p-1.5 rounded-lg border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                     </button>
                   </div>
                 </div>
@@ -1591,7 +1591,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
               }`}
               title="Xuất file nhật ký an ninh ra CSV"
             >
-              <Download className="w-3.5 h-3.5 text-emerald-600" />
+              <img src="/icons/2d-clean/icon-download-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
               <span className="font-bold">Xuất CSV ({filteredAuditLogs.length})</span>
             </button>
 

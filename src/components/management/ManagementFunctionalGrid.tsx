@@ -1,12 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Sparkles,
-  LayoutGrid,
-  ChevronDown,
-  ChevronRight,
-  ExternalLink,
-  Layers
-} from 'lucide-react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
 
 export interface ManagementTileItem {
   id: string;
@@ -77,7 +70,7 @@ export const ManagementFunctionalGrid: React.FC<ManagementFunctionalGridProps> =
           }`}
           style={selectedGroupFilter === 'ALL' ? { backgroundColor: 'var(--primary-color, #059669)', color: '#ffffff' } : undefined}
         >
-          <Sparkles className="w-3.5 h-3.5 shrink-0" />
+          <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
           <span className="truncate">Tất cả</span>
           <span className="text-[9.5px] opacity-75">({totalActionsCount})</span>
         </button>

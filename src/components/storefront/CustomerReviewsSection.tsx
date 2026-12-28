@@ -402,7 +402,7 @@ export const CustomerReviewsSection: React.FC = () => {
                   : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
               }`}
             >
-              <Camera className="w-3.5 h-3.5 text-emerald-500" />
+              <img src="/icons/2d-clean/icon-camera-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
               <span>Có ảnh ({stats.hasPhoto})</span>
             </button>
 
@@ -417,7 +417,7 @@ export const CustomerReviewsSection: React.FC = () => {
                     : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
                 }`}
               >
-                <Pin className="w-3.5 h-3.5 text-amber-500" />
+                <img src="/icons/2d-clean/icon-pin-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                 <span>Nổi bật ({stats.pinned})</span>
               </button>
             )}
@@ -858,7 +858,7 @@ export const CustomerReviewsSection: React.FC = () => {
             <div className="glass-modal-header shrink-0 flex items-center justify-between px-4 sm:px-6 py-3 sm:py-3.5 border-b border-emerald-100/80 bg-white/95 backdrop-blur-md z-10">
               <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                 <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white flex items-center justify-center shadow-xs shrink-0">
-                  <Sparkles className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-amber-300" />
+                  <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-5 h-5 object-contain" />
                 </div>
                 <div className="min-w-0">
                   <h4 className="font-extrabold text-xs sm:text-base text-slate-800 tracking-tight truncate flex items-center gap-1.5">
@@ -868,7 +868,7 @@ export const CustomerReviewsSection: React.FC = () => {
                     </span>
                   </h4>
                   <p className="text-[10px] sm:text-xs text-slate-500 truncate hidden sm:block">
-                    🌸 Đánh giá có tâm từ khách hàng đã đặt hoa và có phản hồi chính thức từ V&V Florielle
+                    Đánh giá có tâm từ khách hàng đã đặt hoa và có phản hồi chính thức từ V&V Florielle
                   </p>
                 </div>
               </div>
@@ -952,7 +952,7 @@ export const CustomerReviewsSection: React.FC = () => {
                       : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
                   }`}
                 >
-                  <Camera className="w-3 h-3 text-emerald-600" />
+                  <img src="/icons/2d-clean/icon-camera-2d.webp" alt="" className="w-3 h-3 object-contain shrink-0" />
                   <span>Có ảnh ({stats.hasPhoto})</span>
                 </button>
 
@@ -966,7 +966,7 @@ export const CustomerReviewsSection: React.FC = () => {
                         : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
                     }`}
                   >
-                    <Pin className="w-3 h-3 text-amber-500" />
+                    <img src="/icons/2d-clean/icon-pin-2d.webp" alt="" className="w-3 h-3 object-contain shrink-0" />
                     <span>Nổi bật ({stats.pinned})</span>
                   </button>
                 )}
@@ -974,7 +974,7 @@ export const CustomerReviewsSection: React.FC = () => {
 
               {/* Ô tìm kiếm nhanh */}
               <div className="relative shrink-0 sm:w-56">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <img src="/icons/2d-clean/icon-search-2d.webp" alt="" className="w-3.5 h-3.5 object-contain absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={searchKeyword}
@@ -1001,7 +1001,7 @@ export const CustomerReviewsSection: React.FC = () => {
             >
               {paginatedReviews.length === 0 ? (
                 <div className="text-center py-16 bg-white/70 rounded-3xl border border-dashed border-slate-200">
-                  <MessageCircle className="w-10 h-10 text-slate-300 mx-auto mb-2" />
+                  <img src="/icons/clay/icon-chat-3d.webp" alt="" className="w-11 h-11 object-contain mx-auto mb-2 opacity-75" />
                   <p className="text-sm font-semibold text-slate-600">Không tìm thấy đánh giá nào phù hợp.</p>
                   <button
                     type="button"

@@ -308,7 +308,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            <QrCode className="w-4 h-4" />
+            <img src="/icons/clay/icon-qr-3d.webp" alt="" className="w-4 h-4 object-contain" />
             <span>Mã Nhận Hoa Của Tôi</span>
           </button>
           <button
@@ -323,7 +323,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            <Camera className="w-4 h-4" />
+            <img src="/icons/clay/icon-camera-3d.webp" alt="" className="w-4 h-4 object-contain" />
             <span>Quét Thiệp Tích Điểm (+50đ)</span>
           </button>
         </div>
@@ -357,7 +357,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
                 )}
 
                 {/* Big Dynamic QR Code Container */}
-                <div className="relative inline-block p-4 rounded-3xl bg-white shadow-xl border-2 border-emerald-300 mx-auto group">
+                <div className="relative inline-block p-4 rounded-3xl bg-white keep-light-surface shadow-xl border-2 border-emerald-300 mx-auto group">
                   <img
                     src={qrDataUrl}
                     alt={`Mã QR Đơn #${selectedOrder.id}`}
@@ -375,14 +375,14 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
 
                 {/* Status Indicator */}
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold shadow-xs">
-                  <Clock className="w-3.5 h-3.5" />
+                  <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                   <span>Trạng thái: {selectedOrder.status}</span>
                 </div>
 
                 {/* Instructions */}
                 <div className="p-3 rounded-2xl bg-white/80 border border-emerald-100 text-left text-xs space-y-1 text-slate-700">
                   <div className="flex items-center gap-1.5 text-emerald-900 font-extrabold">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <img src="/icons/clay/icon-shield-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                     <span>Bảo Mật Giao Nhận Hoa 2 Chiều:</span>
                   </div>
                   <p className="text-[11.5px] leading-relaxed text-slate-600">
@@ -405,7 +405,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
             ) : (
               /* No active orders found */
               <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200 text-center space-y-3">
-                <ShoppingBag className="w-12 h-12 text-slate-300 mx-auto" />
+                <img src="/icons/clay/icon-cart-3d.webp" alt="" className="w-12 h-12 object-contain mx-auto opacity-80" />
                 <h4 className="font-bold text-sm text-slate-700">Chưa Có Đơn Hoa Nào Đang Giao</h4>
                 <p className="text-xs text-slate-500 max-w-xs mx-auto">
                   Bạn chưa có đơn hoa nào đang trong tiến trình giao. Hãy dạo gian hàng và chọn cho mình một mẫu hoa yêu thích nhé!
@@ -454,7 +454,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
                   </div>
                 ) : (
                   <div className="p-6 rounded-3xl bg-slate-100 border border-slate-200 text-center space-y-3">
-                    <Camera className="w-10 h-10 text-slate-400 mx-auto" />
+                    <img src="/icons/clay/icon-camera-3d.webp" alt="" className="w-10 h-10 object-contain mx-auto" />
                     <p className="text-xs text-slate-600">
                       Nhấn nút bên dưới để mở camera và quét mã QR trên thiệp hoa của bạn
                     </p>
@@ -479,7 +479,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
                 <div className="p-3.5 rounded-2xl bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-200 text-xs flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <div className="w-8 h-8 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0">
-                      <Gift className="w-4 h-4" />
+                      <img src="/icons/clay/icon-gift-3d.webp" alt="" className="w-4 h-4 object-contain" />
                     </div>
                     <div>
                       <span className="font-extrabold text-purple-950 block">Nhận Ngay 50 Điểm V-Points</span>

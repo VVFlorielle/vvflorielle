@@ -975,7 +975,7 @@ export const CartDrawer: React.FC = () => {
               <div className="p-3 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-slate-50 border border-emerald-200/80 space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold text-slate-800">
                   <span className="flex items-center gap-1.5 text-emerald-900">
-                    <MapPin className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <img src="/icons/2d-clean/icon-pin-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                     <span>Giao đến tại Hà Nội:</span>
                   </span>
                   <span className="text-[11px] font-black text-emerald-700 bg-emerald-100/90 px-2 py-0.5 rounded-full">
@@ -1147,7 +1147,7 @@ export const CartDrawer: React.FC = () => {
                                 className="p-1 text-slate-400 hover:text-rose-600 transition-colors"
                                 title="Xóa khỏi giỏ"
                               >
-                                <Trash2 className="w-3.5 h-3.5" />
+                                <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                               </button>
                             </div>
                           </div>
@@ -1166,7 +1166,7 @@ export const CartDrawer: React.FC = () => {
                       className="p-2.5 rounded-xl bg-gradient-to-r from-rose-50 to-orange-50 border border-rose-200/80 flex items-center justify-between text-xs text-rose-800 cursor-pointer hover:bg-rose-100/60 transition-colors shadow-2xs"
                     >
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <Sparkles className="w-3.5 h-3.5 text-rose-500 shrink-0" />
+                        <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                         <span className="truncate">
                           Mua thêm <strong>{formatPrice(nextVoucherMilestone.additionalNeeded)}</strong> để được dùng mã giảm <strong>{formatPrice(nextVoucherMilestone.discountAmount)}</strong>
                         </span>
@@ -1223,7 +1223,7 @@ export const CartDrawer: React.FC = () => {
                     {specialHoursSurcharge > 0 && (
                       <div className="flex justify-between text-purple-700">
                         <span className="flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5 text-purple-500" />
+                          <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                           <span>Phụ phí giao giờ đặc biệt:</span>
                         </span>
                         <span className="font-bold">+{formatPrice(specialHoursSurcharge)}</span>
@@ -1370,7 +1370,7 @@ export const CartDrawer: React.FC = () => {
               <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
                 <div className="font-bold text-slate-900 text-xs flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-emerald-600" />
+                    <img src="/icons/2d-clean/icon-pin-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                     <span>2. Địa chỉ nhận hoa tại Hà Nội (Tính Km chuẩn Maps)</span>
                   </span>
                   <span className="text-[10px] text-emerald-800 font-bold bg-emerald-100/80 px-2 py-0.5 rounded-full shrink-0">
@@ -1506,7 +1506,7 @@ export const CartDrawer: React.FC = () => {
                       className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 w-4 h-4"
                     />
                     <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                      <Gift className="w-4 h-4 text-emerald-600" />
+                      <img src="/icons/clay/icon-gift-3d.webp" alt="" className="w-4 h-4 object-contain" />
                       <span>Gửi hoa tặng hộ / Người nhận là người khác</span>
                     </span>
                   </label>
@@ -1563,7 +1563,7 @@ export const CartDrawer: React.FC = () => {
               {/* 3. THỜI GIAN & THÔNG ĐIỆP THIỆP */}
               <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
                 <div className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-emerald-600" />
+                  <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                   <span>3. Thời gian &amp; Thông điệp thiệp</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -1596,7 +1596,7 @@ export const CartDrawer: React.FC = () => {
                   </div>
                   {isUnder90MinNotice && (
                     <div className="col-span-2 text-[11px] text-amber-900 bg-amber-50/95 border border-amber-300/80 rounded-xl p-2.5 flex items-start gap-2 shadow-2xs">
-                      <Clock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                      <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
                       <div className="space-y-0.5 leading-relaxed">
                         <span className="font-bold text-amber-950 block">⚠️ Lưu ý thời gian chuẩn bị hoa tươi:</span>
                         <span>
@@ -1765,7 +1765,7 @@ export const CartDrawer: React.FC = () => {
               {/* 3-Step Process Flow Visual */}
               <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-left space-y-2">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900">
-                  <Clock className="w-4 h-4 text-amber-600 shrink-0" />
+                  <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                   <span>Quy trình phục vụ chuẩn V&amp;V Florielle:</span>
                 </div>
                 <div className="space-y-1.5 text-[11px] text-amber-950 font-medium">
@@ -1810,7 +1810,7 @@ export const CartDrawer: React.FC = () => {
                 </summary>
 
                 <div className="mt-3 space-y-3 pt-2 border-t border-slate-100">
-                  <div className="w-40 h-40 mx-auto rounded-2xl overflow-hidden border-2 border-emerald-500 p-1 bg-white shadow-inner">
+                  <div className="w-40 h-40 mx-auto rounded-2xl overflow-hidden border-2 border-emerald-500 p-1 bg-white keep-light-surface shadow-inner">
                     <img src={displayedQrUrl} alt="VietQR" className="w-full h-full object-contain" />
                   </div>
 
@@ -1856,7 +1856,7 @@ export const CartDrawer: React.FC = () => {
                   {/* Bill Upload (Optional advance) */}
                   <div className="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70 text-left space-y-1.5">
                     <div className="flex items-center gap-1 text-[11px] font-bold text-emerald-900">
-                      <Camera className="w-3.5 h-3.5 text-emerald-600" />
+                      <img src="/icons/clay/icon-camera-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                       <span>Tải ảnh biên lai cọc (nếu đã chuyển khoản)</span>
                     </div>
                     {billPreview ? (
@@ -1871,7 +1871,7 @@ export const CartDrawer: React.FC = () => {
                       </div>
                     ) : (
                       <label className="flex items-center justify-center gap-1.5 p-2 rounded-lg border border-dashed border-emerald-300 bg-white hover:bg-emerald-50 cursor-pointer text-[11px] font-semibold text-emerald-800 transition-colors">
-                        <Upload className="w-3.5 h-3.5 text-emerald-600" />
+                        <img src="/icons/clay/icon-upload-image-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                         <span>Chọn ảnh biên lai</span>
                         <input type="file" accept="image/*" onChange={handleBillFileChange} className="hidden" />
                       </label>
@@ -1898,14 +1898,14 @@ export const CartDrawer: React.FC = () => {
 
         {/* CỤM ĐÁY 3 HÀNG CHUẨN SHOPEE (VOUCHER, HOA XU, MUA HÀNG) */}
         {step === 'cart' && cart.length > 0 && (
-          <div className="pt-2.5 border-t border-slate-200 bg-white/95 -mx-4 -mb-4 sm:-mx-6 sm:-mb-6 px-4 sm:px-6 pb-3 space-y-2 shrink-0 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+          <div className="pt-2.5 border-t border-slate-200 dark:border-emerald-800/60 bg-white/95 dark:bg-[#0d1f1b]/95 dark:backdrop-blur-md -mx-4 -mb-4 sm:-mx-6 sm:-mb-6 px-4 sm:px-6 pb-3 space-y-2 shrink-0 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
             {/* HÀNG 1: VOUCHER TIỆM HOA BAR */}
             <div
               onClick={() => setIsVoucherModalOpen(true)}
               className="flex items-center justify-between py-2 px-3 rounded-xl bg-gradient-to-r from-amber-50/70 via-rose-50/50 to-orange-50/60 border border-amber-200/90 cursor-pointer hover:bg-amber-100/50 transition-colors"
             >
               <div className="flex items-center gap-1.5 min-w-0">
-                <Ticket className="w-4 h-4 text-rose-500 shrink-0" />
+                <img src="/icons/clay/icon-voucher-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span className="text-xs font-bold text-slate-800">Voucher Tiệm Hoa (Mã Giảm + Freeship)</span>
               </div>
 
@@ -1930,7 +1930,7 @@ export const CartDrawer: React.FC = () => {
             {/* HÀNG 2: HOA XU BAR WITH TOGGLE SWITCH */}
             <div className="flex items-center justify-between py-2 px-3 rounded-xl bg-amber-50/60 border border-amber-200/80">
               <div className="flex items-center gap-1.5 min-w-0">
-                <Coins className="w-4 h-4 text-amber-500 shrink-0" />
+                <img src="/icons/clay/icon-coin-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span className="text-xs text-slate-700 font-semibold flex items-center gap-1 flex-wrap">
                   <span>
                     Dùng {customer ? `${maxAllowedPoints.maxPoints.toLocaleString('vi-VN')} Hoa Xu` : isTestAdminAccount ? `${maxAllowedPoints.maxPoints.toLocaleString('vi-VN')} Hoa Xu (Admin Test)` : 'Hoa Xu'}
@@ -2088,7 +2088,7 @@ export const CartDrawer: React.FC = () => {
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  <Tag className="w-3.5 h-3.5 text-rose-500" />
+                  <img src="/icons/clay/icon-voucher-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                   <span>Voucher Hoa ({flowerPromos.length})</span>
                 </button>
                 <button
@@ -2152,7 +2152,7 @@ export const CartDrawer: React.FC = () => {
                             )}
                             {promo.hourlyDealStart && (
                               <span className="text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full flex items-center gap-1">
-                                <Flame className="w-3 h-3 text-amber-600 fill-amber-600" />
+                                <img src="/icons/clay/icon-fire-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                                 <span>Flash {promo.hourlyDealStart}-{promo.hourlyDealEnd}</span>
                               </span>
                             )}

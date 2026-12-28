@@ -2,17 +2,6 @@ import React, { useState } from 'react';
 import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/ProductCard';
 import { CategoryId } from '../types';
-import {
-  Sparkles,
-  Search,
-  Filter,
-  ArrowUpDown,
-  Flower2,
-  PhoneCall,
-  CheckCircle2,
-  ChevronRight,
-  Home
-} from 'lucide-react';
 
 export const CatalogPage: React.FC = () => {
   const {
@@ -81,7 +70,7 @@ export const CatalogPage: React.FC = () => {
             onClick={() => setCurrentView('store')}
             className="hover:underline flex items-center gap-1.5 text-slate-500 hover:text-emerald-700 transition-colors cursor-pointer"
           >
-            <Home className="w-3.5 h-3.5" />
+            <img src="/icons/icon-home-3d.png" alt="Trang chủ" className="w-4 h-4 object-contain" />
             <span>Trang chủ</span>
           </button>
           <span className="text-slate-300">/</span>
@@ -131,13 +120,14 @@ export const CatalogPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-1 pb-2.5 px-0.5">
           <button
             onClick={() => setSelectedCategory('all')}
-            className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+            className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
               selectedCategory === 'all'
                 ? 'bg-emerald-700 text-white shadow-md shadow-emerald-700/20'
                 : 'bg-white/80 text-slate-700 hover:bg-emerald-50 hover:text-emerald-900 border border-slate-200/60'
             }`}
           >
-            🌸 Tất Cả ({products.length})
+            <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
+            <span>Tất Cả ({products.length})</span>
           </button>
           {categories
             .filter((cat) => cat.id !== 'all' && products.some((p) => p.categoryId === cat.id))
@@ -163,7 +153,7 @@ export const CatalogPage: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-slate-200/60">
           {/* Search box */}
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <img src="/icons/2d-clean/icon-search-2d.webp" alt="" className="w-4 h-4 object-contain absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
@@ -263,7 +253,7 @@ export const CatalogPage: React.FC = () => {
           rel="noopener noreferrer"
           className="shrink-0 px-6 py-3 rounded-2xl bg-white text-emerald-900 font-extrabold text-xs shadow-lg hover:bg-emerald-50 transition-all flex items-center gap-2"
         >
-          <PhoneCall className="w-4 h-4 text-emerald-700" />
+          <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-4 h-4 object-contain" />
           <span>Tư Vấn Zalo 24/7 ({settings.hotline})</span>
         </a>
       </div>

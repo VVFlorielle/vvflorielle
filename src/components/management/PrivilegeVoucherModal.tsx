@@ -320,7 +320,7 @@ export const PrivilegeVoucherModal: React.FC<PrivilegeVoucherModalProps> = ({ is
                 type="submit"
                 className="btn-primary py-2 px-5 rounded-xl text-xs font-bold bg-purple-700 hover:bg-purple-800 flex items-center gap-1.5 shadow-md cursor-pointer"
               >
-                <Sparkles className="w-4 h-4" />
+                <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-4 h-4 object-contain" />
                 <span>Phát Hành Voucher Đặc Quyền</span>
               </button>
             </div>

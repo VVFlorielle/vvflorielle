@@ -2,24 +2,7 @@ import React, { useState } from 'react';
 import { CustomerUser, SavedAddress } from '../../types';
 import { maskPhone, maskEmail } from '../../utils/formatters';
 import { useStore } from '../../context/StoreContext';
-import {
-  User,
-  Award,
-  Phone,
-  Mail,
-  MapPin,
-  Calendar,
-  Sparkles,
-  CheckCircle2,
-  AlertCircle,
-  KeyRound,
-  ShieldCheck,
-  Edit2,
-  Cake,
-  Eye,
-  EyeOff,
-  Heart
-} from 'lucide-react';
+import { Eye, EyeOff, Heart } from 'lucide-react';
 
 interface CustomerHeroCardProps {
   customer: CustomerUser;
@@ -84,7 +67,7 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
                 </span>
                 {customer.isVerified ? (
                   <span className="text-[11px] font-bold text-emerald-700 bg-white/90 px-2 py-0.5 rounded-full flex items-center gap-1 border border-emerald-200 shadow-xs">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                    <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                     <span>Đã xác thực</span>
                   </span>
                 ) : (
@@ -93,7 +76,7 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
                     className="text-[11px] font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 px-2.5 py-0.5 rounded-full flex items-center gap-1 border border-amber-300 transition-colors cursor-pointer"
                     title="Xác thực OTP số điện thoại để mở khóa 100% quyền lợi tích điểm"
                   >
-                    <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
+                    <img src="/icons/clay/icon-alert-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                     <span>Xác thực OTP</span>
                   </button>
                 )}
@@ -102,7 +85,7 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
               {/* Contact and address metadata */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 mt-2.5 text-xs text-slate-600">
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <Phone className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                  <img src="/icons/2d-clean/icon-phone-2d.webp" alt="SĐT" className="w-3.5 h-3.5 object-contain shrink-0" />
                   <span className="truncate font-mono">{displayPhone}</span>
                   <button
                     type="button"
@@ -121,7 +104,7 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
                 </div>
 
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <Mail className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                  <img src="/icons/2d-clean/icon-mail-2d.webp" alt="Email" className="w-3.5 h-3.5 object-contain shrink-0" />
                   <span className="truncate">{displayEmail}</span>
                   <button
                     onClick={() => onOpenChangeIdentity('email')}
@@ -132,7 +115,7 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
                 </div>
 
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <MapPin className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                  <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="Địa chỉ" className="w-3.5 h-3.5 object-contain shrink-0" />
                   <span className="truncate">
                     {defaultSavedAddress
                       ? `${defaultSavedAddress.name}: ${defaultSavedAddress.recipientAddress}`
@@ -141,7 +124,7 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
                 </div>
 
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <Cake className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                  <img src="/icons/clay/icon-gift-3d.webp" alt="Sinh nhật" className="w-3.5 h-3.5 object-contain shrink-0" />
                   <span>
                     {customer.birthday ? `Sinh nhật: ${customer.birthday}` : 'Chưa cập nhật sinh nhật'}
                   </span>
@@ -156,7 +139,7 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
               onClick={onOpenEditProfile}
               className="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-700 hover:text-emerald-800 text-xs font-semibold border border-slate-200/80 shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <Edit2 className="w-3.5 h-3.5 text-emerald-600" />
+              <img src="/icons/2d-clean/icon-pencil-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
               <span>Chỉnh Sửa Hồ Sơ</span>
             </button>
 
@@ -164,7 +147,7 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
               onClick={onOpenAddressBook}
               className="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-700 hover:text-emerald-800 text-xs font-semibold border border-slate-200/80 shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <MapPin className="w-3.5 h-3.5 text-emerald-600" />
+              <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
               <span>Sổ Địa Chỉ ({customer.savedAddresses?.length || 0}/5)</span>
             </button>
 
@@ -172,7 +155,7 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
               onClick={onOpenChangePass}
               className="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-700 hover:text-emerald-800 text-xs font-semibold border border-slate-200/80 shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <KeyRound className="w-3.5 h-3.5 text-emerald-600" />
+              <img src="/icons/2d-clean/icon-key-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
               <span>Đổi Mật Khẩu</span>
             </button>
           </div>
@@ -184,7 +167,7 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
             <div className="grid grid-cols-2 gap-3 divide-x divide-slate-100">
               <div className="pr-2">
                 <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                  <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                   <span>Điểm Thưởng Tích Luỹ</span>
                 </div>
                 <div className="text-2xl sm:text-3xl font-black text-emerald-700 tracking-tight">
@@ -198,7 +181,7 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
 
               <div className="pl-3">
                 <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
-                  <Award className="w-3.5 h-3.5 text-emerald-600" />
+                  <img src="/icons/clay/icon-award-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                   <span>Tổng Chi Tiêu Hoa</span>
                 </div>
                 <div className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
@@ -227,7 +210,7 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
 
               <div className="pl-3">
                 <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
-                  <Award className="w-3.5 h-3.5 text-emerald-600" />
+                  <img src="/icons/clay/icon-award-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                   <span>Hồ Sơ Hội Viên</span>
                 </div>
                 <div className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">

@@ -94,7 +94,7 @@ const ProductThumbnail: React.FC<{
       {discountPercent && discountPercent > 0 ? (
         <div className="absolute top-2 right-2 z-10 pointer-events-none">
           <span className="bg-rose-500/95 backdrop-blur-xs text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-sm flex items-center gap-0.5">
-            <Sparkles className="w-2.5 h-2.5" />
+            <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3 h-3 object-contain" />
             <span>-{discountPercent}%</span>
           </span>
         </div>
@@ -345,7 +345,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
             }`}
             title="Xuất bảng giá và danh mục mẫu hoa ra file CSV Excel"
           >
-            <Download className="w-3.5 h-3.5 text-emerald-600" />
+            <img src="/icons/2d-clean/icon-download-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
             <span className="hidden sm:inline">Xuất Bảng Giá ({filteredProducts.length})</span>
             <span className="sm:hidden">CSV</span>
           </button>
@@ -383,7 +383,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
           <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/70">
             {/* Search Input */}
             <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+              <img src="/icons/2d-clean/icon-search-2d.webp" alt="" className="w-4 h-4 object-contain absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
@@ -461,7 +461,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
               </span>
               {discountedCount > 0 && (
                 <span className="inline-flex items-center gap-1 text-rose-600 font-bold bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200/70 text-[11px]">
-                  <Sparkles className="w-3 h-3" />
+                  <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                   {discountedCount} mẫu đang ưu đãi
                 </span>
               )}
@@ -643,7 +643,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200/80 hover:border-emerald-300 text-[11px] font-bold transition-all cursor-pointer"
                         title={`Chỉnh sửa thông tin & giá mẫu hoa "${product.name}"`}
                       >
-                        <Pencil className="w-3 h-3 text-emerald-600" />
+                        <img src="/icons/2d-clean/icon-pencil-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                         <span>Sửa</span>
                       </button>
 
@@ -654,7 +654,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                         className="inline-flex items-center gap-1 p-1 sm:px-2 sm:py-1 rounded-lg bg-slate-100 hover:bg-amber-50 text-slate-500 hover:text-amber-700 border border-slate-200/80 hover:border-amber-300 text-[11px] font-bold transition-all cursor-pointer"
                         title={`Chuyển mẫu hoa "${product.name}" vào Kho Bản Nháp & Đã Xóa`}
                       >
-                        <Trash2 className="w-3 h-3 text-amber-600" />
+                        <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                         <span className="hidden sm:inline">Xóa</span>
                       </button>
                     </div>
@@ -822,7 +822,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
           <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/70">
             {/* Search Input */}
             <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+              <img src="/icons/2d-clean/icon-search-2d.webp" alt="" className="w-4 h-4 object-contain absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={archiveSearchQuery}
@@ -854,7 +854,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
 
               {/* Filter by Time */}
               <div className="flex items-center gap-1 text-[11px] font-bold text-slate-500 ml-1">
-                <Clock className="w-3.5 h-3.5 text-slate-400" />
+                <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                 <span>Thời gian:</span>
               </div>
               <div className="flex items-center gap-1">
@@ -928,7 +928,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                   onClick={() => setIsBulkHardDeleteModalOpen(true)}
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow-xs transition-all cursor-pointer"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
+                  <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                   <span>Xóa Hẳn ({selectedArchiveIds.length})</span>
                 </button>
 
@@ -1046,7 +1046,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                             {/* Deleted Date & Drive status */}
                             <td className="py-2.5 px-3 space-y-1">
                               <div className="text-[11px] font-medium text-slate-600 flex items-center gap-1">
-                                <Calendar className="w-3 h-3 text-slate-400" />
+                                <img src="/icons/clay/icon-calendar-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                                 <span>{item.formattedDeletedAt}</span>
                               </div>
                               <div>
@@ -1085,7 +1085,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                                   className="inline-flex items-center gap-1 p-1 sm:px-2 sm:py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 text-[11px] font-bold transition-all cursor-pointer shadow-2xs"
                                   title="Xóa vĩnh viễn mẫu hoa này khỏi kho lưu trữ"
                                 >
-                                  <Trash2 className="w-3 h-3 text-rose-600" />
+                                  <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                                   <span className="hidden sm:inline">Xóa Hẳn</span>
                                 </button>
                               </div>
@@ -1220,7 +1220,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                             className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 text-[11px] font-bold transition-all cursor-pointer shadow-2xs"
                             title="Xóa vĩnh viễn mẫu hoa này khỏi kho lưu trữ"
                           >
-                            <Trash2 className="w-3 h-3 text-rose-600" />
+                            <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                             <span>Xóa</span>
                           </button>
                         </div>

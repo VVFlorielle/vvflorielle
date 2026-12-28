@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ShoppingCart } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
 export const FloatingCartWidget: React.FC = () => {

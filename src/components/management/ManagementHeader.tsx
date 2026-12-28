@@ -266,7 +266,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                 }`}
                 title="Tìm kiếm nhanh đơn hàng, khách hàng, mẫu hoa, cài đặt PIN/STK"
               >
-                <Search className="w-4 h-4" />
+                <img src="/icons/2d-clean/icon-search-2d.webp" alt="Tìm" className="w-4 h-4 object-contain" />
               </button>
             </div>
           </div>
@@ -304,7 +304,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                 }`}
                 title="Tìm kiếm nhanh quản trị (Command Palette)"
               >
-                <Search className="w-3.5 h-3.5" />
+                <img src="/icons/2d-clean/icon-search-2d.webp" alt="Tìm" className="w-3.5 h-3.5 object-contain" />
                 <span className="text-[11px]">Tìm nhanh</span>
               </button>
             </div>
@@ -451,7 +451,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
               <div className="absolute top-full left-0 mt-2.5 w-[calc(100vw-24px)] max-w-md p-3 rounded-2xl bg-white/95 backdrop-blur-2xl border border-white/95 shadow-[0_20px_50px_rgba(0,0,0,0.2),inset_0_1.5px_1px_rgba(255,255,255,1)] z-[70] animate-in fade-in slide-in-from-top-2 duration-200 select-none">
                 {/* Ô Nhập Tìm Kiếm Nổi */}
                 <div className="relative flex items-center mb-2.5">
-                  <Search className="w-4 h-4 text-emerald-600 absolute left-3 shrink-0" />
+                  <img src="/icons/2d-clean/icon-search-2d.webp" alt="" className="w-4 h-4 object-contain absolute left-3 shrink-0 pointer-events-none" />
                   <input
                     type="text"
                     autoFocus
@@ -492,7 +492,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                         onClick={() => handleSelectShortcut('orders')}
                         className="p-2 rounded-xl bg-amber-50/90 hover:bg-amber-100/90 border border-amber-200/80 text-left transition-all cursor-pointer flex items-center gap-2"
                       >
-                        <PackageCheck className="w-4 h-4 text-amber-700 shrink-0" />
+                        <img src="/icons/clay/icon-orders-3d.webp" alt="" className="w-5 h-5 object-contain shrink-0" />
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-amber-950 truncate">Đơn cọc chờ duyệt</p>
                           <p className="text-[10px] text-amber-700">{pendingDepositOrders} đơn cần cọc 50%</p>
@@ -504,7 +504,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                         onClick={() => handleSelectShortcut('promotions')}
                         className="p-2 rounded-xl bg-rose-50/90 hover:bg-rose-100/90 border border-rose-200/80 text-left transition-all cursor-pointer flex items-center gap-2"
                       >
-                        <Percent className="w-4 h-4 text-rose-700 shrink-0" />
+                        <img src="/icons/clay/icon-pricing-3d.webp" alt="" className="w-5 h-5 object-contain shrink-0" />
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-rose-950 truncate">Sự kiện giảm giá 8/3</p>
                           <p className="text-[10px] text-rose-700">Giảm giá % đồng loạt</p>
@@ -516,7 +516,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                         onClick={() => handleSelectShortcut('security')}
                         className="p-2 rounded-xl bg-emerald-50/90 hover:bg-emerald-100/90 border border-emerald-200/80 text-left transition-all cursor-pointer flex items-center gap-2"
                       >
-                        <KeyRound className="w-4 h-4 text-emerald-700 shrink-0" />
+                        <img src="/icons/2d-clean/icon-key-2d.webp" alt="" className="w-5 h-5 object-contain shrink-0" />
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-emerald-950 truncate">Đổi PIN &amp; STK</p>
                           <p className="text-[10px] text-emerald-700">Bảo mật cấp 2 &amp; VietQR</p>
@@ -528,7 +528,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                         onClick={() => handleSelectShortcut('revenue')}
                         className="p-2 rounded-xl bg-purple-50/90 hover:bg-purple-100/90 border border-purple-200/80 text-left transition-all cursor-pointer flex items-center gap-2"
                       >
-                        <Sparkles className="w-4 h-4 text-purple-700 shrink-0" />
+                        <img src="/icons/clay/icon-analytics-3d.webp" alt="" className="w-5 h-5 object-contain shrink-0" />
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-purple-950 truncate">Báo cáo doanh thu</p>
                           <p className="text-[10px] text-purple-700">Xem doanh số tiệm hoa</p>
@@ -652,7 +652,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                       matchingOrders.length === 0 &&
                       matchingProducts.length === 0 && (
                         <div className="py-6 text-center space-y-1">
-                          <Search className="w-6 h-6 text-slate-300 mx-auto" />
+                          <img src="/icons/2d-clean/icon-search-2d.webp" alt="" className="w-7 h-7 object-contain mx-auto opacity-60" />
                           <p className="text-xs font-medium text-slate-600">
                             Không tìm thấy kết quả nào cho "{searchQuery}"
                           </p>

@@ -90,12 +90,12 @@ export const VouchersModalContent: React.FC<PromoModalProps> = ({ onClose }) => 
       >
         {isSaved ? (
           <>
-            <ShoppingBag className="w-4 h-4" />
+            <img src="/icons/clay/icon-cart-3d.webp" alt="" className="w-4 h-4 object-contain" />
             <span>Sử dụng ngay • Mở giỏ hàng</span>
           </>
         ) : (
           <>
-            <Sparkles className="w-4 h-4" />
+            <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-4 h-4 object-contain" />
             <span>Lưu vào ví hội viên</span>
           </>
         )}
@@ -217,7 +217,7 @@ export const PromotionsModalContent: React.FC<PromoModalProps> = ({ onClose }) =
       {activeTab === 'DOUBLE_DAY' && (
         <div className="p-3 rounded-2xl bg-gradient-to-r from-orange-100/90 to-amber-100/90 border border-orange-200/90 flex items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-1.5 font-bold text-orange-950">
-            <Flame className="w-4 h-4 text-orange-600 fill-orange-600 animate-pulse" />
+            <img src="/icons/clay/icon-fire-3d.webp" alt="" className="w-4 h-4 object-contain animate-pulse" />
             <span>Giờ Vàng ({flashTimer.activeSlot}):</span>
           </div>
           <div className="flex items-center gap-1.5">
@@ -350,7 +350,7 @@ export const PromotionsModalContent: React.FC<PromoModalProps> = ({ onClose }) =
                       }`}
                       title="Lưu voucher vào ví hội viên"
                     >
-                      <Sparkles className="w-3.5 h-3.5" />
+                      <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                       <span>Lưu</span>
                     </button>
                   )}
@@ -363,7 +363,7 @@ export const PromotionsModalContent: React.FC<PromoModalProps> = ({ onClose }) =
                           : 'bg-gradient-to-r from-orange-500 to-rose-600'
                       }`}>
                         <span>+</span>
-                        {isShipping ? <Truck className="w-3.5 h-3.5" /> : <Ticket className="w-3.5 h-3.5" />}
+                        {isShipping ? <img src="/icons/clay/icon-truck-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" /> : <img src="/icons/clay/icon-voucher-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />}
                       </div>
                     </div>
                   )}

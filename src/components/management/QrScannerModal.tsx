@@ -370,7 +370,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
                   activeTab === 'scan' ? 'bg-white text-emerald-800 shadow-xs' : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
-                <Camera className="w-4 h-4" />
+                <img src="/icons/clay/icon-camera-3d.webp" alt="" className="w-4 h-4 object-contain" />
                 <span>Camera Quét Trực Tiếp</span>
               </button>
               <button
@@ -383,7 +383,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
                   activeTab === 'quick_list' ? 'bg-white text-emerald-800 shadow-xs' : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
-                <ShoppingBag className="w-4 h-4" />
+                <img src="/icons/clay/icon-cart-3d.webp" alt="" className="w-4 h-4 object-contain" />
                 <span>Đơn Cần Giao ({deliveryOrders.length})</span>
               </button>
             </div>
@@ -427,7 +427,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
                     </>
                   ) : (
                     <div className="p-6 text-center space-y-3">
-                      <Camera className="w-12 h-12 text-slate-400 mx-auto animate-pulse" />
+                      <img src="/icons/clay/icon-camera-3d.webp" alt="" className="w-12 h-12 object-contain mx-auto animate-pulse" />
                       <p className="text-xs text-slate-300">
                         {cameraError ? 'Camera chưa được kích hoạt' : 'Đang kết nối camera thiết bị...'}
                       </p>
@@ -455,7 +455,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
                 {/* Photo Upload & Manual Input Fallback */}
                 <div className="flex gap-2">
                   <label className="flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
-                    <Upload className="w-3.5 h-3.5 text-slate-600" />
+                    <img src="/icons/clay/icon-upload-image-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                     <span>Tải Ảnh Mã QR</span>
                     <input
                       type="file"
@@ -553,15 +553,15 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
 
                   <div className="space-y-1.5 text-slate-700">
                     <div className="flex items-center gap-2">
-                      <Phone className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                      <img src="/icons/clay/icon-phone-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                       <span><strong>{scannedOrder.recipientName}</strong> • {scannedOrder.recipientPhone}</span>
                     </div>
                     <div className="flex items-start gap-2">
-                      <MapPin className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                      <img src="/icons/2d-clean/icon-pin-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0 mt-0.5" />
                       <span className="line-clamp-2">{scannedOrder.recipientAddress}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <ShoppingBag className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                      <img src="/icons/clay/icon-cart-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                       <span className="truncate">{scannedOrder.items?.[0]?.productName || 'Bó hoa tươi nghệ thuật'}</span>
                     </div>
                   </div>
@@ -584,7 +584,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
                     )}
                     <div className="flex justify-between text-purple-700 font-bold pt-1">
                       <span className="flex items-center gap-1">
-                        <Sparkles className="w-3.5 h-3.5" />
+                        <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                         <span>Điểm thưởng tích lũy cho khách:</span>
                       </span>
                       <span>+{pointsEarned} Điểm</span>

@@ -67,7 +67,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
               : 'text-slate-500 hover:text-slate-800'
           }`}
         >
-          <Lock className="w-3.5 h-3.5" />
+          <img src="/icons/clay/icon-lock-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
           <span>Chính Sách Bảo Mật Thông Tin</span>
         </button>
       </div>
@@ -118,7 +118,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
 
               <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/60 space-y-1 text-xs">
                 <div className="font-bold text-amber-900 flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                  <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                   <span>Đang Cắm Hoa</span>
                 </div>
                 <p className="text-[11px] text-slate-600 leading-snug">
@@ -181,7 +181,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
                 4
               </div>
               <div className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                <img src="/icons/clay/icon-shield-3d.webp" alt="" className="w-4 h-4 object-contain" />
                 <h4>Cam Kết Đổi Trả &amp; Bảo Hành Hoa Trong 2 Giờ</h4>
               </div>
             </div>
@@ -238,7 +238,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
                 2
               </div>
               <div className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                <img src="/icons/clay/icon-shield-3d.webp" alt="" className="w-4 h-4 object-contain" />
                 <h4>Cam Kết Bảo Mật 100% - Tuyệt Đối Không Tiết Lộ Cho Bên Thứ Ba</h4>
               </div>
             </div>
@@ -285,7 +285,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
                     4
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Lock className="w-4 h-4 text-emerald-600" />
+                    <img src="/icons/clay/icon-lock-3d.webp" alt="" className="w-4 h-4 object-contain" />
                     <h4>Bảo Mật Giao Dịch Chuyển Khoản Ngân Hàng</h4>
                   </div>
                 </div>

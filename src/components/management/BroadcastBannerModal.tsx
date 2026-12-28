@@ -149,7 +149,7 @@ export const BroadcastBannerModal: React.FC<BroadcastBannerModalProps> = ({
               onClick={handleClear}
               className="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-rose-700 font-bold text-[11px] shrink-0 flex items-center gap-1 shadow-2xs transition-colors"
             >
-              <Trash2 className="w-3.5 h-3.5" />
+              <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
               <span>Gỡ Bỏ</span>
             </button>
           </div>

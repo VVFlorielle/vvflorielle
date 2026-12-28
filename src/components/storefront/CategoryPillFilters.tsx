@@ -1,5 +1,4 @@
 import React from 'react';
-import { Filter } from 'lucide-react';
 import { FlowerCategory, CategoryId } from '../../types';
 
 interface CategoryPillFiltersProps {
@@ -60,10 +59,11 @@ export const CategoryPillFilters: React.FC<CategoryPillFiltersProps> = ({
           className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
             selectedCategory === 'all'
               ? 'active-category-pill text-white shadow-md'
-              : 'bg-white/95 text-slate-700 border border-slate-200/90 hover:bg-slate-50 hover:text-slate-900 hover:border-slate-300 shadow-2xs'
+              : 'bg-white/95 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-white/15 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white shadow-2xs'
           }`}
         >
-          🌿 Tất Cả Mẫu Hoa
+          <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
+          <span>Tất Cả Mẫu Hoa</span>
         </button>
         {categories
           .filter((c) => c.id !== 'all')
@@ -86,8 +86,8 @@ export const CategoryPillFilters: React.FC<CategoryPillFiltersProps> = ({
       <div className="glass-panel p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs rounded-2xl border border-white/90 shadow-md">
         {/* Price Filters */}
         <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="text-slate-500 font-medium flex items-center gap-1 mr-1">
-            <Filter className="w-3.5 h-3.5 text-emerald-600" />
+          <span className="text-slate-500 dark:text-slate-300 font-medium flex items-center gap-1 mr-1">
+            <img src="/icons/2d-clean/icon-filter-2d.webp" alt="Lọc" className="w-3.5 h-3.5 object-contain shrink-0" />
             <span>Khoảng giá:</span>
           </span>
           <button

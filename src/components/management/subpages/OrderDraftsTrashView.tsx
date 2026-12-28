@@ -161,7 +161,7 @@ export const OrderDraftsTrashView: React.FC<OrderDraftsTrashViewProps> = ({
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Trash2 className="w-3.5 h-3.5" />
+            <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
             <span>Thùng Rác Đơn Hủy ({cancelledOrders.length})</span>
           </button>
         </div>
@@ -174,7 +174,7 @@ export const OrderDraftsTrashView: React.FC<OrderDraftsTrashViewProps> = ({
             placeholder="Tìm mã đơn, tên khách, SĐT, email..."
             className="glass-input w-full text-xs py-2 !pl-9 pr-3 rounded-xl font-mono"
           />
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
+          <img src="/icons/2d-clean/icon-search-2d.webp" alt="" className="w-4 h-4 object-contain absolute left-3 top-2.5 pointer-events-none" />
         </div>
       </div>
 
@@ -224,7 +224,7 @@ export const OrderDraftsTrashView: React.FC<OrderDraftsTrashViewProps> = ({
             onClick={() => setIsBulkDeleteOpen(true)}
             className="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
           >
-            <Trash2 className="w-3.5 h-3.5" />
+            <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
             <span>Xóa vĩnh viễn ({selectedIds.length})</span>
           </button>
         )}
@@ -298,7 +298,7 @@ export const OrderDraftsTrashView: React.FC<OrderDraftsTrashViewProps> = ({
                       </div>
                     ) : order.refundStatus !== 'PENDING_REFUND' ? (
                       <div className="inline-flex items-center gap-1 text-[11px] text-slate-500">
-                        <Clock className="w-3 h-3 text-slate-400" />
+                        <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-3 h-3 object-contain" />
                         <span>Tự động xóa khỏi thùng rác sau: Còn {retentionDaysLeft} ngày</span>
                       </div>
                     ) : (
@@ -354,7 +354,7 @@ export const OrderDraftsTrashView: React.FC<OrderDraftsTrashViewProps> = ({
                       onClick={() => setOrderToDelete(order)}
                       className="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs flex items-center gap-1 cursor-pointer"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                       <span>Xóa vĩnh viễn</span>
                     </button>
                   </div>

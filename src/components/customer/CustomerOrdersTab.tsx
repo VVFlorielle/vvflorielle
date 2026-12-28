@@ -301,11 +301,11 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
                           onClick={() => setSelectedQrOrder(order)}
                           className="py-1.5 px-3 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-xl text-xs flex items-center gap-1 cursor-pointer shadow-xs"
                         >
-                          <QrCode className="w-3.5 h-3.5" />
+                          <img src="/icons/clay/icon-qr-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                           <span>Mở Mã VietQR</span>
                         </button>
                         <label className="py-1.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl text-xs flex items-center gap-1 cursor-pointer shadow-xs">
-                          <Upload className="w-3.5 h-3.5" />
+                          <img src="/icons/clay/icon-upload-image-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                           <span>Tải Ảnh Bill TT 100%</span>
                           <input
                             type="file"
@@ -322,7 +322,7 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
                 {order.status === 'PENDING' && (
                   <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
                     <div className="flex items-center gap-1.5 font-bold">
-                      <Clock className="w-4 h-4 text-amber-600 shrink-0" />
+                      <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                       <span>Tiệm đang kiểm tra nguồn hoa &amp; lịch cắm (3-5 phút)</span>
                     </div>
                     <p className="text-[11px] text-amber-800">
@@ -336,7 +336,7 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
                     <div className="flex items-center justify-between flex-wrap gap-2">
                       <div>
                         <div className="font-bold text-blue-900 flex items-center gap-1.5">
-                          <CreditCard className="w-4 h-4 text-blue-600" />
+                          <img src="/icons/clay/icon-pricing-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                           <span>Tiệm đã duyệt nhận đơn! Mời bạn chuyển cọc 50%</span>
                         </div>
                         <p className="text-[11px] text-blue-800 mt-0.5">
@@ -349,11 +349,11 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
                           onClick={() => setSelectedQrOrder(order)}
                           className="py-1.5 px-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl text-xs flex items-center gap-1 cursor-pointer shadow-xs"
                         >
-                          <QrCode className="w-3.5 h-3.5" />
+                          <img src="/icons/clay/icon-qr-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                           <span>Mở Mã VietQR Cọc</span>
                         </button>
                         <label className="py-1.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl text-xs flex items-center gap-1 cursor-pointer shadow-xs">
-                          <Upload className="w-3.5 h-3.5" />
+                          <img src="/icons/clay/icon-upload-image-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                           <span>{order.paymentBillImage ? 'Gửi lại Bill' : 'Tải Ảnh Bill Cọc'}</span>
                           <input
                             type="file"
@@ -377,7 +377,7 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
 
                     {order.paymentBillImage && order.depositStatus !== 'REJECTED' && (
                       <div className="flex items-center gap-2 p-2 rounded-xl bg-emerald-100/70 text-emerald-800 text-[11px]">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                         <span>Đã gửi ảnh biên lai cọc • Đang chờ tiệm kiểm tra tài khoản</span>
                       </div>
                     )}
@@ -404,7 +404,7 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
                 {order.status === 'COMPLETED' && (
                   <div className="p-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs text-emerald-900">
                     <div className="flex items-center gap-1.5 font-bold">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                      <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                       <span>Giao hoa thành công!</span>
                     </div>
                     {order.pointsAwarded && order.pointsAwarded > 0 ? (
@@ -417,7 +417,7 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
 
                 {order.isBillArchived && (
                   <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-500">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                     <span>Biên lai cọc VietQR đã được kế toán đối soát &amp; lưu trữ kho đám mây an toàn</span>
                   </div>
                 )}
@@ -453,13 +453,13 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
                 {/* Delivery & Recipient Meta */}
                 <div className="p-3 rounded-2xl bg-slate-50/90 text-xs text-slate-600 space-y-1">
                   <div className="flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                     <span>
                       Người nhận: <strong>{order.recipientName}</strong> ({order.recipientPhone}) • {order.recipientAddress}
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                    <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                     <span>Thời gian: {order.deliveryDate} ({order.deliveryTimeSlot})</span>
                   </div>
                   {order.cardMessage && (
@@ -523,7 +523,7 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs font-bold border border-emerald-200 transition-colors cursor-pointer shadow-2xs"
                       title="Bấm để hiển thị mã QR xuất trình cho Shipper nhận hoa và tích điểm"
                     >
-                      <QrCode className="w-3.5 h-3.5 text-emerald-700" />
+                      <img src="/icons/clay/icon-qr-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                       <span>Mã QR Nhận Hoa</span>
                     </button>
 
@@ -581,7 +581,7 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
                   onClick={clearCancelledHistory}
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 text-[11px] font-bold transition-colors cursor-pointer"
                 >
-                  <Trash2 className="w-3 h-3" />
+                  <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3 h-3 object-contain" />
                   <span>Xóa tất cả lịch sử</span>
                 </button>
               </div>
@@ -627,7 +627,7 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
                       onClick={() => removeCancelledHistoryItem(hist.id)}
                       className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-rose-600 cursor-pointer"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                       <span>Xóa dòng này</span>
                     </button>
 

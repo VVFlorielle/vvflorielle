@@ -185,7 +185,7 @@ export const AboutPage: React.FC = () => {
       <div className="rounded-[32px] p-6 sm:p-8 bg-gradient-to-br from-emerald-50/90 via-white/95 to-teal-50/90 border border-emerald-200/90 shadow-xl backdrop-blur-xl relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-6">
         <div className="space-y-2 max-w-lg text-center lg:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100/90 text-emerald-900 text-xs font-bold border border-emerald-300/80 shadow-2xs">
-            <MapPin className="w-3.5 h-3.5 text-emerald-700" />
+            <img src="/icons/2d-clean/icon-pin-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
             <span>Thông Tin &amp; Khu Vực Hà Nội</span>
           </div>
           <h3 className="text-xl sm:text-3xl font-black tracking-tight text-emerald-950 font-serif">

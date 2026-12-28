@@ -217,7 +217,7 @@ export const SecurityModal: React.FC<SecurityModalProps> = ({
 
             <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
               <h4 className="font-bold text-slate-700 flex items-center gap-1.5">
-                <KeyRound className="w-3.5 h-3.5 text-purple-600" />
+                <img src="/icons/2d-clean/icon-key-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                 <span>Thiết lập thông tin bảo mật mới</span>
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -248,7 +248,7 @@ export const SecurityModal: React.FC<SecurityModalProps> = ({
             {onSaveEmailConfig && (
               <div className="p-3 rounded-2xl bg-sky-50 border border-sky-100 space-y-2">
                 <h4 className="font-bold text-sky-800 flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-sky-600" />
+                  <img src="/icons/clay/icon-mail-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                   <span>Gmail nhận mã OTP khôi phục</span>
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -359,7 +359,7 @@ export const ShippingConfigModal: React.FC<ShippingConfigModalProps> = ({
             <div className="space-y-4">
               <div className="p-3.5 sm:p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 space-y-3">
                 <h4 className="font-bold text-emerald-900 flex items-center gap-1.5 text-xs sm:text-sm">
-                  <Sparkles className="w-4 h-4 text-emerald-600" />
+                  <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-4 h-4 object-contain" />
                   <span>Chính sách Freeship &amp; Bán kính giao</span>
                 </h4>
                 <div className="space-y-3">
@@ -628,7 +628,7 @@ export const QuickVoucherModal: React.FC<QuickVoucherModalProps> = ({
               type="submit"
               className="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold shadow-md flex items-center gap-1.5 cursor-pointer"
             >
-              <Gift className="w-3.5 h-3.5" />
+              <img src="/icons/clay/icon-gift-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
               <span>Phát Hành Mã</span>
             </button>
           </div>
@@ -892,7 +892,7 @@ export const BillPreviewModal: React.FC<BillPreviewModalProps> = ({
                     />
                   ) : (
                     <div className="py-12 text-slate-400 space-y-1.5">
-                      <Camera className="w-10 h-10 mx-auto text-slate-300" />
+                      <img src="/icons/clay/icon-camera-3d.webp" alt="" className="w-10 h-10 object-contain mx-auto" />
                       <p className="font-semibold text-xs">Khách hàng chưa tải ảnh biên lai lên</p>
                       <p className="text-[10px] text-slate-400">Có thể duyệt đơn trực tiếp nếu đã nhận được tiền nổi ở tài khoản</p>
                     </div>
@@ -906,12 +906,12 @@ export const BillPreviewModal: React.FC<BillPreviewModalProps> = ({
                   <div className="flex items-center justify-between gap-2 pb-2 border-b border-purple-100">
                     <div className="flex items-center gap-1.5">
                       <div className="w-6 h-6 rounded-lg bg-purple-600 text-white flex items-center justify-center shadow-xs">
-                        <Bot className="w-3.5 h-3.5" />
+                        <img src="/icons/clay/icon-bot-ai-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                       </div>
                       <div>
                         <h4 className="font-bold text-xs text-purple-950 flex items-center gap-1">
                           <span>Trợ Lý Google Gemini AI Thẩm Định</span>
-                          <Sparkles className="w-3 h-3 text-purple-600" />
+                          <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                         </h4>
                         <span className="text-[10px] text-purple-700/80">
                           {order.aiBillAnalysis?.modelUsed ? `Mô hình: ${order.aiBillAnalysis.modelUsed}` : 'Gemini Multimodal Vision'}
@@ -1149,7 +1149,7 @@ export const BillPreviewModal: React.FC<BillPreviewModalProps> = ({
               href={`tel:${order.senderPhone}`}
               className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold flex items-center gap-1.5 transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-emerald-600" />
+              <img src="/icons/clay/icon-phone-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
               <span>Gọi Khách Đặt</span>
             </a>
             <div className="flex gap-2">
@@ -2165,7 +2165,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
 
                 {discountPercent > 0 && (
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-500 text-white text-[11px] font-extrabold shadow-sm">
-                    <Sparkles className="w-3 h-3" />
+                    <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                     Đang Giảm {discountPercent}%
                   </span>
                 )}
@@ -2279,7 +2279,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                       imageMode === 'file' ? 'bg-white text-emerald-800 shadow-xs' : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    <Upload className="w-3 h-3" />
+                    <img src="/icons/clay/icon-upload-image-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                     <span>Tải file ảnh</span>
                   </button>
                   <button
@@ -2310,7 +2310,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                     className="border-2 border-dashed border-emerald-300 hover:border-emerald-500 rounded-2xl p-4 bg-emerald-50/50 hover:bg-emerald-50 transition-all flex flex-col items-center justify-center text-center cursor-pointer group"
                   >
                     <div className="w-10 h-10 rounded-full bg-white shadow-xs flex items-center justify-center text-emerald-600 group-hover:scale-110 transition-transform mb-1.5">
-                      <Upload className="w-5 h-5" />
+                      <img src="/icons/clay/icon-upload-image-3d.webp" alt="" className="w-5 h-5 object-contain" />
                     </div>
                     <p className="font-bold text-xs text-emerald-950">Nhấp để chọn file ảnh từ máy tính / điện thoại</p>
                     <p className="text-[10px] text-slate-500 mt-0.5">Hỗ trợ JPG, PNG, WEBP (Tối đa 10MB) • Tự động nén WebP siêu nhẹ</p>
@@ -2692,7 +2692,7 @@ export const BulkDiscountModal: React.FC<BulkDiscountModalProps> = ({
           {/* Quick Event Presets */}
           <div className="space-y-1.5">
             <label className="font-bold text-slate-700 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+              <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
               <span>Dịp Lễ &amp; Sự Kiện Phổ Biến</span>
             </label>
             <div className="flex items-center gap-1.5 flex-wrap">
@@ -2825,7 +2825,7 @@ export const BulkDiscountModal: React.FC<BulkDiscountModalProps> = ({
               onClick={handleApply}
               className="btn-primary text-[11px] sm:text-xs py-1.5 px-3 sm:py-2 sm:px-4 rounded-xl cursor-pointer shadow-md flex items-center gap-1.5 bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 text-white font-bold"
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
               <span>Áp Dụng Sự Kiện Giảm Giá</span>
             </button>
           </div>
@@ -3045,7 +3045,7 @@ export const AdjustPointsModal: React.FC<AdjustPointsModalProps> = ({ customer, 
         <div className="glass-modal-header border-b border-slate-100 px-5 sm:px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
-              <Award className="w-5 h-5" />
+              <img src="/icons/clay/icon-medal-3d.webp" alt="" className="w-5 h-5 object-contain" />
             </div>
             <div>
               <h3 className="font-bold text-base text-slate-900">Cộng Điểm Thưởng / Sự Kiện</h3>
@@ -3064,7 +3064,7 @@ export const AdjustPointsModal: React.FC<AdjustPointsModalProps> = ({ customer, 
           {/* Quick Event Presets */}
           <div className="space-y-1.5">
             <label className="font-bold text-slate-700 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
               <span>Chọn nhanh theo Dịp &amp; Sự Kiện</span>
             </label>
             <div className="grid grid-cols-2 gap-2">

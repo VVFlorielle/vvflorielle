@@ -60,7 +60,7 @@ export const AdminLockScreenModal: React.FC = () => {
                 onChange={(e) => setPinInput(e.target.value)}
                 className="glass-input w-full text-center font-mono tracking-widest text-base py-3 pl-10 pr-12 rounded-2xl border-2 border-emerald-300 focus:border-purple-600 focus:ring-4 focus:ring-purple-100 transition-all shadow-inner"
               />
-              <KeyRound className="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" />
+              <img src="/icons/2d-clean/icon-key-2d.webp" alt="" className="w-5 h-5 object-contain absolute left-3.5 top-3.5 pointer-events-none" />
               <button
                 type="button"
                 onClick={() => setShowPin(!showPin)}

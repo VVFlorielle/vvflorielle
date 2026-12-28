@@ -46,10 +46,27 @@
     <!-- Favicon & Icons -->
     <link rel="icon" type="image/webp" href="/logo-vvflorielle-square.webp" />
 
+    <!-- Initial Theme Mode Guard (Default: Light; supports Light / Dark / Auto) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('vvf_theme_mode_v1');
+          var mode = (saved === 'dark' || saved === 'auto' || saved === 'light') ? saved : 'light';
+          var isDark = mode === 'dark' || (mode === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          if (isDark) root.classList.add('dark');
+          root.setAttribute('data-theme-mode', mode);
+          root.setAttribute('data-resolved-theme', isDark ? 'dark' : 'light');
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Google Fonts & Tailwind CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           container: {
             center: true,

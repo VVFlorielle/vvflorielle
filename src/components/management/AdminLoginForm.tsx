@@ -276,7 +276,7 @@ export const AdminLoginForm: React.FC = () => {
                   onChange={(e) => setLoginUsername(e.target.value)}
                   className="glass-input w-full text-xs py-2.5 pl-9 rounded-xl disabled:bg-slate-100 disabled:opacity-60"
                 />
-                <ShieldCheck className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                <img src="/icons/clay/icon-shield-3d.webp" alt="" className="w-4 h-4 object-contain absolute left-3 top-2.5 pointer-events-none" />
               </div>
             </div>
 
@@ -292,7 +292,7 @@ export const AdminLoginForm: React.FC = () => {
                   onChange={(e) => setLoginPassword(e.target.value)}
                   className="glass-input w-full text-xs py-2.5 pl-9 rounded-xl disabled:bg-slate-100 disabled:opacity-60"
                 />
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                <img src="/icons/clay/icon-lock-3d.webp" alt="" className="w-4 h-4 object-contain absolute left-3 top-2.5 pointer-events-none" />
               </div>
             </div>
 
@@ -309,7 +309,7 @@ export const AdminLoginForm: React.FC = () => {
                   onChange={(e) => setLoginPin(e.target.value)}
                   className="glass-input w-full text-center text-sm font-mono tracking-widest py-2.5 rounded-xl disabled:bg-slate-100 disabled:opacity-60"
                 />
-                <KeyRound className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                <img src="/icons/2d-clean/icon-key-2d.webp" alt="" className="w-4 h-4 object-contain absolute left-3 top-2.5 pointer-events-none" />
               </div>
             </div>
 
@@ -331,7 +331,7 @@ export const AdminLoginForm: React.FC = () => {
                 disabled={bruteForce.isLocked}
                 className="w-full btn-primary text-xs py-3 bg-purple-700 hover:bg-purple-800 disabled:bg-slate-400 disabled:cursor-not-allowed rounded-xl shadow-md shadow-purple-600/20 cursor-pointer flex items-center justify-center gap-1.5 font-bold"
               >
-                <ShieldCheck className="w-4 h-4" />
+                <img src="/icons/clay/icon-shield-3d.webp" alt="" className="w-4 h-4 object-contain" />
                 <span>Xác Thực &amp; Mở Khóa Quản Trị</span>
               </button>
             </div>
@@ -342,7 +342,7 @@ export const AdminLoginForm: React.FC = () => {
                 onClick={() => setLoginMode('forgot')}
                 className="text-xs text-purple-700 hover:text-purple-900 font-semibold inline-flex items-center gap-1 cursor-pointer"
               >
-                <Mail className="w-3.5 h-3.5" />
+                <img src="/icons/2d-clean/icon-mail-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                 <span>Quên Mã PIN? (OTP Gmail)</span>
               </button>
             </div>

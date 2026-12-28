@@ -25,11 +25,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
   const mapsHref = `https://maps.google.com/?q=${encodeURIComponent(addressDisplay)}`;
 
   return (
-    <footer className="mt-4 pb-24 md:pb-10 text-slate-600 select-none">
-      <div className="w-full max-w-7xl mx-auto px-2 sm:px-6">
-        <div className="rounded-[22px] sm:rounded-[36px] glass-nav-luminous p-2.5 sm:p-6 md:p-8 space-y-3 sm:space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.06),inset_0_1.5px_1px_rgba(255,255,255,1)] border border-white/80">
-          {/* 1. TOP 4 COMMITMENT FEATURE CARDS (2x2 Mobile/Tablet, 4x1 Desktop) */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3.5 md:gap-4">
+    <footer className="mt-4 pb-24 md:pb-10 text-slate-600 dark:text-slate-300 select-none">
+      <div className="w-full max-w-7xl mx-auto px-2 sm:px-6 space-y-3 sm:space-y-5">
+        {/* 1. TOP 4 COMMITMENT FEATURE CARDS — Độc lập phía trên khung Footer (2x2 Mobile/Tablet, 4x1 Desktop) */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3.5 md:gap-4">
             {/* Card 1: Khu Vực / Giao Hỏa Tốc */}
             <div
               onClick={() => onOpenPopup && onOpenPopup('locations')}
@@ -128,7 +127,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
             )}
           </div>
 
-          {/* 2. MAIN UNIFIED FOOTER GRID */}
+        {/* 2. MAIN UNIFIED FOOTER PANEL */}
+        <div className="rounded-[22px] sm:rounded-[36px] glass-nav-luminous p-2.5 sm:p-6 md:p-8 space-y-3 sm:space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.06),inset_0_1.5px_1px_rgba(255,255,255,1)] border border-white/80 dark:border-white/15">
           {(() => {
             const logoContent = (
               <>
@@ -409,7 +409,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-600 text-white text-[9px] font-bold shadow-xs hover:bg-sky-700 transition-colors"
                 >
-                  <ShieldCheck className="w-3 h-3" />
+                  <img src="/icons/clay/icon-shield-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                   <span>Đã Thông Báo BCT</span>
                 </a>
               )}

@@ -338,12 +338,12 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
           {/* Quick Date Presets (2x3 grid trên mobile, flex trên desktop) */}
           <div className="w-full sm:w-auto">
             <div className="text-slate-500 font-semibold flex items-center gap-1 mb-1.5 sm:hidden text-xs">
-              <Calendar className="w-3.5 h-3.5" />
+              <img src="/icons/clay/icon-calendar-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
               <span>Thời gian:</span>
             </div>
             <div className="grid grid-cols-3 sm:flex items-center gap-1.5 text-xs">
               <span className="hidden sm:flex text-slate-500 font-semibold items-center gap-1 mr-1">
-                <Calendar className="w-3.5 h-3.5" />
+                <img src="/icons/clay/icon-calendar-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                 <span>Thời gian:</span>
               </span>
               {[
@@ -399,7 +399,7 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
               onClick={handleExportCSV}
               className="btn-primary text-xs py-1.5 sm:py-2 px-3.5 sm:px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow-md flex items-center gap-1.5 cursor-pointer shrink-0"
             >
-              <Download className="w-4 h-4" />
+              <img src="/icons/2d-clean/icon-download-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
               <span>Xuất Báo Cáo CSV</span>
             </button>
           </div>
@@ -439,7 +439,7 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="glass-input w-full text-xs py-2 !pl-10 !pr-4 rounded-xl"
               />
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <img src="/icons/2d-clean/icon-search-2d.webp" alt="" className="w-4 h-4 object-contain absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           </div>
         </div>
@@ -473,7 +473,7 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
         <div className="p-4 rounded-2xl bg-rose-50/80 border border-rose-200 shadow-2xs">
           <div className="flex items-center justify-between text-xs font-bold text-rose-900">
             <span>Giảm Voucher</span>
-            <Gift className="w-4 h-4 text-rose-600" />
+            <img src="/icons/clay/icon-gift-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
           </div>
           <div className="text-xl font-black text-rose-700 mt-1 font-mono truncate">
             {totals.voucherDiscount > 0 ? `-${formatPrice(totals.voucherDiscount)}` : formatPrice(0)}
@@ -485,7 +485,7 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
         <div className="p-4 rounded-2xl bg-emerald-50/90 border border-emerald-300 shadow-sm ring-1 ring-emerald-300/50">
           <div className="flex items-center justify-between text-xs font-bold text-emerald-900">
             <span>Thực Thu (Net)</span>
-            <TrendingUp className="w-4 h-4 text-emerald-700" />
+            <img src="/icons/clay/icon-analytics-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
           </div>
           <div className="text-2xl font-black text-emerald-800 mt-1 font-mono truncate">
             {formatPrice(totals.netRevenue)}
@@ -497,7 +497,7 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
         <div className="p-4 rounded-2xl bg-cyan-50/80 border border-cyan-200 shadow-2xs">
           <div className="flex items-center justify-between text-xs font-bold text-cyan-900">
             <span>Cọc VietQR</span>
-            <QrCode className="w-4 h-4 text-cyan-700" />
+            <img src="/icons/clay/icon-qr-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
           </div>
           <div className="text-xl font-black text-cyan-900 mt-1 font-mono truncate">
             {formatPrice(totals.qrDepositTotal)}
@@ -686,7 +686,7 @@ export const RevenueSubpage: React.FC<RevenueSubpageProps> = ({
       {dailyStats.length > 0 && (
         <div className="space-y-3 pt-2">
           <h3 className="font-bold text-base text-slate-800 flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-emerald-700" />
+            <img src="/icons/clay/icon-calendar-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
             <span>Tổng Hợp Doanh Thu Theo Từng Ngày</span>
           </h3>
 

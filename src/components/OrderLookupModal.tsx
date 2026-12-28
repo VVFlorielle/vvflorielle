@@ -356,7 +356,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
         {/* Search Form */}
         <form onSubmit={handleSubmit} className="space-y-2">
           <div className="relative flex items-center">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
+            <img src="/icons/2d-clean/icon-search-2d.webp" alt="" className="w-4 h-4 object-contain absolute left-3.5 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
@@ -381,7 +381,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
                 onClick={startCamera}
                 className="flex items-center gap-1.5 text-orange-600 hover:text-orange-700 font-bold transition-colors cursor-pointer"
               >
-                <Camera className="w-3.5 h-3.5" />
+                <img src="/icons/2d-clean/icon-camera-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                 <span>Bật Camera Quét Mã QR</span>
               </button>
             ) : (
@@ -493,7 +493,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
               {searchedOrder.isUnpaidFullDraft && searchedOrder.draftExpiresAtMs && (
                 <div className="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-900 flex items-center justify-between gap-2 flex-wrap">
                   <span className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-amber-600 animate-pulse" />
+                    <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-3.5 h-3.5 object-contain animate-pulse" />
                     <span>
                       Đơn nháp chờ TT 100% — Tự hủy sau:{' '}
                       <span className="font-mono text-rose-700">{formatCountdownClock(searchedOrder.draftExpiresAtMs - nowMs)}</span>
@@ -560,7 +560,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 pt-1">
                 <div className="p-2.5 rounded-xl bg-white/80 border border-slate-200/80 space-y-1">
                   <div className="flex items-center gap-1.5 text-emerald-800 font-bold text-[11px]">
-                    <MapPin className="w-3.5 h-3.5 text-emerald-600" />
+                    <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                     <span>Người Nhận:</span>
                   </div>
                   <p className="font-bold text-slate-900">{searchedOrder.recipientName} • {searchedOrder.recipientPhone}</p>
@@ -569,7 +569,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
 
                 <div className="p-2.5 rounded-xl bg-white/80 border border-slate-200/80 space-y-1">
                   <div className="flex items-center gap-1.5 text-emerald-800 font-bold text-[11px]">
-                    <Clock className="w-3.5 h-3.5 text-emerald-600" />
+                    <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                     <span>Lịch Giao Dự Kiến:</span>
                   </div>
                   <p className="font-bold text-slate-900">{searchedOrder.deliveryTimeSlot || 'Giao hỏa tốc 45 phút'}</p>
@@ -764,7 +764,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
                 href="tel:0973973161"
                 className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center gap-1 text-[11px] shadow-xs cursor-pointer"
               >
-                <Phone className="w-3 h-3" />
+                <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                 <span>Hotline: 0973.973.161</span>
               </a>
             </div>

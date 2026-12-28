@@ -383,7 +383,7 @@ export const AuthModal: React.FC = () => {
                     : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
-                <User className="w-3.5 h-3.5" />
+                <img src="/icons/clay/icon-user-bright-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                 <span>Đăng Nhập</span>
               </button>
               <button
@@ -443,7 +443,7 @@ export const AuthModal: React.FC = () => {
                     onChange={(e) => setLoginIdentifier(e.target.value)}
                     className="glass-input w-full text-xs py-2.5 !pl-10 rounded-xl"
                   />
-                  <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
+                  <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-4 h-4 object-contain absolute left-3 top-2.5 pointer-events-none" />
                 </div>
               </div>
 
@@ -466,7 +466,7 @@ export const AuthModal: React.FC = () => {
                     onChange={(e) => setLoginPassword(e.target.value)}
                     className="glass-input w-full text-xs py-2.5 !pl-10 !pr-10 rounded-xl"
                   />
-                  <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
+                  <img src="/icons/clay/icon-lock-3d.webp" alt="" className="w-4 h-4 object-contain absolute left-3 top-2.5 pointer-events-none" />
                   <button
                     type="button"
                     onClick={() => setShowLoginPassword(!showLoginPassword)}
@@ -511,7 +511,7 @@ export const AuthModal: React.FC = () => {
               </div>
               <h3 className="font-bold text-base text-slate-900">Đăng Ký Thành Viên V&V</h3>
               <div className="mt-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                 <span>
                   {featureFlags.canUseVouchers
                     ? 'Tặng 10 điểm khởi đầu & Voucher FREESHIP30K'
@@ -717,7 +717,7 @@ export const AuthModal: React.FC = () => {
 
               {isForgotOtpSent && (
                 <div className="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-800 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                   <span>Mã OTP đã được gửi tới hộp thư/SMS của bạn. Vui lòng kiểm tra để nhập mã.</span>
                 </div>
               )}
@@ -848,7 +848,7 @@ export const AuthModal: React.FC = () => {
                     <span>Nhập lại PIN</span>
                   </button>
                   <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                    <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-3 h-3 object-contain shrink-0" />
                     <span>PIN Hợp Lệ</span>
                   </span>
                 </div>
@@ -883,7 +883,7 @@ export const AuthModal: React.FC = () => {
                         }}
                         className="glass-input w-full text-xs py-2.5 !pl-10 rounded-xl font-mono"
                       />
-                      <User className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
+                      <img src="/icons/clay/icon-user-bright-3d.webp" alt="" className="w-4 h-4 object-contain absolute left-3 top-2.5 pointer-events-none" />
                     </div>
                   </div>
 
@@ -910,7 +910,7 @@ export const AuthModal: React.FC = () => {
                         }}
                         className="glass-input w-full text-xs py-2.5 !pl-10 !pr-10 rounded-xl font-mono"
                       />
-                      <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
+                      <img src="/icons/clay/icon-lock-3d.webp" alt="" className="w-4 h-4 object-contain absolute left-3 top-2.5 pointer-events-none" />
                       <button
                         type="button"
                         onClick={() => {

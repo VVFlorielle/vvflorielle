@@ -71,7 +71,7 @@ export const WeddingEventModal: React.FC<WeddingEventModalProps> = ({ onClose })
         {/* Section 2: Hoa Chúc Mừng & Khai Trương */}
         <div className="p-4 rounded-2xl bg-gradient-to-b from-sky-50/70 to-blue-50/40 border border-sky-200/80 shadow-xs space-y-3">
           <div className="flex items-center gap-2 pb-2 border-b border-sky-200/60">
-            <Sparkles className="w-4 h-4 text-sky-600" />
+            <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-4 h-4 object-contain" />
             <h4 className="font-extrabold text-xs sm:text-sm text-sky-950 uppercase tracking-wide">
               2. Hoa Khai Trương &amp; Sự Kiện Chúc Mừng
             </h4>

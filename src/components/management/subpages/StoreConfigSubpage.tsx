@@ -262,7 +262,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                     className="text-[10px] text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1 hover:underline"
                     title="Xuất file sitemap.xml chứa 100% sản phẩm và danh mục mới nhất để nộp Google Search Console"
                   >
-                    <Download className="w-2.5 h-2.5" />
+                    <img src="/icons/2d-clean/icon-download-2d.webp" alt="" className="w-3 h-3 object-contain" />
                     <span>Xuất Sitemap.xml</span>
                   </button>
                 </div>
@@ -456,7 +456,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                     </div>
                     {editSettings.geminiApiKey ? (
                       <span className="text-[10px] text-purple-700 font-semibold mt-1 flex items-center gap-1">
-                        <Sparkles className="w-3 h-3 text-purple-600 shrink-0" />
+                        <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                         <span>Đã kết nối Google Gemini AI: Tự động đọc biên lai OCR &amp; duyệt cọc ngay lập tức khi khách tải ảnh lên.</span>
                       </span>
                     ) : (
@@ -655,7 +655,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
 
                 <div>
                   <label className="text-[11px] font-bold text-amber-950 flex items-center gap-1 mb-1">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                    <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                     <span>Hệ số nhân điểm sự kiện (Multiplier)</span>
                   </label>
                   <div className="flex gap-2">
@@ -786,7 +786,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-purple-50 text-slate-700 hover:text-purple-700 border border-slate-200/80 hover:border-purple-300 text-[11px] font-bold transition-all cursor-pointer"
                       title={`Chỉnh sửa nội dung kênh "${channel.title || channel.label}"`}
                     >
-                      <Pencil className="w-3 h-3 text-purple-600" />
+                      <img src="/icons/2d-clean/icon-pencil-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                       <span>Sửa</span>
                     </button>
                   )}
@@ -797,7 +797,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                     className="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
                     title="Xóa kênh"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                   </button>
                 </div>
               </div>

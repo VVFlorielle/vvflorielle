@@ -174,7 +174,7 @@ export const ProductDetailModal: React.FC = () => {
 
             <div className="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/60 space-y-2 text-xs text-slate-600">
               <div className="flex items-center gap-2">
-                <Truck className="w-4 h-4 text-emerald-600 shrink-0" />
+                <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span>
                   {featureFlags.canUseCart
                     ? 'Giao hỏa tốc chỉ từ 15 phút nội thành & 60 phút ngoại thành Hà Nội'
@@ -182,7 +182,7 @@ export const ProductDetailModal: React.FC = () => {
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <Camera className="w-4 h-4 text-emerald-600 shrink-0" />
+                <img src="/icons/2d-clean/icon-camera-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span>
                   {featureFlags.canUseCart
                     ? 'Chụp hình mẫu hoa thật gửi Zalo trước khi giao'
@@ -190,7 +190,7 @@ export const ProductDetailModal: React.FC = () => {
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <HeartHandshake className="w-4 h-4 text-emerald-600 shrink-0" />
+                <img src="/icons/clay/icon-award-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span>Tặng kèm thiệp viết tay &amp; ruy băng lụa cao cấp</span>
               </div>
             </div>
@@ -202,7 +202,7 @@ export const ProductDetailModal: React.FC = () => {
               {/* Rating */}
               <div className="flex items-center gap-1.5 text-xs text-amber-500 mb-1.5">
                 <div className="flex items-center">
-                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                  <img src="/icons/clay/icon-star-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                   <span className="ml-1 font-semibold text-slate-700">{selectedProduct.rating.toFixed(1)}</span>
                 </div>
                 <span className="text-slate-400">({selectedProduct.reviewCount} đánh giá từ khách hàng)</span>
@@ -252,7 +252,7 @@ export const ProductDetailModal: React.FC = () => {
 
               {selectedProduct.meaning && (
                 <div className="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-100 text-xs text-emerald-800 mb-4 flex items-start gap-2">
-                  <Sparkles className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
                   <span><strong>Ý nghĩa:</strong> {selectedProduct.meaning}</span>
                 </div>
               )}
@@ -356,7 +356,7 @@ export const ProductDetailModal: React.FC = () => {
                   color: 'var(--primary-color, #059669)',
                 }}
               >
-                <ShoppingBag className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--primary-color, #059669)' }} />
+                <img src="/icons/clay/icon-cart-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span>Thêm vào giỏ</span>
               </button>
 
@@ -464,7 +464,7 @@ export const ProductDetailModal: React.FC = () => {
           <div className="mt-8 pt-6 border-t border-slate-200/80 space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-sm text-slate-900 flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-emerald-600" />
+                <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span>Mẫu Hoa Cùng Danh Mục / Có Thể Bạn Thích</span>
               </h3>
               <span className="text-[11px] text-slate-400">Gợi ý từ Florist V&V</span>

@@ -193,7 +193,7 @@ export const ReviewsSubpage: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold mb-2">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+              <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
               <span>Hệ Thống Đánh Giá & Vote Sao Khách Hàng</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight flex items-center gap-2">
@@ -278,7 +278,7 @@ export const ReviewsSubpage: React.FC = () => {
                 : 'bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200'
             }`}
           >
-            <Clock className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+            <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
             <span className="truncate">Chờ duyệt ({stats.pending})</span>
             {stats.pending > 0 && (
               <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0" />
@@ -315,7 +315,7 @@ export const ReviewsSubpage: React.FC = () => {
         {/* Search & Star dropdown */}
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div className="sm:col-span-8 relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <img src="/icons/2d-clean/icon-search-2d.webp" alt="" className="w-4 h-4 object-contain absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
@@ -414,7 +414,7 @@ export const ReviewsSubpage: React.FC = () => {
                   <div className="flex items-center gap-2 shrink-0">
                     {review.status === 'PENDING' && (
                       <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs border border-amber-200">
-                        <Clock className="w-3.5 h-3.5 text-amber-600 animate-pulse" />
+                        <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-3.5 h-3.5 object-contain animate-pulse" />
                         <span>🟡 Chờ Duyệt</span>
                       </span>
                     )}
@@ -435,7 +435,7 @@ export const ReviewsSubpage: React.FC = () => {
 
                     {review.isPinned && (
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 font-bold text-xs border border-purple-200">
-                        <Pin className="w-3 h-3 fill-purple-600 text-purple-600" />
+                        <img src="/icons/2d-clean/icon-pin-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                         <span>Ghim đầu</span>
                       </span>
                     )}
@@ -497,7 +497,7 @@ export const ReviewsSubpage: React.FC = () => {
                     <div className="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 text-xs text-slate-700 flex items-start justify-between gap-3">
                       <div className="space-y-1">
                         <div className="font-bold text-emerald-800 flex items-center gap-1.5">
-                          <Store className="w-3.5 h-3.5 text-emerald-600" />
+                          <img src="/icons/clay/icon-store-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                           <span>Phản hồi từ V&V Florielle:</span>
                           {review.adminRepliedAt && (
                             <span className="text-[10px] text-slate-400 font-normal">
@@ -575,7 +575,7 @@ export const ReviewsSubpage: React.FC = () => {
                               : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                           }`}
                         >
-                          <Pin className="w-3.5 h-3.5" />
+                          <img src="/icons/2d-clean/icon-pin-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                           <span>{review.isPinned ? 'Bỏ ghim' : '📌 Ghim đầu'}</span>
                         </button>
 
@@ -597,7 +597,7 @@ export const ReviewsSubpage: React.FC = () => {
                         onClick={() => approveReview(review.id)}
                         className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition-all cursor-pointer"
                       >
-                        <Eye className="w-3.5 h-3.5 text-emerald-600" />
+                        <img src="/icons/2d-clean/icon-eye-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                         <span>Khôi phục hiển thị</span>
                       </button>
                     )}
@@ -626,7 +626,7 @@ export const ReviewsSubpage: React.FC = () => {
                     className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold transition-all cursor-pointer"
                     title="Xóa đánh giá"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                     <span>Xóa</span>
                   </button>
                 </div>
@@ -814,7 +814,7 @@ export const ReviewsSubpage: React.FC = () => {
                 )}
                 {manualImages.length < 3 && (
                   <label className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-dashed border-slate-300 hover:bg-slate-50 cursor-pointer font-semibold text-slate-600">
-                    <Upload className="w-3.5 h-3.5 text-emerald-600" />
+                    <img src="/icons/clay/icon-upload-image-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                     <span>{isUploadingPhoto ? 'Đang nén ảnh...' : '+ Chọn ảnh tải lên'}</span>
                     <input
                       type="file"

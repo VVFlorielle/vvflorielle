@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useStore } from '../context/StoreContext';
-import { User, ShoppingBag, Gift, ShieldCheck, Download, Trash2, ShieldAlert, FileText, Heart, Eye, MessageCircle } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { OrderStatus, SavedAddress } from '../types';
 import { compressImage } from '../utils/imageCompressor';
 
@@ -172,7 +172,7 @@ export const CustomerPortal: React.FC = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-xs transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <img src="/icons/clay/icon-chat-3d.webp" alt="" className="w-4 h-4 object-contain" />
                   <span>Gửi Tư Vấn Qua Zalo</span>
                 </a>
               )}
@@ -226,7 +226,7 @@ export const CustomerPortal: React.FC = () => {
                           onClick={() => setSelectedProduct(item)}
                           className="text-[11px] font-semibold text-emerald-700 hover:underline flex items-center gap-1 w-fit cursor-pointer"
                         >
-                          <Eye className="w-3.5 h-3.5" /> Xem chi tiết
+                          <img src="/icons/2d-clean/icon-eye-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" /> Xem chi tiết
                         </button>
                       </div>
                     </div>
@@ -237,7 +237,7 @@ export const CustomerPortal: React.FC = () => {
                         onClick={() => toggleProductInCollection(item.id)}
                         className="flex-1 py-2 px-3 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors"
                       >
-                        <Trash2 className="w-3.5 h-3.5" /> Bỏ lưu
+                        <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" /> Bỏ lưu
                       </button>
                       {featureFlags.canUseCart && item.price > 0 ? (
                         <button
@@ -245,7 +245,7 @@ export const CustomerPortal: React.FC = () => {
                           onClick={() => addToCart(item, 1, 'Đỏ Ruby', '', false)}
                           className="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors"
                         >
-                          <ShoppingBag className="w-3.5 h-3.5" /> Thêm giỏ
+                          <img src="/icons/clay/icon-cart-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" /> Thêm giỏ
                         </button>
                       ) : (
                         <a
@@ -254,7 +254,7 @@ export const CustomerPortal: React.FC = () => {
                           rel="noopener noreferrer"
                           className="flex-1 py-2 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center justify-center gap-1 transition-colors"
                         >
-                          <MessageCircle className="w-3.5 h-3.5" /> Tư vấn
+                          <img src="/icons/clay/icon-chat-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" /> Tư vấn
                         </a>
                       )}
                     </div>
@@ -441,7 +441,7 @@ export const CustomerPortal: React.FC = () => {
                 : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
             }`}
           >
-            <ShoppingBag className="w-4 h-4" />
+            <img src="/icons/clay/icon-orders-3d.webp" alt="" className="w-4 h-4 object-contain" />
             <span>Theo Dõi Đơn Hoa ({customerOrders.length})</span>
           </button>
           )}
@@ -469,7 +469,7 @@ export const CustomerPortal: React.FC = () => {
                 : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
             }`}
           >
-            <Gift className="w-4 h-4" />
+            <img src="/icons/clay/icon-gift-3d.webp" alt="" className="w-4 h-4 object-contain" />
             <span>Đổi Quà Freeship</span>
           </button>
           )}
@@ -482,7 +482,7 @@ export const CustomerPortal: React.FC = () => {
                 : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
             }`}
           >
-            <ShieldCheck className="w-4 h-4" />
+            <img src="/icons/clay/icon-shield-3d.webp" alt="" className="w-4 h-4 object-contain" />
             <span>Quyền Riêng Tư (NĐ 13/2023)</span>
           </button>
         </div>
@@ -520,7 +520,7 @@ export const CustomerPortal: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-xs transition-colors"
               >
-                <MessageCircle className="w-4 h-4" />
+                <img src="/icons/clay/icon-chat-3d.webp" alt="" className="w-4 h-4 object-contain" />
                 <span>Gửi Tư Vấn Qua Zalo</span>
               </a>
             )}
@@ -572,7 +572,7 @@ export const CustomerPortal: React.FC = () => {
                         onClick={() => setSelectedProduct(item)}
                         className="text-[11px] font-semibold text-emerald-700 hover:underline flex items-center gap-1 w-fit cursor-pointer"
                       >
-                        <Eye className="w-3.5 h-3.5" /> Xem chi tiết mẫu
+                        <img src="/icons/2d-clean/icon-eye-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" /> Xem chi tiết mẫu
                       </button>
                     </div>
                   </div>
@@ -583,7 +583,7 @@ export const CustomerPortal: React.FC = () => {
                       onClick={() => toggleProductInCollection(item.id)}
                       className="flex-1 py-2 px-3 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors"
                     >
-                      <Trash2 className="w-3.5 h-3.5" /> Bỏ lưu
+                      <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" /> Bỏ lưu
                     </button>
                     {featureFlags.canUseCart ? (
                       <button
@@ -591,7 +591,7 @@ export const CustomerPortal: React.FC = () => {
                         onClick={() => addToCart(item, 1, 'Đỏ Ruby', '', false)}
                         className="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors"
                       >
-                        <ShoppingBag className="w-3.5 h-3.5" /> Thêm giỏ
+                        <img src="/icons/clay/icon-cart-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" /> Thêm giỏ
                       </button>
                     ) : (
                       <a
@@ -600,7 +600,7 @@ export const CustomerPortal: React.FC = () => {
                         rel="noopener noreferrer"
                         className="flex-1 py-2 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center justify-center gap-1 transition-colors"
                       >
-                        <MessageCircle className="w-3.5 h-3.5" /> Tư vấn
+                        <img src="/icons/clay/icon-chat-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" /> Tư vấn
                       </a>
                     )}
                   </div>
@@ -626,7 +626,7 @@ export const CustomerPortal: React.FC = () => {
           <div className="p-5 sm:p-6 rounded-3xl bg-white/95 backdrop-blur-md border border-emerald-200/80 shadow-xs relative overflow-hidden space-y-2.5">
             <div className="relative z-10 space-y-2">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
-                <ShieldCheck className="w-4 h-4 text-emerald-700" />
+                <img src="/icons/clay/icon-shield-3d.webp" alt="" className="w-4 h-4 object-contain" />
                 <span>Nghị định 13/2023/NĐ-CP về Bảo vệ Dữ liệu Cá nhân</span>
               </div>
               <h2 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
@@ -659,7 +659,7 @@ export const CustomerPortal: React.FC = () => {
                   onClick={exportCustomerPersonalDataJson}
                   className="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs cursor-pointer transition-all"
                 >
-                  <Download className="w-4 h-4" />
+                  <img src="/icons/2d-clean/icon-download-2d.webp" alt="" className="w-4 h-4 object-contain" />
                   <span>Tải Dữ Liệu (.JSON)</span>
                 </button>
               </div>
@@ -683,7 +683,7 @@ export const CustomerPortal: React.FC = () => {
                   onClick={() => setIsAccountErasureOpen(true)}
                   className="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-all"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-4 h-4 object-contain" />
                   <span>Xóa/ Ẩn Tài Khoản</span>
                 </button>
               </div>
@@ -693,7 +693,7 @@ export const CustomerPortal: React.FC = () => {
           {/* Privacy Commitments */}
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1.5">
             <div className="flex items-center gap-1.5 font-bold text-slate-800">
-              <FileText className="w-4 h-4 text-emerald-600" />
+              <img src="/icons/clay/icon-book-open-3d.webp" alt="" className="w-4 h-4 object-contain" />
               <span>Cam kết tuân thủ Nghị định 13/2023/NĐ-CP của V&amp;V Florielle:</span>
             </div>
             <p className="text-[11px] text-slate-500 leading-relaxed">

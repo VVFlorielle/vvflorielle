@@ -115,7 +115,7 @@ export const CustomerRewardsTab: React.FC<CustomerRewardsTabProps> = ({
               {item.code}
             </span>
             <span className="text-xs font-bold text-emerald-700 flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-amber-500" />
+              <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
               {requiredPoints.toLocaleString('vi-VN')} điểm
             </span>
           </div>
@@ -128,7 +128,7 @@ export const CustomerRewardsTab: React.FC<CustomerRewardsTabProps> = ({
 
           {isHighValue && (
             <div className="mt-2 text-[10px] text-amber-800 bg-amber-100/80 px-2 py-1 rounded-lg border border-amber-200 flex items-center gap-1">
-              <ShieldAlert className="w-3 h-3 text-amber-700 shrink-0" />
+              <img src="/icons/clay/icon-alert-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
               <span>Yêu cầu OTP xác thực bảo mật tài khoản khi đổi</span>
             </div>
           )}
@@ -231,7 +231,7 @@ export const CustomerRewardsTab: React.FC<CustomerRewardsTabProps> = ({
 
         {lockedVoucherCodes.size > 0 && (
           <div className="p-3 rounded-2xl bg-amber-50/90 border border-amber-200 flex items-start gap-2 text-xs text-amber-900">
-            <Lock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <img src="/icons/clay/icon-lock-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
             <div>
               <span className="font-bold">Mã đang tạm giữ trong đơn chưa hoàn tất: </span>
               {Array.from(lockedVoucherCodes.entries()).map(([c, ordId], idx) => (
@@ -266,8 +266,8 @@ export const CustomerRewardsTab: React.FC<CustomerRewardsTabProps> = ({
         {shippingRewards.length > 0 && (
           <div className="space-y-3">
             <div className="flex items-center gap-1.5 text-xs font-bold text-sky-800">
-              <Truck className="w-4 h-4 text-sky-600" />
-              <span>🚚 Voucher Vận Chuyển (Freeship 10K - 30K)</span>
+              <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="" className="w-4 h-4 object-contain" />
+              <span>Voucher Vận Chuyển (Freeship 10K - 30K)</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mob-odd-center mob-cols-1-sm-3">
               {shippingRewards.map(renderRewardCard)}
@@ -279,8 +279,8 @@ export const CustomerRewardsTab: React.FC<CustomerRewardsTabProps> = ({
         {flowerRewards.length > 0 && (
           <div className="space-y-3 pt-2">
             <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-              <Tag className="w-4 h-4 text-emerald-600" />
-              <span>🌸 Voucher Giảm Trực Tiếp Tiền Hoa (50K - 1.000.000₫)</span>
+              <img src="/icons/clay/icon-ticket-3d.webp" alt="" className="w-4 h-4 object-contain" />
+              <span>Voucher Giảm Trực Tiếp Tiền Hoa (50K - 1.000.000₫)</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mob-odd-center mob-cols-1-sm-2">
               {flowerRewards.map(renderRewardCard)}

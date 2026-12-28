@@ -1,6 +1,6 @@
 import React from 'react';
 import { useStore } from '../context/StoreContext';
-import { Sparkles, Megaphone, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { PopupType } from './InfoPopups';
 
 interface MarqueeBannerProps {
@@ -76,7 +76,7 @@ export const MarqueeBanner: React.FC<MarqueeBannerProps> = ({ onOpenPopup, isScr
           className="relative z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-gradient-to-r from-[#ee4d2d] to-[#f97316] text-white text-[11px] font-bold shadow-md shadow-orange-500/25 shrink-0 cursor-pointer hover:scale-105 transition-transform"
           title={featureFlags.canUseFlashSale ? 'Xem chi tiết các chương trình khuyến mãi' : 'Xem thông tin và cam kết chất lượng'}
         >
-          <Megaphone className="w-3.5 h-3.5 animate-pulse text-amber-200" />
+          <img src="/icons/clay/icon-megaphone-3d.webp" alt="Tin mới" className="w-4 h-4 object-contain shrink-0" />
           <span className="hidden sm:inline">{featureFlags.canUseFlashSale ? 'ƯU ĐÃI & TIN NỔI BẬT' : 'TIN NỔI BẬT'}</span>
           <span className="sm:hidden">TIN MỚI</span>
         </div>
@@ -97,11 +97,11 @@ export const MarqueeBanner: React.FC<MarqueeBannerProps> = ({ onOpenPopup, isScr
                 className="inline-flex items-center gap-2 text-xs font-semibold text-slate-800 cursor-pointer hover:text-[#ee4d2d] transition-colors group/item"
               >
                 {item.tag ? (
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-orange-50 text-[#ee4d2d] border border-orange-200/90 shadow-2xs">
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-orange-50 dark:bg-orange-950/60 text-[#ee4d2d] dark:text-orange-300 border border-orange-200/90 dark:border-orange-500/30 shadow-2xs">
                     {item.tag}
                   </span>
                 ) : (
-                  <Sparkles className="w-3 h-3 text-[#ee4d2d] shrink-0" />
+                  <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                 )}
                 <span className="group-hover/item:text-[#ee4d2d] transition-colors">{item.text}</span>
                 <span className="text-[#ee4d2d] font-bold">•</span>

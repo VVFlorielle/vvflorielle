@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BookOpen, Clock, ArrowRight, X, Sparkles, ChevronRight } from 'lucide-react';
+import { ArrowRight, X } from 'lucide-react';
 import { BlogArticle } from '../../types';
 import { PeachBlossomTag } from '../PeachBlossomTag';
 
@@ -73,7 +73,7 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
 
                 <div className="absolute bottom-2.5 inset-x-3 text-white space-y-1">
                   <div className="flex items-center gap-2 text-[10px] text-emerald-200 font-medium">
-                    <Clock className="w-3 h-3" />
+                    <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-3 h-3 object-contain" />
                     <span>{heroArticle.readTime}</span>
                     <span>• {heroArticle.publishedAt}</span>
                   </div>
@@ -109,7 +109,7 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
                     {art.title}
                   </h5>
                   <div className="flex items-center text-[9.5px] text-slate-400 gap-1">
-                    <Clock className="w-2.5 h-2.5" />
+                    <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-3 h-3 object-contain" />
                     <span>{art.readTime}</span>
                   </div>
                 </div>
@@ -143,7 +143,7 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
               <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2 text-[10px] text-slate-400">
-                    <Clock className="w-3 h-3" />
+                    <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-3 h-3 object-contain" />
                     <span>{art.readTime}</span>
                     <span>• {art.publishedAt}</span>
                   </div>

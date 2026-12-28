@@ -652,7 +652,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   <div className="text-[10px] text-slate-600">File cài đặt Android chính thức cho điện thoại</div>
                 </div>
               </div>
-              <Download className="w-4 h-4 text-emerald-700 shrink-0" />
+              <img src="/icons/2d-clean/icon-download-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
             </div>
           </div>
         </div>

@@ -495,7 +495,7 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
       <div className="glass-panel p-4 sm:p-5 rounded-[24px] border border-amber-200/80 bg-gradient-to-r from-amber-50/70 via-white to-emerald-50/70 shadow-sm space-y-4">
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-1.5 text-xs font-bold text-amber-900">
-            <Eye className="w-4 h-4 text-amber-600" />
+            <img src="/icons/2d-clean/icon-eye-2d.webp" alt="" className="w-4 h-4 object-contain" />
             Mô Phỏng Trực Quan Thời Gian Thực (Live Preview Đầy Đủ)
           </span>
           <span className="text-[10px] px-2 py-0.5 rounded-full bg-white text-slate-600 border border-slate-200 font-bold shadow-2xs">
@@ -684,7 +684,7 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
         <div className="glass-panel p-5 rounded-[24px] space-y-4 border border-slate-200/80 bg-white/90">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-2.5">
             <span className="p-1.5 rounded-lg bg-amber-100 text-amber-800">
-              <Palette className="w-4 h-4" />
+              <img src="/icons/clay/icon-palette-3d.webp" alt="" className="w-4 h-4 object-contain" />
             </span>
             <h3 className="text-sm font-bold text-slate-900">3. Bảng Màu Sắc Chủ Đạo</h3>
           </div>

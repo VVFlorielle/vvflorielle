@@ -139,7 +139,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
 
           <div className="p-3 rounded-2xl bg-sky-50/70 border border-sky-200/80 space-y-1">
             <div className="flex items-center gap-1.5 font-bold text-xs text-sky-900">
-              <Sparkles className="w-3.5 h-3.5 text-sky-600" />
+              <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
               <span>Hoa Cẩm Tú Cầu</span>
             </div>
             <p className="text-[11px] text-slate-600 leading-relaxed">
@@ -159,7 +159,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
 
           <div className="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-1 sm:col-span-2">
             <div className="flex items-center gap-1.5 font-bold text-xs text-emerald-900">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <img src="/icons/clay/icon-shield-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
               <span>Lan Hồ Điệp Hoàng Gia</span>
             </div>
             <p className="text-[11px] text-slate-600 leading-relaxed">

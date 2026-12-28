@@ -236,7 +236,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
               <form onSubmit={handleUnlock} className="space-y-4">
                 <div className="space-y-1.5 text-left">
                   <div className="relative">
-                    <KeyRound className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <img src="/icons/2d-clean/icon-key-2d.webp" alt="" className="w-4 h-4 object-contain absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type={showPinInput ? 'text' : 'password'}
                       inputMode="numeric"
@@ -313,11 +313,11 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
           >
             {isCatalogue ? (
               <>
-                <ShieldCheck className="w-4 h-4" /> Đang chạy: Chế Độ Trưng Bày
+                <img src="/icons/clay/icon-shield-3d.webp" alt="" className="w-4 h-4 object-contain" /> Đang chạy: Chế Độ Trưng Bày
               </>
             ) : (
               <>
-                <ShoppingBag className="w-4 h-4" /> Đang chạy: Chế Độ Bán Hàng Đầy Đủ
+                <img src="/icons/clay/icon-cart-3d.webp" alt="" className="w-4 h-4 object-contain" /> Đang chạy: Chế Độ Bán Hàng Đầy Đủ
               </>
             )}
           </span>
@@ -326,7 +326,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
             onClick={() => setIsUnlocked(false)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
           >
-            <Lock className="w-3.5 h-3.5" /> Khóa lại
+            <img src="/icons/clay/icon-lock-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" /> Khóa lại
           </button>
         </div>
       </div>

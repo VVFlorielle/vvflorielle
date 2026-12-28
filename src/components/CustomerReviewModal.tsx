@@ -177,7 +177,7 @@ export const CustomerReviewModal: React.FC = () => {
           </button>
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-emerald-100 text-xs font-semibold backdrop-blur-xs mb-2">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+            <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
             <span>Góc Tri Ân & Đánh Giá</span>
           </div>
           <h3 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
@@ -330,7 +330,7 @@ export const CustomerReviewModal: React.FC = () => {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label className="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <Camera className="w-3.5 h-3.5 text-emerald-600" />
+                <img src="/icons/2d-clean/icon-camera-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                 <span>Ảnh hoa thực tế nhận được</span>
                 <span className="text-slate-400 font-normal text-[11px]">(Tối đa 3 ảnh)</span>
               </label>
@@ -352,7 +352,7 @@ export const CustomerReviewModal: React.FC = () => {
                       className="absolute top-1 right-1 p-1 bg-rose-600/90 text-white rounded-full opacity-90 hover:opacity-100 transition-all shadow-xs cursor-pointer"
                       title="Xóa ảnh"
                     >
-                      <Trash2 className="w-3 h-3" />
+                      <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3 h-3 object-contain" />
                     </button>
                   </div>
                 ))}
@@ -377,7 +377,7 @@ export const CustomerReviewModal: React.FC = () => {
                     isUploadingPhoto ? 'opacity-50 pointer-events-none' : ''
                   }`}
                 >
-                  <Upload className="w-4 h-4 text-emerald-600" />
+                  <img src="/icons/clay/icon-upload-image-3d.webp" alt="" className="w-4 h-4 object-contain" />
                   <span>{isUploadingPhoto ? 'Đang nén và tải ảnh...' : '+ Thêm ảnh hoa thực tế'}</span>
                 </label>
               </div>
@@ -386,7 +386,7 @@ export const CustomerReviewModal: React.FC = () => {
 
           {/* Moderation Policy Notice */}
           <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-[11.5px] text-amber-900 leading-relaxed flex items-start gap-2.5">
-            <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <img src="/icons/clay/icon-shield-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
             <div>
               <span className="font-bold">Quy trình kiểm duyệt công khai: </span>
               Để đảm bảo 100% đánh giá là trải nghiệm thực từ khách hàng thật, sau khi gửi, đánh giá sẽ được
@@ -412,7 +412,7 @@ export const CustomerReviewModal: React.FC = () => {
                 <span>Đang gửi đánh giá...</span>
               ) : (
                 <>
-                  <Sparkles className="w-4 h-4 text-amber-300" />
+                  <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-4 h-4 object-contain" />
                   <span>Gửi Đánh Giá Ngay</span>
                 </>
               )}

@@ -361,7 +361,7 @@ export const StorageManagerModal: React.FC<StorageManagerModalProps> = ({ isOpen
                 onClick={exportBillsBackup}
                 className="px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl font-semibold text-xs flex items-center gap-1.5 cursor-pointer shadow-2xs"
               >
-                <Download className="w-3.5 h-3.5 text-emerald-600" />
+                <img src="/icons/2d-clean/icon-download-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                 <span>Tải Bản Sao Lưu JSON</span>
               </button>
             </div>

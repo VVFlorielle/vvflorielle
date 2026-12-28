@@ -121,7 +121,7 @@ export const PromotionsSubpage: React.FC<PromotionsSubpageProps> = ({
             className="btn-primary text-xs py-2 px-3.5 rounded-xl bg-purple-700 hover:bg-purple-800 shadow-md flex items-center gap-1.5 cursor-pointer shrink-0 font-bold"
             title="Tạo voucher bí mật, quà sinh nhật hoặc đặc quyền cấp riêng vào ví"
           >
-            <Sparkles className="w-4 h-4" />
+            <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-4 h-4 object-contain" />
             <span>Tạo Voucher Ẩn &amp; Đặc Quyền</span>
           </button>
 
@@ -140,7 +140,7 @@ export const PromotionsSubpage: React.FC<PromotionsSubpageProps> = ({
       <div className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-50/90 via-orange-50/70 to-rose-50/90 border border-orange-200/80 space-y-2">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-            <Zap className="w-4 h-4 text-orange-600 fill-orange-600" />
+            <img src="/icons/clay/icon-zap-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
             <span>Công Tắc Kích Hoạt Chiến Dịch (Chạy Thử / Bán Livestream Ngoài Web)</span>
           </span>
           <span className="text-[10.5px] text-slate-500 font-semibold">
@@ -227,7 +227,7 @@ export const PromotionsSubpage: React.FC<PromotionsSubpageProps> = ({
               : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
           }`}
         >
-          <Eye className="w-3.5 h-3.5 shrink-0" />
+          <img src="/icons/2d-clean/icon-eye-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
           <span className="truncate">Công khai ({counts.public})</span>
         </button>
         <button
@@ -316,7 +316,7 @@ export const PromotionsSubpage: React.FC<PromotionsSubpageProps> = ({
                     )}
                     {promo.hourlyDealStart && (
                       <span className="text-[10px] font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full flex items-center gap-0.5 border border-rose-200">
-                        <Flame className="w-3 h-3 text-rose-600 fill-rose-600" />
+                        <img src="/icons/2d-clean/icon-flame-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                         <span>{promo.hourlyDealStart}-{promo.hourlyDealEnd}</span>
                       </span>
                     )}
@@ -398,7 +398,7 @@ export const PromotionsSubpage: React.FC<PromotionsSubpageProps> = ({
                         className="p-1 rounded-lg text-slate-500 hover:text-purple-700 hover:bg-purple-50 cursor-pointer flex items-center gap-1 font-semibold text-[11px]"
                         title="Chỉnh sửa voucher"
                       >
-                        <Pencil className="w-3.5 h-3.5" />
+                        <img src="/icons/2d-clean/icon-pencil-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                         <span>Sửa</span>
                       </button>
                     )}
@@ -409,7 +409,7 @@ export const PromotionsSubpage: React.FC<PromotionsSubpageProps> = ({
                       className="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
                       title="Xóa voucher"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                     </button>
                   </div>
                 </div>

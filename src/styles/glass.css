@@ -922,6 +922,221 @@ body.is-body-scroll-locked .floating-mascot-wrapper {
   animation: button-voucher-float 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* ==========================================================================
+   DARK MODE — SMOKED OBSIDIAN GLASS (html.dark)
+   Preserves beveled specular glass feel, never flat #000000 black
+   ========================================================================== */
+html.dark {
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-light: #64748b;
+
+  --glass-bg: rgba(9, 22, 20, 0.74);
+  --glass-bg-subtle: rgba(12, 27, 24, 0.58);
+  --glass-bg-card: rgba(12, 27, 24, 0.78);
+  --glass-bg-hover: rgba(16, 36, 32, 0.90);
+  --glass-bg-modal: rgba(10, 22, 20, 0.92);
+
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-subtle: rgba(255, 255, 255, 0.10);
+
+  --glass-shadow: 0 14px 38px -8px rgba(0, 0, 0, 0.48), 0 4px 14px -2px rgba(5, 150, 105, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+  --glass-shadow-lg: 0 25px 60px -15px rgba(0, 0, 0, 0.58), 0 10px 25px -5px rgba(5, 150, 105, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+  --glass-shadow-hover: 0 22px 48px -10px rgba(0, 0, 0, 0.60), 0 8px 20px -4px rgba(16, 185, 129, 0.22), inset 0 1px 0 0 rgba(255, 255, 255, 0.20);
+}
+
+html.dark .glass-nav-luminous {
+  background: rgba(9, 22, 20, 0.68);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.05),
+    0 12px 36px -6px rgba(0, 0, 0, 0.48);
+}
+
+html.dark .glass-footer-luminous {
+  background: rgba(8, 20, 18, 0.80);
+  border-top-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 -12px 40px -8px rgba(0, 0, 0, 0.42);
+}
+
+html.dark .glass-nav {
+  background: rgba(10, 24, 21, 0.82);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 14px 36px -8px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .glass-btn-base {
+  background: linear-gradient(180deg, rgba(22, 42, 38, 0.90) 0%, rgba(12, 27, 24, 0.78) 100%);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 4px 14px 0 rgba(0, 0, 0, 0.28);
+  color: #e2e8f0;
+}
+html.dark .glass-btn-base:hover {
+  background: linear-gradient(180deg, rgba(26, 54, 48, 0.96) 0%, rgba(15, 34, 30, 0.88) 100%);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+}
+
+html.dark .glass-btn-rose-pill {
+  background: linear-gradient(135deg, rgba(76, 17, 35, 0.85) 0%, rgba(62, 16, 30, 0.78) 100%);
+  border-color: rgba(251, 113, 133, 0.35);
+  color: #fda4af;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 4px 14px 0 rgba(244, 63, 94, 0.18);
+}
+
+html.dark .glass-btn-emerald-pill {
+  background: linear-gradient(135deg, rgba(6, 62, 48, 0.86) 0%, rgba(8, 47, 40, 0.8) 100%);
+  border-color: rgba(52, 211, 153, 0.38);
+  color: #6ee7b7;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 4px 14px 0 rgba(16, 185, 129, 0.18);
+}
+
+html.dark .glass-btn-purple-pill {
+  background: linear-gradient(135deg, rgba(59, 28, 102, 0.86) 0%, rgba(46, 20, 82, 0.8) 100%);
+  border-color: rgba(196, 181, 253, 0.35);
+  color: #ddd6fe;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 4px 14px 0 rgba(139, 92, 246, 0.22);
+}
+
+html.dark .glass-input {
+  background: rgba(8, 19, 17, 0.84);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f1f5f9;
+  box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+html.dark .glass-input::placeholder {
+  color: #64748b;
+}
+html.dark .glass-input:hover {
+  background: rgba(11, 26, 23, 0.92);
+  border-color: rgba(52, 211, 153, 0.4);
+}
+html.dark .glass-input:focus {
+  background: rgba(12, 28, 25, 0.98);
+}
+
+html.dark .btn-secondary {
+  background: rgba(15, 32, 28, 0.84);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+html.dark .btn-secondary:hover {
+  background: rgba(20, 42, 37, 0.96);
+}
+
+html.dark .glass-badge {
+  background: rgba(15, 32, 28, 0.82);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+html.dark .glass-overlay {
+  background: rgba(2, 8, 7, 0.72) !important;
+}
+
+html.dark .glass-modal-content {
+  background: rgba(10, 22, 20, 0.95);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f1f5f9;
+  box-shadow: 0 28px 70px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+html.dark .glass-modal-header,
+html.dark .glass-modal-footer {
+  background: rgba(13, 28, 25, 0.90);
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+html.dark .glass-drawer {
+  background: rgba(10, 22, 20, 0.94);
+  border-left-color: rgba(255, 255, 255, 0.14);
+  color: #f1f5f9;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.12), -12px 0 40px rgba(0, 0, 0, 0.55);
+}
+
+html.dark .mobile-bottom-dock,
+html.dark .management-bottom-nav,
+html.dark .logged-in-public-dock-unfurl,
+html.dark .dock-unfurl-gear-toggle {
+  background: rgba(9, 22, 20, 0.76) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+html.dark .dock-unfurl-item {
+  color: #cbd5e1;
+}
+html.dark .dock-unfurl-item.active {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* ==========================================================================
+   Universal Low-Specificity Dark Surface & Typography Net (:where)
+   Ensures all legacy utility classes render cleanly without white glare,
+   while allowing any explicit Tailwind dark:* utility or .keep-light-surface to override cleanly.
+   ========================================================================== */
+:where(html.dark) :is([class*="bg-white"]):not(.keep-light-surface):not(.btn-primary):not(.btn-buy-now):not(.active-category-pill):not(.btn-view-all-flowers) {
+  background-color: rgba(13, 29, 26, 0.80);
+}
+:where(html.dark) :is([class*="bg-slate-50"], [class*="bg-slate-100"], [class*="bg-gray-50"], [class*="bg-gray-100"]):not(.keep-light-surface) {
+  background-color: rgba(18, 38, 34, 0.78);
+}
+:where(html.dark) :is([class*="from-white"], [class*="from-emerald-50"], [class*="from-amber-50"], [class*="from-rose-50"], [class*="from-purple-50"], [class*="from-sky-50"], [class*="from-teal-50"], [class*="from-orange-50"]) {
+  --tw-gradient-from: rgba(12, 28, 25, 0.92) var(--tw-gradient-from-position);
+}
+:where(html.dark) :is([class*="via-white"], [class*="via-emerald-50"], [class*="via-sky-50"], [class*="via-slate-50"], [class*="via-rose-50"], [class*="via-amber-50"]) {
+  --tw-gradient-via: rgba(14, 34, 30, 0.82) var(--tw-gradient-via-position);
+}
+:where(html.dark) :is([class*="to-white"], [class*="to-rose-50"], [class*="to-teal-50"], [class*="to-lime-50"], [class*="to-amber-50"], [class*="to-orange-50"], [class*="to-emerald-50"], [class*="to-pink-50"]) {
+  --tw-gradient-to: rgba(10, 24, 22, 0.86) var(--tw-gradient-to-position);
+}
+:where(html.dark) :is([class*="bg-rose-50"], [class*="bg-amber-50"], [class*="bg-sky-50"], [class*="bg-orange-50"], [class*="bg-purple-50"], [class*="bg-indigo-50"], [class*="bg-teal-50"], [class*="bg-lime-50"], [class*="bg-pink-50"], [class*="bg-emerald-50"]):not(.keep-light-surface):not(.btn-primary) {
+  background-color: rgba(20, 38, 36, 0.74);
+}
+:where(html.dark) :is(.text-slate-900, .text-slate-800, .text-gray-900, .text-gray-800) {
+  color: #f1f5f9;
+}
+:where(html.dark) :is(.text-slate-700, .text-gray-700) {
+  color: #e2e8f0;
+}
+:where(html.dark) :is(.text-slate-600, .text-gray-600) {
+  color: #cbd5e1;
+}
+:where(html.dark) :is(.text-slate-500, .text-gray-500) {
+  color: #94a3b8;
+}
+:where(html.dark) :is(.border-white, .border-white\/95, .border-white\/90, .border-white\/85, .border-white\/80, .border-slate-100, .border-slate-100\/80, .border-slate-200, .border-slate-200\/90, .border-slate-200\/80, .border-slate-200\/70, .border-slate-200\/60, .border-slate-300, .border-slate-300\/80, .border-emerald-100, .border-emerald-200, .border-emerald-200\/80, .border-amber-100, .border-amber-200, .border-amber-200\/80, .border-amber-200\/90, .border-amber-300\/80, .border-purple-200, .border-rose-200) {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+:where(html.dark) :is(.text-emerald-950, .text-emerald-900, .text-emerald-800, .text-emerald-700) {
+  color: #6ee7b7;
+}
+:where(html.dark) :is(.text-purple-950, .text-purple-900, .text-purple-800, .text-purple-700) {
+  color: #ddd6fe;
+}
+:where(html.dark) :is(.text-orange-950, .text-orange-900, .text-orange-800, .text-orange-700, .text-amber-950, .text-amber-900, .text-amber-800, .text-amber-700) {
+  color: #fbbf24;
+}
+:where(html.dark) :is(.text-rose-950, .text-rose-900, .text-rose-800, .text-rose-700, .text-rose-600) {
+  color: #fda4af;
+}
+:where(html.dark) :is(.text-sky-900, .text-sky-800, .text-sky-700, .text-sky-600) {
+  color: #7dd3fc;
+}
+
+/* Keep VietQR & printable blocks crisp white even in Dark Mode */
+html.dark .keep-light-surface {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+html.dark .keep-light-surface * {
+  color: #0f172a;
+}
+
+
 
 
 

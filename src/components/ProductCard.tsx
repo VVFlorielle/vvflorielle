@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { FlowerProduct } from '../types';
 import { useStore } from '../context/StoreContext';
-import { Star, ShoppingBag, Eye, Sparkles, Zap, Heart, MessageCircle } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { PeachBlossomTag } from './PeachBlossomTag';
 
 interface ProductCardProps {
@@ -75,7 +75,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-emerald-50/90 via-teal-50/50 to-rose-50/70 text-emerald-800 p-3 text-center select-none relative overflow-hidden">
               <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-emerald-100/80 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shadow-inner mb-1.5 group-hover:scale-110 transition-transform">
-                <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600 animate-pulse" />
+                <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-5 h-5 sm:w-6 sm:h-6 object-contain animate-pulse" />
               </div>
               <span className="text-[10.5px] sm:text-[11.5px] font-bold text-slate-700 tracking-wide">
                 V&V Florielle Studio
@@ -120,7 +120,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             className="p-2.5 rounded-full bg-white/90 text-slate-800 hover:bg-white hover:text-emerald-700 shadow-md transition-all hover:scale-110"
             title="Xem chi tiết"
           >
-            <Eye className="w-4 h-4" />
+            <img src="/icons/2d-clean/icon-eye-2d.webp" alt="Xem chi tiết" className="w-4 h-4 object-contain" />
           </button>
           {product.isAvailable && product.price > 0 && featureFlags.canUseCart ? (
             <button
@@ -128,7 +128,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               className="p-2.5 rounded-full bg-emerald-600 text-white hover:bg-emerald-700 shadow-md transition-all hover:scale-110"
               title="Thêm nhanh vào giỏ"
             >
-              <ShoppingBag className="w-4 h-4" />
+              <img src="/icons/clay/icon-cart-3d.webp" alt="Thêm vào giỏ" className="w-4 h-4 object-contain" />
             </button>
           ) : featureFlags.canUseCollection ? (
             <button
@@ -153,7 +153,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           {/* Rating */}
           <div className="flex items-center gap-1 sm:gap-1.5 text-amber-500 mb-1">
             <div className="flex items-center">
-              <Star className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-amber-400 text-amber-400" />
+              <img src="/icons/clay/icon-star-3d.webp" alt="Sao" className="w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain shrink-0" />
               <span className="ml-0.5 sm:ml-1 font-semibold text-slate-700 text-[11px] sm:text-xs">{product.rating.toFixed(1)}</span>
             </div>
             <span className="text-slate-400 text-[10px] sm:text-[11px]">({product.reviewCount} đánh giá)</span>
@@ -222,7 +222,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               } : undefined}
               title="Thêm hoa vào giỏ để chọn tiếp nhiều bó"
             >
-              <ShoppingBag className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" style={{ color: 'var(--primary-color, #059669)' }} />
+              <img src="/icons/clay/icon-cart-3d.webp" alt="" className="w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain shrink-0" />
               <span className="truncate">Thêm giỏ</span>
             </button>
 
@@ -239,7 +239,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               } : undefined}
               title="Đặt mua ngay 1 bó này và thanh toán"
             >
-              <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 text-amber-300 fill-amber-300" />
+              <img src="/icons/clay/icon-zap-3d.webp" alt="" className="w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain shrink-0" />
               <span className="truncate">Đặt hoa</span>
             </button>
           </div>
@@ -271,7 +271,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                 }}
                 className="py-1.5 px-1.5 sm:px-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-bold text-[10px] min-[375px]:text-[11px] sm:text-xs flex items-center justify-center gap-1 active:scale-95 transition-all cursor-pointer"
               >
-                <Eye className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                <img src="/icons/2d-clean/icon-eye-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                 <span className="truncate">Chi tiết</span>
               </button>
             )}
@@ -284,7 +284,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               className="py-1.5 px-1.5 sm:px-2 rounded-xl text-white font-bold text-[10px] min-[375px]:text-[11px] sm:text-xs flex items-center justify-center gap-1 active:scale-95 transition-all shadow-sm bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700"
               title="Nhắn Zalo để được tư vấn chi tiết mẫu hoa"
             >
-              <MessageCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+              <img src="/icons/clay/icon-chat-3d.webp" alt="" className="w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain shrink-0" />
               <span className="truncate">Tư vấn</span>
             </a>
           </div>
