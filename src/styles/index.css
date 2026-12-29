@@ -51,7 +51,26 @@ body {
   display: none !important;
 }
 
-/* Custom Scrollbars */
+/* Custom Scrollbars (Desktop giữ thanh cuộn 7px chống giật khung; Mobile & Tablet < 1024px ẩn hẳn cho gọn) */
+@media (min-width: 1024px) {
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  html, body {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;

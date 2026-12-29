@@ -1,0 +1,18 @@
+{
+  "name": "vvflorielle-api-server",
+  "version": "1.0.0",
+  "description": "Backend API + Neon PostgreSQL sync server for V&V Florielle",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

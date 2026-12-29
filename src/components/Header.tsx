@@ -583,20 +583,36 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               )}
             </div>
           </div>
+        </div>
 
-          {/* Ô tìm kiếm dạng nổi (Floating Overlay) trên Mobile khi bấm nút kính lúp - Tuyệt đối không đẩy Marquee Banner */}
-          {isMobileSearchOpen && (
-            <>
-              <div
-                className="fixed inset-0 z-[65] bg-transparent"
-                onClick={() => setIsMobileSearchOpen(false)}
-              />
-              <div className="absolute top-full left-2 right-2 mt-2 z-[70] animate-in fade-in slide-in-from-top-2 duration-200 pointer-events-auto">
+        {/* Ô tìm kiếm dạng nổi (Mobile thả dưới Header | Desktop Popup căn giữa màn hình) */}
+        {isMobileSearchOpen && (
+          <>
+            <div
+              className="fixed inset-0 z-[65] md:z-[9991] bg-transparent md:bg-slate-900/40 md:backdrop-blur-xs pointer-events-auto"
+              onClick={() => setIsMobileSearchOpen(false)}
+            />
+            <div className="absolute top-full left-2 right-2 mt-2 z-[70] md:fixed md:inset-0 md:mt-0 md:z-[9992] md:flex md:items-center md:justify-center md:p-6 pointer-events-none animate-in fade-in slide-in-from-top-2 md:slide-in-from-top-0 duration-200">
+              <div className="pointer-events-auto w-full md:max-w-[540px] md:p-5 md:rounded-[28px] md:bg-white/95 md:backdrop-blur-2xl md:border md:border-white/95 md:shadow-[0_24px_60px_rgba(0,0,0,0.22)]">
+                <div className="hidden md:flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                  <div className="flex items-center gap-2">
+                    <img src="/icons/2d-clean/icon-search-2d.webp" alt="Tìm kiếm" className="w-5 h-5 object-contain" />
+                    <span className="font-extrabold text-xs text-slate-900 uppercase tracking-wider">Tìm Kiếm Mẫu Hoa</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsMobileSearchOpen(false)}
+                    className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
+                    title="Đóng"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
                 <form
                   onSubmit={(e) => {
                     handleSearchSubmit(e);
                   }}
-                  className="flex items-center relative w-full p-1.5 rounded-2xl bg-white/95 backdrop-blur-2xl border border-white/95 shadow-[0_16px_36px_rgba(0,0,0,0.18),inset_0_1.5px_1px_rgba(255,255,255,1)]"
+                  className="flex items-center relative w-full p-1.5 rounded-2xl bg-white/95 md:bg-slate-50/80 backdrop-blur-2xl border border-white/95 md:border-emerald-200/80 shadow-[0_16px_36px_rgba(0,0,0,0.18),inset_0_1.5px_1px_rgba(255,255,255,1)] md:shadow-none"
                 >
                   <div className="relative flex-1 flex items-center">
                     <input
@@ -605,7 +621,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       placeholder="Tìm hoa khai trương, sinh nhật, lan hồ điệp..."
                       value={localSearch}
                       onChange={(e) => setLocalSearch(e.target.value)}
-                      className="w-full pr-16 pl-3 text-xs py-2 rounded-xl bg-slate-50/90 border border-emerald-300/80 shadow-inner focus:outline-none focus:ring-2 focus:ring-emerald-500/30 text-slate-900 placeholder:text-slate-400"
+                      className="w-full pr-16 pl-3 text-xs md:text-sm py-2 md:py-2.5 rounded-xl bg-slate-50/90 md:bg-white border border-emerald-300/80 shadow-inner focus:outline-none focus:ring-2 focus:ring-emerald-500/30 text-slate-900 placeholder:text-slate-400"
                     />
                     {localSearch && (
                       <button
@@ -631,7 +647,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   <button
                     type="button"
                     onClick={() => setIsMobileSearchOpen(false)}
-                    className="ml-1.5 px-2.5 py-1.5 rounded-xl text-slate-500 hover:text-slate-800 text-xs font-semibold hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+                    className="md:hidden ml-1.5 px-2.5 py-1.5 rounded-xl text-slate-500 hover:text-slate-800 text-xs font-semibold hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
                   >
                     Đóng
                   </button>
@@ -639,7 +655,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
 
                 {/* Danh sách gợi ý mẫu hoa trực quan khi gõ từ khóa (Bấm vào mở xem chi tiết ngay) */}
                 {localSearch.trim() && (
-                  <div className="mt-2 p-2 rounded-2xl bg-white/95 backdrop-blur-2xl border border-white/95 shadow-[0_16px_36px_rgba(0,0,0,0.18)] max-h-72 overflow-y-auto space-y-1">
+                  <div className="mt-2 md:mt-3 p-2 md:p-1 rounded-2xl bg-white/95 md:bg-transparent backdrop-blur-2xl md:backdrop-blur-none border border-white/95 md:border-none shadow-[0_16px_36px_rgba(0,0,0,0.18)] md:shadow-none max-h-72 md:max-h-80 overflow-y-auto space-y-1">
                     <div className="px-2 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
                       <span>Mẫu hoa phù hợp</span>
                       <span className="text-emerald-700 font-semibold">{storefrontSearchSuggestions.length} mẫu</span>
@@ -678,9 +694,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   </div>
                 )}
               </div>
-            </>
-          )}
-        </div>
+            </div>
+          </>
+        )}
 
         {/* === DESKTOP / TABLET HEADER (HIDDEN MD:FLEX): 3 ĐẢO BÓNG KÍNH ĐỘC LẬP === */}
         <div className="hidden md:flex items-center justify-between gap-1.5 lg:gap-2.5 xl:gap-3 w-full">

@@ -554,7 +554,7 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
       {/* 2. KHỐI VOUCHER THƯỜNG NHẬT & SỰ KIỆN HỢP LỆ (GỌN GÀNG, ĐÚNG NGÀY ĐÚNG LỊCH) */}
       {/* ========================================================================= */}
       {featureFlags.canUseVouchers && (
-      <div className="glass-panel p-5 sm:p-8 rounded-[32px] border border-white/80 bg-gradient-to-r from-rose-50/70 via-white/80 to-amber-50/70 space-y-5 shadow-xs">
+      <div className="glass-panel p-5 sm:p-8 rounded-[32px] border border-emerald-100/85 bg-gradient-to-br from-emerald-50/70 via-white/88 to-teal-50/55 space-y-5 shadow-xs">
         {/* Header Section */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-rose-100/80">
           <div>

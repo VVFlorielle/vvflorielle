@@ -176,7 +176,7 @@ export const AuthModal: React.FC = () => {
       return;
     }
     if (!isValidVietnamesePhone(regPhone)) {
-      showToast('Số điện thoại không hợp lệ! Vui lòng nhập đúng 10 số thuộc nhà mạng Việt Nam (Viettel, Vina, Mobi, Vietnamobile).', 'error');
+      showToast('Số điện thoại không hợp lệ! Vui lòng nhập lại', 'error');
       return;
     }
     if (regPassword.length < 6) {
@@ -190,8 +190,8 @@ export const AuthModal: React.FC = () => {
     if (!agreedToPolicy) {
       showToast(
         featureFlags.canUseCart
-          ? 'Vui lòng tích chọn đồng ý với chính sách bảo mật và chính sách mua hàng!'
-          : 'Vui lòng tích chọn đồng ý với chính sách bảo mật thông tin khách hàng!',
+          ? 'Vui lòng đồng ý chính sách bảo mật & mua hàng!'
+          : 'Vui lòng đồng ý chính sách bảo mật thông tin!',
         'error'
       );
       return;

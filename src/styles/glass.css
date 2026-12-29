@@ -818,26 +818,7 @@
    whenever any modal locks the body scroll, completely preventing headers
    or docks from peeking through or floating over modals.
    ========================================================================== */
-body.is-body-scroll-locked .management-header-wrapper,
-body.is-body-scroll-locked .public-header-wrapper {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
-body.is-body-scroll-locked .management-bottom-dock-wrapper,
-body.is-body-scroll-locked [aria-label="Thanh dock điều hướng quản trị 5 nút"],
-body.is-body-scroll-locked .mobile-bottom-dock-wrapper,
-body.is-body-scroll-locked .floating-contact-widget,
-body.is-body-scroll-locked .floating-cart-widget,
-body.is-body-scroll-locked .admin-weather-assistant,
-body.is-body-scroll-locked .floating-mascot-wrapper {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
+/* Keep Header & Mascot visible underneath blurred backdrop instead of vanishing abruptly on modal/dock lock */
 
 /* Scroll To Top Button - Fully Dynamic with Branding Theme */
 .btn-scroll-to-top {

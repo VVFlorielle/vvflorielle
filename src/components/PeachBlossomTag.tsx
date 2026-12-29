@@ -9,18 +9,34 @@ export interface PeachBlossomTagProps {
   className?: string;
 }
 
-// Đường vẽ bông hoa đào 5 cánh nghệ thuật đơn tinh xảo với nhụy hoa vàng
-const PEACH_FLOWER_ICON = (
-  <svg
-    viewBox="0 0 100 100"
-    className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 drop-shadow-xs"
-    fill="currentColor"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path d="M 50,22 C 53,12 62,6 71,11 C 79,16 79,27 72,34 C 82,34 91,41 90,51 C 89,60 79,66 71,63 C 74,73 68,83 58,85 C 49,87 43,79 43,71 C 36,78 26,79 19,72 C 12,65 14,54 22,49 C 14,44 13,33 20,26 C 27,19 38,22 43,30 C 44,24 47,22 50,22 Z" />
-    <circle cx="50" cy="50" r="7" fill="#fef08a" />
-  </svg>
-);
+const stripRawEmojis = (input: string): string =>
+  input
+    .replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const getTagIconSrc = (text: string): string => {
+  const lower = text.toLowerCase();
+  if (/bán chạy|chay|cay|nóng|nong|hot|flame/.test(lower)) {
+    return '/icons/2d-clean/icon-flame-2d.webp';
+  }
+  if (/cỡ lớn|khổng lồ|đỉnh|vip|thượng hạng|tuyển chọn|cao cấp/.test(lower)) {
+    return '/icons/clay/icon-award-3d.webp';
+  }
+  if (/tiết kiệm|ưu đãi|sale|quà|combo|giảm/.test(lower)) {
+    return '/icons/clay/icon-gift-3d.webp';
+  }
+  if (/hỏa tốc|nhanh|giao|mang đi/.test(lower)) {
+    return '/icons/clay/icon-zap-3d.webp';
+  }
+  if (/mới|trend|nghệ thuật|sáng tạo/.test(lower)) {
+    return '/icons/clay/icon-sparkles-3d.webp';
+  }
+  if (/yêu thích|mê|cuốn|bếp nhà|chuẩn|sẵn/.test(lower)) {
+    return '/icons/clay/icon-heart-clay-3d.webp';
+  }
+  return '/icons/clay/icon-star-3d.webp';
+};
 
 export const PeachBlossomTag: React.FC<PeachBlossomTagProps> = ({
   tag,
@@ -29,10 +45,9 @@ export const PeachBlossomTag: React.FC<PeachBlossomTagProps> = ({
   iconPosition = 'left',
   className = ''
 }) => {
-  const cleanTag = (tag || '').trim();
+  const cleanTag = stripRawEmojis(tag || '');
   if (!cleanTag) return null;
 
-  // Tự động nhận diện theme màu sắc nếu không truyền
   let effectiveTheme = theme;
   if (!effectiveTheme) {
     const lower = cleanTag.toLowerCase();
@@ -45,30 +60,45 @@ export const PeachBlossomTag: React.FC<PeachBlossomTagProps> = ({
     }
   }
 
-  // Bảng phối màu liền khối cao cấp (viền trắng sắc nét, bóng kính sang trọng)
-  const themeClasses = {
-    pink: 'bg-gradient-to-r from-pink-500 via-rose-500 to-rose-600 text-white shadow-rose-500/25 border-white/80',
-    rose: 'bg-gradient-to-r from-rose-500 via-orange-500 to-rose-600 text-white shadow-rose-500/25 border-white/80',
-    amber: 'bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white shadow-orange-500/25 border-white/80',
-    emerald: 'bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 text-white shadow-emerald-500/25 border-white/80',
-    teal: 'bg-gradient-to-r from-teal-500 via-emerald-500 to-cyan-600 text-white shadow-teal-500/25 border-white/80'
-  }[effectiveTheme] || 'bg-gradient-to-r from-pink-500 via-rose-500 to-rose-600 text-white shadow-rose-500/25 border-white/80';
+  const themeClasses =
+    {
+      pink: 'bg-gradient-to-r from-pink-500 via-rose-500 to-rose-600 text-white shadow-rose-500/25 border-white/80',
+      rose: 'bg-gradient-to-r from-rose-500 via-orange-500 to-rose-600 text-white shadow-rose-500/25 border-white/80',
+      amber: 'bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white shadow-orange-500/25 border-white/80',
+      emerald: 'bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 text-white shadow-emerald-500/25 border-white/80',
+      teal: 'bg-gradient-to-r from-teal-500 via-emerald-500 to-cyan-600 text-white shadow-teal-500/25 border-white/80'
+    }[effectiveTheme] ||
+    'bg-gradient-to-r from-pink-500 via-rose-500 to-rose-600 text-white shadow-rose-500/25 border-white/80';
 
-  // Kích thước chuẩn tỉ lệ
   const sizeClasses = {
     sm: 'h-[22px] px-2 text-[9.5px] sm:text-[10px] gap-1',
-    md: 'h-[26px] px-2.5 text-[10.5px] sm:text-[11px] gap-1.5',
-    lg: 'h-[32px] px-3.5 text-xs sm:text-[12.5px] gap-2'
+    md: 'h-[25px] px-2.5 text-[10px] sm:text-[11px] gap-1.5',
+    lg: 'h-[30px] px-3 text-xs sm:text-[12px] gap-1.5'
   }[size];
+
+  const iconSizeClasses = {
+    sm: 'w-3.5 h-3.5',
+    md: 'w-4 h-4',
+    lg: 'w-4 h-4 sm:w-4.5 sm:h-4.5'
+  }[size];
+
+  const iconSrc = getTagIconSrc(cleanTag);
+  const tagIcon = (
+    <img
+      src={iconSrc}
+      alt=""
+      className={`${iconSizeClasses} object-contain shrink-0 drop-shadow-[0_1px_1.5px_rgba(0,0,0,0.28)]`}
+    />
+  );
 
   return (
     <div
       className={`inline-flex items-center justify-center font-black uppercase tracking-wider rounded-full border shadow-sm select-none transition-all duration-200 shrink-0 hover:scale-105 active:scale-95 leading-none whitespace-nowrap backdrop-blur-xs ${themeClasses} ${sizeClasses} ${className}`}
       title={cleanTag}
     >
-      {iconPosition === 'left' && PEACH_FLOWER_ICON}
-      <span className="drop-shadow-[0_1px_1.5px_rgba(0,0,0,0.4)] pt-[1px]">{cleanTag}</span>
-      {iconPosition === 'right' && PEACH_FLOWER_ICON}
+      {iconPosition === 'left' && tagIcon}
+      <span className="drop-shadow-[0_1px_1.5px_rgba(0,0,0,0.35)] pt-[0.5px]">{cleanTag}</span>
+      {iconPosition === 'right' && tagIcon}
     </div>
   );
 };

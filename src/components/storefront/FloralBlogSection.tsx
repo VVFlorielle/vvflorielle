@@ -31,7 +31,8 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
   return (
     <>
       <section className="container">
-        <div className="flex items-center justify-between pb-3 sm:pb-4">
+        <div className="glass-panel p-4 sm:p-6 md:p-8 bg-gradient-to-br from-emerald-50/70 via-white/85 to-teal-50/60 rounded-[28px] sm:rounded-[34px] border border-emerald-100/85 space-y-4">
+        <div className="flex items-center justify-between">
           <div>
             <h3 className="text-base sm:text-xl font-bold text-slate-900 flex items-center gap-2.5">
               <img src="/icons/clay/icon-book-open-3d.webp" alt="Cẩm nang" className="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0" />
@@ -126,7 +127,7 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
             <div
               key={art.id}
               onClick={() => setSelectedArticle(art)}
-              className="glass-card rounded-[24px] overflow-hidden border border-white/80 cursor-pointer group hover:shadow-xl transition-all flex flex-col justify-between"
+              className="glass-card rounded-[24px] overflow-hidden bg-white/95 border border-emerald-100/80 cursor-pointer group hover:shadow-xl transition-all flex flex-col justify-between"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                 <img
@@ -162,6 +163,7 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
               </div>
             </div>
           ))}
+        </div>
         </div>
       </section>
 

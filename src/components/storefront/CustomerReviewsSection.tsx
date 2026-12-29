@@ -204,8 +204,8 @@ export const CustomerReviewsSection: React.FC = () => {
       <div className="absolute top-10 left-1/4 w-72 h-72 bg-emerald-100/40 rounded-full blur-3xl pointer-events-none -z-10" />
       <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-teal-100/30 rounded-full blur-3xl pointer-events-none -z-10" />
 
-      {/* Unified White Glass Card Container for Reviews (Gộp phần tiêu đề và bảng scorecard vào chung khung trắng nổi bật) */}
-      <div className="bg-white/95 backdrop-blur-xl rounded-[32px] border border-emerald-100/90 shadow-xl shadow-emerald-900/5 p-6 sm:p-10 mb-8 sm:mb-10 transition-all">
+      {/* Unified Soft Tinted Glass Container for Reviews */}
+      <div className="bg-gradient-to-br from-emerald-50/70 via-white/90 to-teal-50/60 backdrop-blur-xl rounded-[32px] border border-emerald-100/90 shadow-xl shadow-emerald-900/5 p-6 sm:p-10 mb-8 sm:mb-10 transition-all">
         {/* 1. Header & Title */}
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10 space-y-2">
           <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-800 tracking-tight leading-tight">
@@ -426,7 +426,7 @@ export const CustomerReviewsSection: React.FC = () => {
       </div>
 
       {/* 4. Framed Reviews Carousel: Exactly 3 Columns in 1 Row on Desktop, Horizontal Scroll (Max 9 Reviews) */}
-      <div className="relative bg-gradient-to-b from-white/95 to-emerald-50/25 backdrop-blur-md rounded-3xl p-3.5 sm:p-6 lg:p-7 border border-emerald-100/90 shadow-md shadow-emerald-900/5">
+      <div className="relative bg-gradient-to-br from-emerald-50/65 via-white/88 to-teal-50/55 backdrop-blur-md rounded-3xl p-3.5 sm:p-6 lg:p-7 border border-emerald-100/90 shadow-md shadow-emerald-900/5">
         {/* Frame Top Header: Title & Navigation Controls */}
         <div className="flex items-center justify-between gap-3 mb-3 pb-3 border-b border-emerald-100/70">
           <div className="flex items-center gap-2">

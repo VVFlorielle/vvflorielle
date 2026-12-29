@@ -83,7 +83,7 @@ export const CategoryPillFilters: React.FC<CategoryPillFiltersProps> = ({
       </div>
 
       {/* Filter and Sorting Control Bar */}
-      <div className="glass-panel p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs rounded-2xl border border-white/90 shadow-md">
+      <div className="glass-panel p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs rounded-2xl bg-gradient-to-r from-emerald-50/75 via-white/90 to-teal-50/65 border border-emerald-100/90 shadow-md">
         {/* Price Filters */}
         <div className="flex items-center gap-1.5 flex-wrap">
           <span className="text-slate-500 dark:text-slate-300 font-medium flex items-center gap-1 mr-1">

@@ -31,7 +31,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
       : heroConfig.ctaSecondaryText;
   return (
     <section className="container pt-4 sm:pt-6">
-      <div className="glass-panel px-4 pt-3.5 pb-6 sm:px-10 sm:pt-4 sm:pb-10 relative overflow-hidden bg-white/85 dark:bg-[#0e1b18]/90 backdrop-blur-2xl rounded-[32px] sm:rounded-[40px] border border-white/95 dark:border-emerald-400/18 shadow-[0_22px_55px_-15px_rgba(15,23,42,0.08),inset_0_1.5px_2px_rgba(255,255,255,1)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.12)] text-center transition-all duration-300">
+      <div className="glass-panel px-4 pt-3.5 pb-6 sm:px-10 sm:pt-4 sm:pb-10 relative overflow-hidden bg-gradient-to-br from-emerald-50/75 via-white/90 to-teal-50/65 dark:bg-[#0e1b18]/90 backdrop-blur-2xl rounded-[32px] sm:rounded-[40px] border border-emerald-100/90 dark:border-emerald-400/18 shadow-[0_22px_55px_-15px_rgba(15,23,42,0.08),inset_0_1.5px_2px_rgba(255,255,255,1)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.12)] text-center transition-all duration-300">
         {/* 1. ARTISTIC BOTANICAL CORNER FLOWERS (2 Top Corners: Roses, Peonies & Leaves) */}
         <FloralCornerTopLeft className="absolute -top-1 -left-1 sm:top-0 sm:left-0 w-16 h-16 sm:w-28 sm:h-28 lg:w-36 lg:h-36 z-0 opacity-90 transition-transform duration-500 hover:scale-105 pointer-events-none" />
         <FloralCornerTopRight className="absolute -top-1 -right-1 sm:top-0 sm:right-0 w-16 h-16 sm:w-28 sm:h-28 lg:w-36 lg:h-36 z-0 opacity-90 transition-transform duration-500 hover:scale-105 pointer-events-none" />

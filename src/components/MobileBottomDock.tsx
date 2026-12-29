@@ -368,17 +368,18 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
       )}
 
       {/* ================================================================
-          POPOVER 1: MẪU HOA & DỊCH VỤ (FLOATING CARD TRÊN THANH DOCK)
+          POPOVER 1: MẪU HOA & DỊCH VỤ (MOBILE/TABLET TRÊN DOCK | DESKTOP GIỮA MÀN HÌNH)
           ================================================================ */}
       {isCategorySheetOpen && (
-        <div className="md:hidden">
+        <div>
           {/* Backdrop mờ nhẹ, click vào đóng menu */}
           <div
             className="fixed inset-0 z-[9991] bg-slate-900/40 backdrop-blur-xs transition-opacity duration-200 pointer-events-auto"
             onClick={() => setIsCategorySheetOpen(false)}
           />
-          {/* Floating Card nổi ngay phía trên thanh Dock */}
-          <div className="fixed bottom-[74px] sm:bottom-[82px] left-3 right-3 max-w-[420px] mx-auto z-[9992] p-4 bg-white/95 backdrop-blur-2xl rounded-[28px] border border-white/90 shadow-[0_16px_40px_rgba(0,0,0,0.18)] space-y-3 max-h-[74vh] overflow-y-auto animate-in fade-in zoom-in-95 slide-in-from-bottom-3 duration-200">
+          {/* Floating Card: Sát trên Dock ở Mobile/Tablet, căn giữa màn hình ở Desktop */}
+          <div className="fixed inset-x-3 bottom-[74px] sm:bottom-[82px] md:inset-0 md:flex md:items-center md:justify-center md:p-6 z-[9992] pointer-events-none">
+            <div className="w-full max-w-[420px] md:max-w-[500px] mx-auto pointer-events-auto p-4 sm:p-5 bg-white/95 backdrop-blur-2xl rounded-[28px] border border-white/90 shadow-[0_16px_40px_rgba(0,0,0,0.22)] space-y-3 max-h-[74vh] md:max-h-[82vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200">
             {/* Header popup */}
             <div className="relative flex items-center justify-between pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
@@ -510,22 +511,24 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 </div>
               </div>
             </div>
+            </div>
           </div>
         </div>
       )}
 
       {/* ================================================================
-          POPOVER 2: TIỆN ÍCH & TRA CỨU (FLOATING CARD TRÊN THANH DOCK)
+          POPOVER 2: TIỆN ÍCH & TRA CỨU (MOBILE/TABLET TRÊN DOCK | DESKTOP GIỮA MÀN HÌNH)
           ================================================================ */}
       {isUtilityMenuOpen && (
-        <div className="md:hidden">
+        <div>
           {/* Backdrop mờ nhẹ, click vào đóng menu */}
           <div
             className="fixed inset-0 z-[9991] bg-slate-900/40 backdrop-blur-xs transition-opacity duration-200 pointer-events-auto"
             onClick={() => setIsUtilityMenuOpen(false)}
           />
-          {/* Floating Card nổi ngay phía trên thanh Dock */}
-          <div className="fixed bottom-[74px] sm:bottom-[82px] left-3 right-3 max-w-[420px] mx-auto z-[9992] p-4 bg-white/95 backdrop-blur-2xl rounded-[28px] border border-white/90 shadow-[0_16px_40px_rgba(0,0,0,0.18)] space-y-2.5 max-h-[74vh] overflow-y-auto animate-in fade-in zoom-in-95 slide-in-from-bottom-3 duration-200">
+          {/* Floating Card: Sát trên Dock ở Mobile/Tablet, căn giữa màn hình ở Desktop */}
+          <div className="fixed inset-x-3 bottom-[74px] sm:bottom-[82px] md:inset-0 md:flex md:items-center md:justify-center md:p-6 z-[9992] pointer-events-none">
+            <div className="w-full max-w-[420px] md:max-w-[500px] mx-auto pointer-events-auto p-4 sm:p-5 bg-white/95 backdrop-blur-2xl rounded-[28px] border border-white/90 shadow-[0_16px_40px_rgba(0,0,0,0.22)] space-y-2.5 max-h-[74vh] md:max-h-[82vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200">
             {/* Header popup */}
             <div className="relative flex items-center justify-between pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
@@ -654,6 +657,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               </div>
               <img src="/icons/2d-clean/icon-download-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
             </div>
+            </div>
           </div>
         </div>
       )}
@@ -662,7 +666,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
           DOCK CHÍNH (5 NÚT CÔNG KHAI KHI GUEST / 5 NÚT ĐIỀU HÀNH KHI LOGGED IN)
           ================================================================ */}
       <nav
-        className={`management-bottom-nav md:hidden ${hidden && !isTouched ? 'management-nav-hidden' : ''}`}
+        className={`management-bottom-nav ${hidden && !isTouched ? 'management-nav-hidden' : ''}`}
         aria-label="Thanh điều hướng chính"
         onTouchStart={handleUserInteract}
         onMouseEnter={handleUserInteract}

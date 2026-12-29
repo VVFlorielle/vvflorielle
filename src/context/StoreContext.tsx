@@ -820,7 +820,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const setIsCartOpen = (open: boolean) => {
     if (open && !featureFlags.canUseCart) {
       _setIsCartOpen(false);
-      showToast('Website đang ở Chế độ Trưng bày. Bạn có thể lưu mẫu vào Bộ sưu tập hoặc nhắn Zalo tư vấn!', 'info');
+      showToast('Đang ở chế độ Trưng Bày — hãy lưu yêu thích hoặc nhắn Zalo tư vấn', 'info');
       return;
     }
     _setIsCartOpen(open);
@@ -958,7 +958,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setIsDoubleDaySimulated((prev) => {
       const next = val !== undefined ? val : !prev;
       localStorage.setItem('vvf_sim_doubleday', String(next));
-      showToast(next ? '🔥 Đã BẬT sự kiện Ngày Đôi (Hiển thị 5 tầng voucher)!' : 'Đã TẮT sự kiện Ngày Đôi', 'info');
+      pushStoreFeatureFlagsToNeon({ isDoubleDaySimulated: next }).catch(() => {});
+      showToast(next ? 'Đã bật sự kiện Ngày Đôi!' : 'Đã tắt sự kiện Ngày Đôi', 'info');
       return next;
     });
   };
@@ -967,7 +968,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setIsFlashSaleSimulated((prev) => {
       const next = val !== undefined ? val : !prev;
       localStorage.setItem('vvf_sim_flashsale', String(next));
-      showToast(next ? '⚡ Đã BẬT Giờ Vàng Flash Sale (Kích hoạt đếm ngược & voucher)!' : 'Đã TẮT Giờ Vàng Flash Sale', 'info');
+      pushStoreFeatureFlagsToNeon({ isFlashSaleSimulated: next }).catch(() => {});
+      showToast(next ? 'Đã bật Giờ Vàng Flash Sale!' : 'Đã tắt Giờ Vàng Flash Sale', 'info');
       return next;
     });
   };
@@ -976,7 +978,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setIsHolidaySimulated((prev) => {
       const next = val !== undefined ? val : !prev;
       localStorage.setItem('vvf_sim_holiday', String(next));
-      showToast(next ? '🏮 Đã BẬT sự kiện Mùng 1 / Rằm / Payday!' : 'Đã TẮT sự kiện Mùng 1 / Rằm / Payday', 'info');
+      pushStoreFeatureFlagsToNeon({ isHolidaySimulated: next }).catch(() => {});
+      showToast(next ? 'Đã bật sự kiện Mùng 1 / Rằm!' : 'Đã tắt sự kiện Mùng 1 / Rằm', 'info');
       return next;
     });
   };
@@ -1449,27 +1452,97 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [featureFlags.canUseCart, isCartOpen]);
 
-  // Sync Store Compliance Mode & Feature Flags across devices via Neon
+  // Sync Store Settings, Branding (2 corners, mascot, logos, colors) & CMS across devices via Neon
   useEffect(() => {
     let active = true;
     fetchStoreFeatureFlagsFromNeon().then((remoteCfg) => {
       if (!active || !remoteCfg) return;
+      const remoteSettings =
+        remoteCfg.settings && typeof remoteCfg.settings === 'object' ? remoteCfg.settings : remoteCfg;
       setSettings((prev) => {
+        const sanitizedRemote = { ...remoteSettings } as Record<string, any>;
+        delete sanitizedRemote.securityPin;
+        delete sanitizedRemote.securityPinHash;
+        delete sanitizedRemote.masterRecoveryKey;
+        delete sanitizedRemote.geminiApiKey;
+        delete sanitizedRemote.settings;
+        delete sanitizedRemote.heroConfig;
+        delete sanitizedRemote.categories;
+        delete sanitizedRemote.contactChannels;
+        delete sanitizedRemote.marqueeAnnouncements;
+        delete sanitizedRemote.promotions;
+        delete sanitizedRemote.articles;
+        delete sanitizedRemote.reviews;
         const next: ShopSettings = {
           ...prev,
-          ...(remoteCfg.siteComplianceMode ? { siteComplianceMode: remoteCfg.siteComplianceMode } : {}),
-          ...(typeof remoteCfg.enableCartAndOrdering === 'boolean' ? { enableCartAndOrdering: remoteCfg.enableCartAndOrdering } : {}),
-          ...(typeof remoteCfg.enableWishlistCollection === 'boolean' ? { enableWishlistCollection: remoteCfg.enableWishlistCollection } : {}),
-          ...(typeof remoteCfg.enableFlashSaleCampaigns === 'boolean' ? { enableFlashSaleCampaigns: remoteCfg.enableFlashSaleCampaigns } : {}),
-          ...(typeof remoteCfg.enableVoucherSystem === 'boolean' ? { enableVoucherSystem: remoteCfg.enableVoucherSystem } : {}),
-          ...(typeof remoteCfg.enableCustomerAccounts === 'boolean' ? { enableCustomerAccounts: remoteCfg.enableCustomerAccounts } : {}),
-          ...(typeof remoteCfg.enableAiAssistant === 'boolean' ? { enableAiAssistant: remoteCfg.enableAiAssistant } : {}),
-          ...(typeof remoteCfg.bctVerifiedBadgeUrl === 'string' ? { bctVerifiedBadgeUrl: remoteCfg.bctVerifiedBadgeUrl } : {}),
-          ...(typeof remoteCfg.businessOwnerInfo === 'string' ? { businessOwnerInfo: remoteCfg.businessOwnerInfo } : {})
+          ...sanitizedRemote
         };
         localStorage.setItem('vvf_settings', JSON.stringify(next));
         return next;
       });
+      if (remoteCfg.heroConfig && typeof remoteCfg.heroConfig === 'object') {
+        setHeroConfig((prev) => {
+          const nextHero = { ...prev, ...remoteCfg.heroConfig };
+          localStorage.setItem('vvf_hero', JSON.stringify(nextHero));
+          return nextHero;
+        });
+      }
+      if (Array.isArray(remoteCfg.categories)) {
+        setCategories(remoteCfg.categories);
+        localStorage.setItem('vvf_categories', JSON.stringify(remoteCfg.categories));
+      }
+      if (Array.isArray(remoteCfg.contactChannels)) {
+        setContactChannels(remoteCfg.contactChannels);
+        localStorage.setItem('vvf_contact_channels', JSON.stringify(remoteCfg.contactChannels));
+      }
+      if (Array.isArray(remoteCfg.marqueeAnnouncements)) {
+        setMarqueeAnnouncements(remoteCfg.marqueeAnnouncements);
+        localStorage.setItem('vvf_marquee_announcements', JSON.stringify(remoteCfg.marqueeAnnouncements));
+      }
+      if (Array.isArray(remoteCfg.promotions)) {
+        setPromotions(remoteCfg.promotions);
+        localStorage.setItem('vvf_promotions', JSON.stringify(remoteCfg.promotions));
+      }
+      if (Array.isArray(remoteCfg.articles)) {
+        setArticles(remoteCfg.articles);
+        localStorage.setItem('vvf_articles', JSON.stringify(remoteCfg.articles));
+      }
+      if (Array.isArray(remoteCfg.reviews)) {
+        setReviews(remoteCfg.reviews);
+        localStorage.setItem('vvf_reviews', JSON.stringify(remoteCfg.reviews));
+      }
+      if (typeof remoteCfg.isDoubleDaySimulated === 'boolean') {
+        setIsDoubleDaySimulated(remoteCfg.isDoubleDaySimulated);
+        localStorage.setItem('vvf_sim_doubleday', String(remoteCfg.isDoubleDaySimulated));
+      }
+      if (typeof remoteCfg.isFlashSaleSimulated === 'boolean') {
+        setIsFlashSaleSimulated(remoteCfg.isFlashSaleSimulated);
+        localStorage.setItem('vvf_sim_flashsale', String(remoteCfg.isFlashSaleSimulated));
+      }
+      if (typeof remoteCfg.isHolidaySimulated === 'boolean') {
+        setIsHolidaySimulated(remoteCfg.isHolidaySimulated);
+        localStorage.setItem('vvf_sim_holiday', String(remoteCfg.isHolidaySimulated));
+      }
+      if (typeof remoteCfg.specialHoursSurchargeRate === 'number') {
+        setSpecialHoursSurchargeRate(remoteCfg.specialHoursSurchargeRate);
+        localStorage.setItem('vvf_special_hours_surcharge', String(remoteCfg.specialHoursSurchargeRate));
+      }
+      if (remoteCfg.shiftHours && typeof remoteCfg.shiftHours === 'object') {
+        setShiftHours(remoteCfg.shiftHours);
+        localStorage.setItem('vvf_shift_hours', JSON.stringify(remoteCfg.shiftHours));
+      }
+      if (remoteCfg.weatherSurcharges && typeof remoteCfg.weatherSurcharges === 'object') {
+        setWeatherSurcharges(remoteCfg.weatherSurcharges);
+        localStorage.setItem('vvf_weather_surcharges', JSON.stringify(remoteCfg.weatherSurcharges));
+      }
+      if (remoteCfg.shiftSurcharges && typeof remoteCfg.shiftSurcharges === 'object') {
+        setShiftSurcharges(remoteCfg.shiftSurcharges);
+        localStorage.setItem('vvf_shift_surcharges', JSON.stringify(remoteCfg.shiftSurcharges));
+      }
+      if (remoteCfg.weatherState && typeof remoteCfg.weatherState === 'object') {
+        setWeatherState(remoteCfg.weatherState);
+        localStorage.setItem('vvf_weather_state', JSON.stringify(remoteCfg.weatherState));
+      }
     });
     return () => {
       active = false;
@@ -1557,7 +1630,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const updateSpecialHoursSurchargeRate = (fee: number) => {
     setSpecialHoursSurchargeRate(fee);
     localStorage.setItem('vvf_special_hours_surcharge', fee.toString());
-    showToast(`Đã cập nhật mức phụ phí giao ngoài giờ: +${fee.toLocaleString('vi-VN')}₫`, 'success');
+    pushStoreFeatureFlagsToNeon({ specialHoursSurchargeRate: fee }).catch(() => {});
+    showToast(`Phụ phí ngoài giờ: +${fee.toLocaleString('vi-VN')}₫`, 'success');
   };
 
   // Giờ hoạt động tiệm theo 2 ca (Ca sáng: 07:30-11:30, Ca chiều/tối: 13:00-22:00)
@@ -1580,15 +1654,19 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setShiftHours(newShifts);
     localStorage.setItem('vvf_shift_hours', JSON.stringify(newShifts));
     const newOpeningHoursStr = `${newShifts.shift1Start} - ${newShifts.shift1End} & ${newShifts.shift2Start} - ${newShifts.shift2End} (Hằng ngày)`;
-    setSettings((prev) => ({
-      ...prev,
-      openingHours: newOpeningHoursStr,
-      shift1Start: newShifts.shift1Start,
-      shift1End: newShifts.shift1End,
-      shift2Start: newShifts.shift2Start,
-      shift2End: newShifts.shift2End
-    }));
-    showToast(`Đã cập nhật giờ hoạt động: ${newOpeningHoursStr}`, 'success');
+    setSettings((prev) => {
+      const nextSettings = {
+        ...prev,
+        openingHours: newOpeningHoursStr,
+        shift1Start: newShifts.shift1Start,
+        shift1End: newShifts.shift1End,
+        shift2Start: newShifts.shift2Start,
+        shift2End: newShifts.shift2End
+      };
+      pushStoreFeatureFlagsToNeon({ shiftHours: newShifts, settings: { ...nextSettings, securityPin: undefined, securityPinHash: undefined, masterRecoveryKey: undefined, geminiApiKey: undefined } }).catch(() => {});
+      return nextSettings;
+    });
+    showToast(`Đã cập nhật giờ mở cửa: ${newOpeningHoursStr}`, 'success');
   };
 
   // Mức phụ phí riêng cho từng loại thời tiết (Mặc định tạm 5k)
@@ -1606,6 +1684,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const updated = { ...weatherSurcharges, [condition]: fee };
     setWeatherSurcharges(updated);
     localStorage.setItem('vvf_weather_surcharges', JSON.stringify(updated));
+    pushStoreFeatureFlagsToNeon({ weatherSurcharges: updated }).catch(() => {});
     // Nếu điều kiện thời tiết hiện tại trùng khớp, cập nhật luôn
     if (weatherState.condition === condition) {
       updateWeatherState(condition, fee, weatherState.label, weatherState.note);
@@ -1628,8 +1707,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const updateShiftSurcharges = (surcharges: { nightEarly: number; noon: number }) => {
     setShiftSurcharges(surcharges);
     localStorage.setItem('vvf_shift_surcharges', JSON.stringify(surcharges));
+    pushStoreFeatureFlagsToNeon({ shiftSurcharges: surcharges }).catch(() => {});
     setSpecialHoursSurchargeRate(surcharges.nightEarly);
-    showToast('Đã lưu phụ phí ngoài giờ theo ca!', 'success');
+    showToast('Đã lưu phụ phí ngoài giờ!', 'success');
   };
 
   const [toasts, setToasts] = useState<ToastNotice[]>([]);
@@ -1978,13 +2058,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [isFlashSaleSimulated, customer?.id]);
 
-  // Toast Notifier (Chỉ hiển thị tối đa 1 thông báo đồng thời, bóng kính trong suốt tự ẩn sau 2s, xuyên click)
+  // Toast Notifier (Đọc vừa mắt dựa theo độ dài chữ: 2.8s - 4.4s, hỗ trợ chạm để tắt)
   const showToast = (message: string, type: 'success' | 'info' | 'error' = 'success') => {
     const id = Date.now().toString() + Math.random().toString(36).substring(2, 6);
     setToasts([{ id, message, type }]);
+    const durationMs = message.length > 68 ? 4400 : message.length > 42 ? 3600 : 2800;
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 2000);
+    }, durationMs);
   };
 
   const dismissToast = (id?: string) => {
@@ -2416,22 +2497,38 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       id,
       order: item.order || marqueeAnnouncements.length + 1
     };
-    setMarqueeAnnouncements((prev) => [...prev, newItem]);
+    setMarqueeAnnouncements((prev) => {
+      const next = [...prev, newItem];
+      pushStoreFeatureFlagsToNeon({ marqueeAnnouncements: next }).catch(() => {});
+      return next;
+    });
     showToast('Đã thêm nội dung chạy mới!', 'success');
   };
 
   const updateMarqueeItem = (id: string, updates: Partial<MarqueeItem>) => {
-    setMarqueeAnnouncements((prev) => prev.map((m) => (m.id === id ? { ...m, ...updates } : m)));
+    setMarqueeAnnouncements((prev) => {
+      const next = prev.map((m) => (m.id === id ? { ...m, ...updates } : m));
+      pushStoreFeatureFlagsToNeon({ marqueeAnnouncements: next }).catch(() => {});
+      return next;
+    });
     showToast('Đã cập nhật nội dung chạy!', 'success');
   };
 
   const deleteMarqueeItem = (id: string) => {
-    setMarqueeAnnouncements((prev) => prev.filter((m) => m.id !== id));
+    setMarqueeAnnouncements((prev) => {
+      const next = prev.filter((m) => m.id !== id);
+      pushStoreFeatureFlagsToNeon({ marqueeAnnouncements: next }).catch(() => {});
+      return next;
+    });
     showToast('Đã xóa nội dung chạy!', 'info');
   };
 
   const toggleMarqueeItem = (id: string) => {
-    setMarqueeAnnouncements((prev) => prev.map((m) => (m.id === id ? { ...m, isEnabled: !m.isEnabled } : m)));
+    setMarqueeAnnouncements((prev) => {
+      const next = prev.map((m) => (m.id === id ? { ...m, isEnabled: !m.isEnabled } : m));
+      pushStoreFeatureFlagsToNeon({ marqueeAnnouncements: next }).catch(() => {});
+      return next;
+    });
   };
 
   const dismissPointsCelebrationModal = () => {
@@ -2520,7 +2617,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     isFlashDeal = false
   ) => {
     if (!featureFlags.canUseCart) {
-      showToast('Website đang ở Chế độ Trưng bày. Bạn có thể lưu mẫu vào Bộ sưu tập hoặc nhắn Zalo để được tư vấn!', 'info');
+      showToast('Đang ở chế độ Trưng Bày — hãy lưu yêu thích hoặc nhắn Zalo tư vấn', 'info');
       return;
     }
     setCart((prev) => {
@@ -2869,6 +2966,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // Category Operations
   const updateCategories = (newCats: FlowerCategory[]) => {
     setCategories(newCats);
+    pushStoreFeatureFlagsToNeon({ categories: newCats }).catch(() => {});
     showToast('Đã lưu danh mục hoa!', 'success');
   };
 
@@ -2879,22 +2977,38 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       id: `channel-${Date.now().toString().slice(-4)}`,
       order: contactChannels.length + 1
     };
-    setContactChannels((prev) => [...prev, newChannel]);
-    showToast(`Đã thêm kênh liên hệ "${newChannel.label}"!`);
+    setContactChannels((prev) => {
+      const next = [...prev, newChannel];
+      pushStoreFeatureFlagsToNeon({ contactChannels: next }).catch(() => {});
+      return next;
+    });
+    showToast(`Đã thêm "${newChannel.label}"!`);
   };
 
   const updateContactChannel = (id: string, updates: Partial<ContactChannel>) => {
-    setContactChannels((prev) => prev.map((c) => (c.id === id ? { ...c, ...updates } : c)));
+    setContactChannels((prev) => {
+      const next = prev.map((c) => (c.id === id ? { ...c, ...updates } : c));
+      pushStoreFeatureFlagsToNeon({ contactChannels: next }).catch(() => {});
+      return next;
+    });
     showToast('Đã cập nhật kênh liên hệ!');
   };
 
   const deleteContactChannel = (id: string) => {
-    setContactChannels((prev) => prev.filter((c) => c.id !== id));
+    setContactChannels((prev) => {
+      const next = prev.filter((c) => c.id !== id);
+      pushStoreFeatureFlagsToNeon({ contactChannels: next }).catch(() => {});
+      return next;
+    });
     showToast('Đã xóa kênh liên hệ', 'info');
   };
 
   const toggleContactChannel = (id: string) => {
-    setContactChannels((prev) => prev.map((c) => (c.id === id ? { ...c, isEnabled: !c.isEnabled } : c)));
+    setContactChannels((prev) => {
+      const next = prev.map((c) => (c.id === id ? { ...c, isEnabled: !c.isEnabled } : c));
+      pushStoreFeatureFlagsToNeon({ contactChannels: next }).catch(() => {});
+      return next;
+    });
   };
 
   // Order Operations
@@ -4776,7 +4890,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     };
     setWeatherState(newState);
     localStorage.setItem('vvf_weather_state', JSON.stringify(newState));
-    showToast(`Đã cập nhật thời tiết: ${label} (${surcharge > 0 ? `+${surcharge.toLocaleString('vi-VN')}₫` : 'Không phụ phí'})`, 'success');
+    pushStoreFeatureFlagsToNeon({ weatherState: newState }).catch(() => {});
+    showToast(`Thời tiết: ${label} (${surcharge > 0 ? `+${surcharge.toLocaleString('vi-VN')}₫` : 'Không phụ phí'})`, 'success');
   };
 
   const updateAdminWeatherMascotIcon = (iconUrl: string) => {
@@ -5290,8 +5405,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const approveReview = (id: string, autoReply?: string) => {
-    setReviews((prev) =>
-      prev.map((r) => {
+    setReviews((prev) => {
+      const next = prev.map((r) => {
         if (r.id === id) {
           const defaultReply =
             r.adminReply ||
@@ -5299,38 +5414,48 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             `Dạ V&V Florielle xin chân thành cảm ơn quý khách ${r.customerName} đã tin tưởng chọn hoa tại tiệm! Kính chúc bạn luôn an vui, ngập tràn may mắn và hạnh phúc! 🌸`;
           return {
             ...r,
-            status: 'APPROVED',
+            status: 'APPROVED' as const,
             adminReply: defaultReply,
             adminRepliedAt: r.adminRepliedAt || new Date().toLocaleDateString('vi-VN')
           };
         }
         return r;
-      })
-    );
-    showToast('Đã duyệt đánh giá hiển thị lên trang chủ!', 'success');
+      });
+      pushStoreFeatureFlagsToNeon({ reviews: next }).catch(() => {});
+      return next;
+    });
+    showToast('Đã duyệt đánh giá hiển thị lên web!', 'success');
   };
 
   const hideReview = (id: string) => {
-    setReviews((prev) =>
-      prev.map((r) => (r.id === id ? { ...r, status: 'HIDDEN' } : r))
-    );
-    showToast('Đã ẩn đánh giá khỏi trang chủ.', 'info');
+    setReviews((prev) => {
+      const next = prev.map((r) => (r.id === id ? { ...r, status: 'HIDDEN' as const } : r));
+      pushStoreFeatureFlagsToNeon({ reviews: next }).catch(() => {});
+      return next;
+    });
+    showToast('Đã ẩn đánh giá.', 'info');
   };
 
   const togglePinReview = (id: string) => {
-    setReviews((prev) =>
-      prev.map((r) => (r.id === id ? { ...r, isPinned: !r.isPinned } : r))
-    );
+    setReviews((prev) => {
+      const next = prev.map((r) => (r.id === id ? { ...r, isPinned: !r.isPinned } : r));
+      pushStoreFeatureFlagsToNeon({ reviews: next }).catch(() => {});
+      return next;
+    });
   };
 
   const deleteReview = (id: string) => {
-    setReviews((prev) => prev.filter((r) => r.id !== id));
-    showToast('Đã xóa đánh giá khỏi hệ thống.', 'info');
+    setReviews((prev) => {
+      const next = prev.filter((r) => r.id !== id);
+      pushStoreFeatureFlagsToNeon({ reviews: next }).catch(() => {});
+      return next;
+    });
+    showToast('Đã xóa đánh giá.', 'info');
   };
 
   const replyReview = (id: string, replyText: string) => {
-    setReviews((prev) =>
-      prev.map((r) =>
+    setReviews((prev) => {
+      const next = prev.map((r) =>
         r.id === id
           ? {
               ...r,
@@ -5338,9 +5463,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               adminRepliedAt: new Date().toLocaleDateString('vi-VN')
             }
           : r
-      )
-    );
-    showToast('Đã lưu phản hồi đánh giá của tiệm!', 'success');
+      );
+      pushStoreFeatureFlagsToNeon({ reviews: next }).catch(() => {});
+      return next;
+    });
+    showToast('Đã lưu phản hồi đánh giá!', 'success');
   };
 
   const addManualReview = (data: Omit<CustomerReview, 'id' | 'createdAt'>) => {
@@ -5349,8 +5476,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       id: `rev-manual-${Date.now()}`,
       createdAt: new Date().toLocaleDateString('vi-VN')
     };
-    setReviews((prev) => [newRev, ...prev]);
-    showToast('Đã thêm đánh giá khách hàng thành công!', 'success');
+    setReviews((prev) => {
+      const next = [newRev, ...prev];
+      pushStoreFeatureFlagsToNeon({ reviews: next }).catch(() => {});
+      return next;
+    });
+    showToast('Đã thêm đánh giá mới!', 'success');
   };
 
   // Security Event Logger (Security Audit Trail)
@@ -5889,30 +6020,23 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setSettings((prev) => {
       const next = { ...prev, ...newSettings };
       localStorage.setItem('vvf_settings', JSON.stringify(next));
-      const complianceKeys = [
-        'siteComplianceMode',
-        'enableCartAndOrdering',
-        'enableWishlistCollection',
-        'enableFlashSaleCampaigns',
-        'enableVoucherSystem',
-        'enableCustomerAccounts',
-        'enableAiAssistant',
-        'bctVerifiedBadgeUrl',
-        'businessOwnerInfo'
-      ];
-      if (complianceKeys.some((k) => k in newSettings)) {
-        pushStoreFeatureFlagsToNeon({
-          siteComplianceMode: next.siteComplianceMode || 'CATALOGUE',
-          enableCartAndOrdering: next.enableCartAndOrdering !== false,
-          enableWishlistCollection: next.enableWishlistCollection !== false,
-          enableFlashSaleCampaigns: next.enableFlashSaleCampaigns !== false,
-          enableVoucherSystem: next.enableVoucherSystem !== false,
-          enableCustomerAccounts: next.enableCustomerAccounts !== false,
-          enableAiAssistant: next.enableAiAssistant !== false,
-          bctVerifiedBadgeUrl: next.bctVerifiedBadgeUrl || '',
-          businessOwnerInfo: next.businessOwnerInfo || ''
-        }).catch(() => {});
-      }
+      const safeSettings = { ...next } as Record<string, any>;
+      delete safeSettings.securityPin;
+      delete safeSettings.securityPinHash;
+      delete safeSettings.masterRecoveryKey;
+      delete safeSettings.geminiApiKey;
+      pushStoreFeatureFlagsToNeon({
+        siteComplianceMode: next.siteComplianceMode || 'CATALOGUE',
+        enableCartAndOrdering: next.enableCartAndOrdering !== false,
+        enableWishlistCollection: next.enableWishlistCollection !== false,
+        enableFlashSaleCampaigns: next.enableFlashSaleCampaigns !== false,
+        enableVoucherSystem: next.enableVoucherSystem !== false,
+        enableCustomerAccounts: next.enableCustomerAccounts !== false,
+        enableAiAssistant: next.enableAiAssistant !== false,
+        bctVerifiedBadgeUrl: next.bctVerifiedBadgeUrl || '',
+        businessOwnerInfo: next.businessOwnerInfo || '',
+        settings: safeSettings
+      }).catch(() => {});
       return next;
     });
     showToast('Đã lưu cấu hình cửa hàng!', 'success');
@@ -5930,7 +6054,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (merged.length !== existing.length) {
       setCustomer((prev) => (prev ? { ...prev, savedCollectionProductIds: merged } : null));
       setCustomers((prev) => prev.map((c) => (c.id === customer.id ? { ...c, savedCollectionProductIds: merged } : c)));
-      showToast(`❤️ Đã gộp ${merged.length - existing.length} mẫu hoa từ Cookie trình duyệt vào Tài khoản!`, 'success');
+      showToast(`Đã đồng bộ ${merged.length - existing.length} mẫu vào tài khoản!`, 'success');
     }
     clearGuestCollectionCookie();
     setGuestCollectionIds([]);
@@ -5952,7 +6076,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const toggleProductInCollection = (productId: string): boolean => {
     if (!featureFlags.canUseCollection) {
-      showToast('Tính năng Bộ sưu tập hiện đang tạm tắt.', 'info');
+      showToast('Bộ sưu tập hiện đang tạm tắt.', 'info');
       return false;
     }
     if (!customer) {
@@ -5964,8 +6088,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       writeGuestCollectionCookie(nextIds);
       showToast(
         alreadySaved
-          ? 'Đã xóa mẫu khỏi Bộ sưu tập trên trình duyệt.'
-          : '❤️ Đã lưu vào Bộ sưu tập (Cookie trình duyệt — xóa app/cookie là mất). Đăng nhập để lưu vĩnh viễn!',
+          ? 'Đã xóa khỏi Bộ sưu tập.'
+          : 'Đã lưu tạm vào Bộ sưu tập (đăng nhập để giữ vĩnh viễn)',
         alreadySaved ? 'info' : 'success'
       );
       return !alreadySaved;
@@ -5976,7 +6100,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setCustomer((prev) => (prev ? { ...prev, savedCollectionProductIds: nextIds } : null));
     setCustomers((prev) => prev.map((c) => (c.id === customer.id ? { ...c, savedCollectionProductIds: nextIds } : c)));
     showToast(
-      alreadySaved ? 'Đã xóa mẫu khỏi Bộ sưu tập cá nhân.' : '❤️ Đã lưu vào Bộ sưu tập trong Tài khoản!',
+      alreadySaved ? 'Đã xóa khỏi Bộ sưu tập cá nhân.' : 'Đã lưu vào Bộ sưu tập tài khoản!',
       alreadySaved ? 'info' : 'success'
     );
     return !alreadySaved;
@@ -5990,10 +6114,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     window.dispatchEvent(new CustomEvent('vv-open-customer-collection'));
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (!customer) {
-      showToast(
-        'Bạn chưa đăng nhập! Đăng nhập để lưu đồng bộ vào tài khoản, hoặc đóng để xem Bộ sưu tập lưu tạm trên Cookie trình duyệt.',
-        'info'
-      );
+      showToast('Chưa đăng nhập — đang xem Bộ sưu tập tạm trên máy.', 'info');
       setAuthModalMode('customer');
       setIsAuthModalOpen(true);
     }
@@ -6003,6 +6124,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setHeroConfig((prev) => {
       const next = { ...prev, ...cfg };
       localStorage.setItem('vvf_hero', JSON.stringify(next));
+      pushStoreFeatureFlagsToNeon({ heroConfig: next }).catch(() => {});
       return next;
     });
     showToast('Đã cập nhật banner chính!', 'success');
@@ -6011,13 +6133,15 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const updatePromotions = (promos: PromotionItem[]) => {
     setPromotions(promos);
     localStorage.setItem('vvf_promotions', JSON.stringify(promos));
-    showToast('Đã cập nhật chương trình khuyến mãi!', 'success');
+    pushStoreFeatureFlagsToNeon({ promotions: promos }).catch(() => {});
+    showToast('Đã cập nhật khuyến mãi!', 'success');
   };
 
   const updateArticles = (arts: BlogArticle[]) => {
     setArticles(arts);
     localStorage.setItem('vvf_articles', JSON.stringify(arts));
-    showToast('Đã cập nhật cẩm nang hoa tươi!', 'success');
+    pushStoreFeatureFlagsToNeon({ articles: arts }).catch(() => {});
+    showToast('Đã cập nhật cẩm nang hoa!', 'success');
   };
 
   return (

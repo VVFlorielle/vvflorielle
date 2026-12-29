@@ -54,7 +54,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   return (
     <div
       onClick={() => setSelectedProduct(product)}
-      className="glass-card rounded-[20px] sm:rounded-[24px] border border-white/80 bg-white/75 backdrop-blur-xl flex flex-col justify-between overflow-hidden cursor-pointer group hover:shadow-xl transition-all"
+      className="glass-card rounded-[20px] sm:rounded-[24px] border border-emerald-100/85 bg-white/95 backdrop-blur-xl flex flex-col justify-between overflow-hidden cursor-pointer group hover:shadow-xl transition-all"
     >
       {/* Top Media Container - REAL PHOTOGRAPHY IMAGE */}
       <div className="relative p-2 sm:p-2.5">
