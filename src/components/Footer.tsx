@@ -28,7 +28,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
     <footer className="mt-4 pb-24 md:pb-10 text-slate-600 dark:text-slate-300 select-none">
       <div className="w-full max-w-7xl mx-auto px-2 sm:px-6 space-y-3 sm:space-y-5">
         {/* 1. TOP 4 COMMITMENT FEATURE CARDS — Độc lập phía trên khung Footer (2x2 Mobile/Tablet, 4x1 Desktop) */}
-        <div className="glass-panel p-2.5 sm:p-3.5 md:p-4 rounded-[24px] sm:rounded-[30px] bg-gradient-to-br from-emerald-50/70 via-white/85 to-teal-50/60 border border-emerald-100/85 grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3.5 md:gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3.5 md:gap-4">
             {/* Card 1: Khu Vực / Giao Hỏa Tốc */}
             <div
               onClick={() => onOpenPopup && onOpenPopup('locations')}
@@ -128,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
           </div>
 
         {/* 2. MAIN UNIFIED FOOTER PANEL */}
-        <div className="rounded-[22px] sm:rounded-[36px] glass-panel bg-gradient-to-br from-emerald-50/75 via-white/88 to-teal-50/65 p-2.5 sm:p-6 md:p-8 space-y-3 sm:space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.06),inset_0_1.5px_1px_rgba(255,255,255,1)] border border-emerald-100/90 dark:border-white/15">
+        <div className="rounded-[22px] sm:rounded-[36px] glass-panel bg-gradient-to-br from-emerald-50/75 via-white/85 to-teal-50/65 p-2.5 sm:p-6 md:p-8 space-y-3 sm:space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.06),inset_0_1.5px_1px_rgba(255,255,255,1)] border border-emerald-100/90 dark:border-white/15">
           {(() => {
             const logoContent = (
               <>
@@ -336,15 +336,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                   /* Chế độ Bán hàng (4 khối): Hàng 1 = Logo vuông + Danh mục | Hàng 2 = Thông Tin & Liên Hệ + VietQR */
                   <div className="lg:hidden space-y-2.5 sm:space-y-4 text-xs sm:text-sm">
                     <div className="flex items-center sm:items-stretch gap-2.5 sm:gap-4">
-                      <div className="w-[154px] h-[154px] sm:w-[196px] sm:h-[196px] aspect-square shrink-0 rounded-2xl bg-white/92 hover:bg-white backdrop-blur-md border border-emerald-100/80 px-2 py-2 sm:p-3 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-1 sm:gap-1.5">
+                      <div className="w-[154px] h-[154px] sm:w-[196px] sm:h-[196px] aspect-square shrink-0 rounded-2xl bg-white/85 hover:bg-white/95 backdrop-blur-md border border-white/90 px-2 py-2 sm:p-3 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-1 sm:gap-1.5">
                         {logoContent}
                       </div>
-                      <div className="flex-1 min-w-0 rounded-2xl bg-white/92 hover:bg-white backdrop-blur-md border border-emerald-100/80 p-3 sm:p-5 shadow-2xs transition-colors">
+                      <div className="flex-1 min-w-0 rounded-2xl bg-white/85 hover:bg-white/95 backdrop-blur-md border border-white/90 p-3 sm:p-5 shadow-2xs transition-colors">
                         {categoriesBlock}
                       </div>
                     </div>
 
-                    <div className="rounded-2xl bg-white/92 hover:bg-white backdrop-blur-md border border-emerald-100/80 p-3.5 sm:p-5 shadow-2xs transition-colors grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-start">
+                    <div className="rounded-2xl bg-white/85 hover:bg-white/95 backdrop-blur-md border border-white/90 p-3.5 sm:p-5 shadow-2xs transition-colors grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-start">
                       {contactBlock}
                       <div className="pt-3 sm:pt-0 sm:border-l sm:border-slate-200/70 sm:pl-6">
                         {vietQrBlock}
@@ -355,12 +355,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                   /* Chế độ Trưng bày (3 khối): Hàng 1 = 1 khung Logo vuông căn giữa | Hàng 2 = 1 khung gộp 2 cột song song */
                   <div className="lg:hidden space-y-2.5 sm:space-y-4 text-xs sm:text-sm">
                     <div className="flex justify-center">
-                      <div className="w-[154px] h-[154px] sm:w-[196px] sm:h-[196px] aspect-square shrink-0 rounded-2xl bg-white/92 hover:bg-white backdrop-blur-md border border-emerald-100/80 px-2 py-2 sm:p-3 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-1 sm:gap-1.5">
+                      <div className="w-[154px] h-[154px] sm:w-[196px] sm:h-[196px] aspect-square shrink-0 rounded-2xl bg-white/85 hover:bg-white/95 backdrop-blur-md border border-white/90 px-2 py-2 sm:p-3 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-1 sm:gap-1.5">
                         {logoContent}
                       </div>
                     </div>
 
-                    <div className="rounded-2xl bg-white/92 hover:bg-white backdrop-blur-md border border-emerald-100/80 p-2.5 min-[375px]:p-3 sm:p-5 shadow-2xs transition-colors grid grid-cols-2 gap-2.5 min-[375px]:gap-3 sm:gap-6 items-stretch">
+                    <div className="rounded-2xl bg-white/85 hover:bg-white/95 backdrop-blur-md border border-white/90 p-2.5 min-[375px]:p-3 sm:p-5 shadow-2xs transition-colors grid grid-cols-2 gap-2.5 min-[375px]:gap-3 sm:gap-6 items-stretch">
                       {categoriesBlock}
                       <div className="border-l border-slate-200/70 pl-2.5 min-[375px]:pl-3 sm:pl-6 h-full min-w-0">
                         {contactBlock}
@@ -371,17 +371,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
 
                 {/* DESKTOP (>= lg): Giữ nguyên bố cục chuẩn ban đầu */}
                 <div className="hidden lg:grid lg:grid-cols-12 gap-5 text-sm items-stretch">
-                  <div className="lg:col-span-3 rounded-2xl bg-white/92 hover:bg-white backdrop-blur-md border border-emerald-100/80 p-4 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-2 aspect-square">
+                  <div className="lg:col-span-3 rounded-2xl bg-white/85 hover:bg-white/95 backdrop-blur-md border border-white/90 p-4 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-2 aspect-square">
                     {logoContent}
                   </div>
-                  <div className={`${featureFlags.canUseCart ? 'lg:col-span-6' : 'lg:col-span-9'} rounded-2xl bg-white/92 hover:bg-white backdrop-blur-md border border-emerald-100/80 p-6 shadow-2xs transition-colors grid grid-cols-2 gap-6 items-start`}>
+                  <div className={`${featureFlags.canUseCart ? 'lg:col-span-6' : 'lg:col-span-9'} rounded-2xl bg-white/85 hover:bg-white/95 backdrop-blur-md border border-white/90 p-6 shadow-2xs transition-colors grid grid-cols-2 gap-6 items-start`}>
                     {categoriesBlock}
                     <div className="border-l border-slate-200/70 pl-6 h-full">
                       {contactBlock}
                     </div>
                   </div>
                   {featureFlags.canUseCart && (
-                    <div className="lg:col-span-3 rounded-2xl bg-white/92 hover:bg-white backdrop-blur-md border border-emerald-100/80 p-5 shadow-2xs transition-colors">
+                    <div className="lg:col-span-3 rounded-2xl bg-white/85 hover:bg-white/95 backdrop-blur-md border border-white/90 p-5 shadow-2xs transition-colors">
                       {vietQrBlock}
                     </div>
                   )}

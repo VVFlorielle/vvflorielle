@@ -426,7 +426,7 @@ export const CustomerReviewsSection: React.FC = () => {
       </div>
 
       {/* 4. Framed Reviews Carousel: Exactly 3 Columns in 1 Row on Desktop, Horizontal Scroll (Max 9 Reviews) */}
-      <div className="relative bg-gradient-to-br from-emerald-50/65 via-white/88 to-teal-50/55 backdrop-blur-md rounded-3xl p-3.5 sm:p-6 lg:p-7 border border-emerald-100/90 shadow-md shadow-emerald-900/5">
+      <div className="relative bg-gradient-to-br from-emerald-50/65 via-white/90 to-teal-50/55 backdrop-blur-md rounded-3xl p-3.5 sm:p-6 lg:p-7 border border-emerald-100/90 shadow-md shadow-emerald-900/5">
         {/* Frame Top Header: Title & Navigation Controls */}
         <div className="flex items-center justify-between gap-3 mb-3 pb-3 border-b border-emerald-100/70">
           <div className="flex items-center gap-2">
