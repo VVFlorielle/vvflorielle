@@ -959,10 +959,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                     >
                       <img src="/icons/2d-clean/icon-smartphone-2d.webp" alt="Tải App APK" className="w-5 h-5 object-contain shrink-0" />
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <span className="item-title font-bold text-xs text-slate-800 transition-colors">Cài Đặt &amp; Tải App APK</span>
-                          <span className="text-[9px] text-white font-bold px-1.5 py-0.2 rounded-full" style={{ backgroundColor: 'var(--primary-color, #059669)' }}>0.85MB</span>
-                        </div>
+                        <span className="item-title font-bold text-xs text-slate-800 transition-colors block">Tải App APK Android</span>
                         <div className="text-[10px] text-slate-500">Tải file cài đặt Android hoặc quét QR</div>
                       </div>
                     </div>
