@@ -1078,14 +1078,9 @@ html.dark .pointer-events-auto:is([class*="bg-white/95"], [class*="bg-white/90"]
 html.dark :is([class*="bg-slate-50"], [class*="bg-slate-100"], [class*="bg-gray-50"], [class*="bg-gray-100"]):not([class*="dark:bg-"]):not(.keep-light-surface) {
   background-color: rgba(18, 38, 34, 0.82);
 }
-html.dark :is([class*="from-white"], [class*="from-emerald-50"], [class*="from-amber-50"], [class*="from-rose-50"], [class*="from-purple-50"], [class*="from-sky-50"], [class*="from-teal-50"], [class*="from-orange-50"]):not([class*="dark:from-"]) {
-  --tw-gradient-from: rgba(9, 22, 19, 0.86) var(--tw-gradient-from-position);
-}
-html.dark :is([class*="via-white"], [class*="via-emerald-50"], [class*="via-sky-50"], [class*="via-slate-50"], [class*="via-rose-50"], [class*="via-amber-50"]):not([class*="dark:via-"]) {
-  --tw-gradient-via: rgba(11, 27, 23, 0.78) var(--tw-gradient-via-position);
-}
-html.dark :is([class*="to-white"], [class*="to-rose-50"], [class*="to-teal-50"], [class*="to-lime-50"], [class*="to-amber-50"], [class*="to-orange-50"], [class*="to-emerald-50"], [class*="to-pink-50"]):not([class*="dark:to-"]) {
-  --tw-gradient-to: rgba(8, 20, 18, 0.84) var(--tw-gradient-to-position);
+html.dark :is([class*="from-white"], [class*="from-emerald-50"], [class*="from-amber-50"], [class*="from-rose-50"], [class*="from-purple-50"], [class*="from-sky-50"], [class*="from-teal-50"], [class*="from-orange-50"], [class*="from-slate-50"]):not([class*="dark:from-"]):not(.keep-light-surface):not(.btn-primary):not(.btn-buy-now) {
+  background-image: linear-gradient(135deg, rgba(10, 24, 21, 0.88) 0%, rgba(12, 29, 25, 0.80) 52%, rgba(8, 20, 18, 0.86) 100%) !important;
+  background-color: rgba(10, 24, 21, 0.84) !important;
 }
 html.dark :is([class*="bg-rose-50"], [class*="bg-amber-50"], [class*="bg-sky-50"], [class*="bg-orange-50"], [class*="bg-purple-50"], [class*="bg-indigo-50"], [class*="bg-teal-50"], [class*="bg-lime-50"], [class*="bg-pink-50"], [class*="bg-emerald-50"]):not([class*="dark:bg-"]):not(.keep-light-surface):not(.btn-primary) {
   background-color: rgba(20, 38, 36, 0.78);
@@ -1106,7 +1101,7 @@ html.dark :is(.text-slate-500, .text-gray-500):not([class*="dark:text-"]):not(.k
   color: #94a3b8;
 }
 html.dark :is(.border-white, [class*="border-white/"], [class*="border-slate-100"], [class*="border-slate-200"], [class*="border-slate-300"], [class*="border-emerald-100"], [class*="border-emerald-200"], [class*="border-teal-100"], [class*="border-teal-200"], [class*="border-sky-100"], [class*="border-sky-200"], [class*="border-amber-100"], [class*="border-amber-200"], [class*="border-amber-300"], [class*="border-orange-100"], [class*="border-orange-200"], [class*="border-purple-200"], [class*="border-rose-100"], [class*="border-rose-200"]):not([class*="dark:border-"]) {
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.14) !important;
 }
 html.dark :is(.text-emerald-950, .text-emerald-900, .text-emerald-800, .text-emerald-700):not([class*="dark:text-"]):not(.keep-light-surface *) {
   color: #6ee7b7;
