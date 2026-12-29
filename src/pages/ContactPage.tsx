@@ -203,10 +203,13 @@ export const ContactPage: React.FC = () => {
             </div>
 
             <div className="pt-1">
-              <p className="text-[11px] text-slate-500 text-center font-medium">
-                {featureFlags.canUseCart
-                  ? '📍 Phục vụ giao hoa khu vực Phú Diễn, Cầu Giấy & nội thành Hà Nội'
-                  : '📍 Phục vụ tư vấn tại khu vực Phú Diễn & Hà Nội'}
+              <p className="text-[11px] text-slate-500 text-center font-medium inline-flex items-center justify-center gap-1.5 w-full">
+                <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
+                <span>
+                  {featureFlags.canUseCart
+                    ? 'Phục vụ giao hoa khu vực Phú Diễn, Cầu Giấy & nội thành Hà Nội'
+                    : 'Phục vụ tư vấn tại khu vực Phú Diễn & Hà Nội'}
+                </span>
               </p>
             </div>
           </div>

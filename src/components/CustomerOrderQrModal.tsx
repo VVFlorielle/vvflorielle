@@ -323,7 +323,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            <img src="/icons/clay/icon-camera-3d.webp" alt="" className="w-4 h-4 object-contain" />
+            <img src="/icons/2d-clean/icon-camera-2d.webp" alt="" className="w-4 h-4 object-contain" />
             <span>Quét Thiệp Tích Điểm (+50đ)</span>
           </button>
         </div>
@@ -454,7 +454,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
                   </div>
                 ) : (
                   <div className="p-6 rounded-3xl bg-slate-100 border border-slate-200 text-center space-y-3">
-                    <img src="/icons/clay/icon-camera-3d.webp" alt="" className="w-10 h-10 object-contain mx-auto" />
+                    <img src="/icons/2d-clean/icon-camera-2d.webp" alt="" className="w-10 h-10 object-contain mx-auto" />
                     <p className="text-xs text-slate-600">
                       Nhấn nút bên dưới để mở camera và quét mã QR trên thiệp hoa của bạn
                     </p>

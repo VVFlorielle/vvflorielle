@@ -248,7 +248,7 @@ export const SecurityModal: React.FC<SecurityModalProps> = ({
             {onSaveEmailConfig && (
               <div className="p-3 rounded-2xl bg-sky-50 border border-sky-100 space-y-2">
                 <h4 className="font-bold text-sky-800 flex items-center gap-1.5">
-                  <img src="/icons/clay/icon-mail-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
+                  <img src="/icons/2d-clean/icon-mail-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                   <span>Gmail nhận mã OTP khôi phục</span>
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -892,7 +892,7 @@ export const BillPreviewModal: React.FC<BillPreviewModalProps> = ({
                     />
                   ) : (
                     <div className="py-12 text-slate-400 space-y-1.5">
-                      <img src="/icons/clay/icon-camera-3d.webp" alt="" className="w-10 h-10 object-contain mx-auto" />
+                      <img src="/icons/2d-clean/icon-camera-2d.webp" alt="" className="w-10 h-10 object-contain mx-auto" />
                       <p className="font-semibold text-xs">Khách hàng chưa tải ảnh biên lai lên</p>
                       <p className="text-[10px] text-slate-400">Có thể duyệt đơn trực tiếp nếu đã nhận được tiền nổi ở tài khoản</p>
                     </div>
@@ -1149,7 +1149,7 @@ export const BillPreviewModal: React.FC<BillPreviewModalProps> = ({
               href={`tel:${order.senderPhone}`}
               className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold flex items-center gap-1.5 transition-colors"
             >
-              <img src="/icons/clay/icon-phone-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
+              <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
               <span>Gọi Khách Đặt</span>
             </a>
             <div className="flex gap-2">
@@ -3045,7 +3045,7 @@ export const AdjustPointsModal: React.FC<AdjustPointsModalProps> = ({ customer, 
         <div className="glass-modal-header border-b border-slate-100 px-5 sm:px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
-              <img src="/icons/clay/icon-medal-3d.webp" alt="" className="w-5 h-5 object-contain" />
+              <img src="/icons/clay/icon-award-3d.webp" alt="" className="w-5 h-5 object-contain" />
             </div>
             <div>
               <h3 className="font-bold text-base text-slate-900">Cộng Điểm Thưởng / Sự Kiện</h3>

@@ -1,13 +1,4 @@
 import React, { useState } from 'react';
-import {
-  BookOpen,
-  Scissors,
-  Droplets,
-  Sun,
-  Sparkles,
-  ShieldCheck,
-  Heart
-} from 'lucide-react';
 
 interface FlowerCareModalProps {
   onClose: () => void;
@@ -119,7 +110,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div className="p-3 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-1">
             <div className="flex items-center gap-1.5 font-bold text-xs text-rose-900">
-              <Heart className="w-3.5 h-3.5 text-rose-600" />
+              <img src="/icons/clay/icon-heart-clay-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
               <span>Hoa Hồng Ohara / Juliet</span>
             </div>
             <p className="text-[11px] text-slate-600 leading-relaxed">
@@ -129,7 +120,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
 
           <div className="p-3 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-1">
             <div className="flex items-center gap-1.5 font-bold text-xs text-amber-900">
-              <Sun className="w-3.5 h-3.5 text-amber-600" />
+              <img src="/icons/2d-clean/icon-sun-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
               <span>Hoa Hướng Dương Tuyển Chọn</span>
             </div>
             <p className="text-[11px] text-slate-600 leading-relaxed">
@@ -149,7 +140,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
 
           <div className="p-3 rounded-2xl bg-teal-50/70 border border-teal-200/80 space-y-1">
             <div className="flex items-center gap-1.5 font-bold text-xs text-teal-900">
-              <Droplets className="w-3.5 h-3.5 text-teal-600" />
+              <img src="/icons/2d-clean/icon-droplet-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
               <span>Hoa Baby Trắng</span>
             </div>
             <p className="text-[11px] text-slate-600 leading-relaxed">
@@ -174,7 +165,8 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
         <div className="space-y-2.5 text-xs text-slate-700">
           <div className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1">
             <strong className="text-slate-900 font-bold flex items-center gap-1.5">
-              🎂 Sinh Nhật Bạn Bè / Người Thân:
+              <img src="/icons/clay/icon-gift-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
+              <span>Sinh Nhật Bạn Bè / Người Thân:</span>
             </strong>
             <p className="text-slate-500">
               Ưu tiên tone màu pastel tươi tắn (hồng cam, vàng kem, tím nhạt) với hoa hồng, tulip, cẩm tú cầu mang lại niềm vui rộn rã.
@@ -183,7 +175,8 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
 
           <div className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1">
             <strong className="text-slate-900 font-bold flex items-center gap-1.5">
-              🏢 Khai Trương Doanh Nghiệp / Cửa Hàng:
+              <img src="/icons/clay/icon-store-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
+              <span>Khai Trương Doanh Nghiệp / Cửa Hàng:</span>
             </strong>
             <p className="text-slate-500">
               Chọn lẵng hoa hoặc kệ hoa màu sắc rực rỡ (đỏ may mắn, vàng kim tài lộc, cam phát đạt) như hướng dương, hồng đỏ, lan hồ điệp.
@@ -192,7 +185,8 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
 
           <div className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1">
             <strong className="text-slate-900 font-bold flex items-center gap-1.5">
-              💍 Cầu Hôn / Kỷ Niệm Tình Yêu:
+              <img src="/icons/clay/icon-heart-clay-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
+              <span>Cầu Hôn / Kỷ Niệm Tình Yêu:</span>
             </strong>
             <p className="text-slate-500">
               Bó hoa hồng đỏ nhung kích thước lớn (9 bông, 19 bông hoặc 99 bông) kết hợp hoa baby tạo không gian lãng mạn rung động trái tim.

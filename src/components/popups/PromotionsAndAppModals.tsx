@@ -39,7 +39,7 @@ export const VouchersModalContent: React.FC<PromoModalProps> = ({ onClose }) => 
       return;
     }
     if (!customer) {
-      showToast('🌸 Vui lòng đăng nhập số điện thoại để lưu ưu đãi vào ví hội viên nha!', 'info');
+      showToast('Vui lòng đăng nhập SĐT để lưu ưu đãi!', 'info');
       onClose();
       setAuthModalMode('customer');
       setIsAuthModalOpen(true);
@@ -140,7 +140,7 @@ export const PromotionsModalContent: React.FC<PromoModalProps> = ({ onClose }) =
 
   const handleSaveVoucher = (promo: PromotionItem) => {
     if (!customer) {
-      showToast('🌸 Vui lòng đăng nhập số điện thoại để lưu voucher vào ví hội viên nha!', 'info');
+      showToast('Vui lòng đăng nhập SĐT để lưu voucher!', 'info');
       onClose();
       setAuthModalMode('customer');
       setIsAuthModalOpen(true);
@@ -217,7 +217,7 @@ export const PromotionsModalContent: React.FC<PromoModalProps> = ({ onClose }) =
       {activeTab === 'DOUBLE_DAY' && (
         <div className="p-3 rounded-2xl bg-gradient-to-r from-orange-100/90 to-amber-100/90 border border-orange-200/90 flex items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-1.5 font-bold text-orange-950">
-            <img src="/icons/clay/icon-fire-3d.webp" alt="" className="w-4 h-4 object-contain animate-pulse" />
+            <img src="/icons/2d-clean/icon-flame-2d.webp" alt="" className="w-4 h-4 object-contain animate-pulse" />
             <span>Giờ Vàng ({flashTimer.activeSlot}):</span>
           </div>
           <div className="flex items-center gap-1.5">
@@ -363,7 +363,7 @@ export const PromotionsModalContent: React.FC<PromoModalProps> = ({ onClose }) =
                           : 'bg-gradient-to-r from-orange-500 to-rose-600'
                       }`}>
                         <span>+</span>
-                        {isShipping ? <img src="/icons/clay/icon-truck-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" /> : <img src="/icons/clay/icon-voucher-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />}
+                        {isShipping ? <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" /> : <img src="/icons/clay/icon-ticket-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />}
                       </div>
                     </div>
                   )}

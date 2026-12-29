@@ -108,7 +108,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pl-8 pt-1">
               <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1 text-xs">
                 <div className="font-bold text-emerald-800 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                   <span>Chưa Cắm Hoa</span>
                 </div>
                 <p className="text-[11px] text-slate-600 leading-snug">
@@ -128,7 +128,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
 
               <div className="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200/60 space-y-1 text-xs">
                 <div className="font-bold text-rose-900 flex items-center gap-1">
-                  <AlertTriangle className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                  <img src="/icons/clay/icon-alert-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                   <span>Đã Xong / Đang Giao</span>
                 </div>
                 <p className="text-[11px] text-slate-600 leading-snug">
@@ -145,7 +145,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
                 3
               </div>
               <div className="flex items-center gap-1.5">
-                <Truck className="w-4 h-4 text-amber-700" />
+                <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <h4>Quy Định Xử Lý Khi Giao Hàng Không Thành Công (Giao Thất Bại)</h4>
               </div>
             </div>
@@ -306,7 +306,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
       {/* Hotline Support & Action */}
       <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2.5">
         <div className="flex items-center gap-2 text-xs">
-          <PhoneCall className="w-4 h-4 text-emerald-600 shrink-0" />
+          <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
           <span className="text-slate-600">
             Hỗ trợ giải đáp chính sách: <strong className="text-emerald-700">{settings.hotline || '0973.973.161'}</strong> ({settings.openingHours || '07:30 - 22:00'})
           </span>

@@ -29,19 +29,19 @@ export const GuaranteeModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
       </div>
       <div className="space-y-3 text-xs text-slate-600 bg-slate-50/90 p-4 rounded-2xl border border-slate-200/60 leading-relaxed">
         <div className="flex items-start gap-2.5">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+          <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
           <span>
             <strong>Tuyển chọn loại 1:</strong> 100% hoa tươi loại một nhập mới mỗi ngày từ đơn vị vườn hoa &amp; hoa ngoại nhập khẩu cao cấp.
           </span>
         </div>
         <div className="flex items-start gap-2.5">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+          <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
           <span>
             <strong>Thiết kế đúng mẫu:</strong> Florist thực hiện chỉnh chu theo từng tone màu &amp; chụp ảnh thực tế gửi khách hàng qua Zalo.
           </span>
         </div>
         <div className="flex items-start gap-2.5">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+          <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
           <span>
             {featureFlags.canUseCart ? (
               <>
@@ -214,8 +214,8 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
         {/* Card 4 */}
         <div className="p-4 rounded-2xl bg-white/95 border border-amber-200/80 shadow-xs flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow">
           <div className="space-y-1.5">
-            <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
-              <Heart className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center border border-amber-100/80">
+              <img src="/icons/clay/icon-heart-clay-3d.webp" alt="" className="w-6 h-6 object-contain" />
             </div>
             <h4 className="font-bold text-sm text-slate-900">Hoa Cưới &amp; Sự Kiện Doanh Nghiệp</h4>
             <p className="text-[11px] text-slate-500 leading-relaxed">

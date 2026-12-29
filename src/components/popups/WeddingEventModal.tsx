@@ -1,5 +1,4 @@
 import React from 'react';
-import { Sparkles, Heart, PhoneCall, CheckCircle2 } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 
 interface WeddingEventModalProps {
@@ -29,7 +28,7 @@ export const WeddingEventModal: React.FC<WeddingEventModalProps> = ({ onClose })
         {/* Section 1: Hoa Cưới Hạnh Phúc */}
         <div className="p-4 rounded-2xl bg-gradient-to-b from-rose-50/70 to-pink-50/40 border border-rose-200/80 shadow-xs space-y-3">
           <div className="flex items-center gap-2 pb-2 border-b border-rose-200/60">
-            <Heart className="w-4 h-4 text-rose-600 fill-rose-500" />
+            <img src="/icons/clay/icon-heart-clay-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
             <h4 className="font-extrabold text-xs sm:text-sm text-rose-950 uppercase tracking-wide">
               1. Gói Hoa Cưới Hạnh Phúc
             </h4>
@@ -37,8 +36,11 @@ export const WeddingEventModal: React.FC<WeddingEventModalProps> = ({ onClose })
 
           <div className="space-y-2.5 text-xs text-slate-700">
             <div className="p-2.5 rounded-xl bg-white/90 border border-rose-100 space-y-1 shadow-2xs">
-              <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                <span>💐 Hoa Cầm Tay Cô Dâu + Cài Áo Chú Rể</span>
+              <div className="font-bold text-xs text-slate-900 flex items-center justify-between gap-2">
+                <span className="flex items-center gap-1.5">
+                  <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
+                  <span>Hoa Cầm Tay Cô Dâu + Cài Áo Chú Rể</span>
+                </span>
                 <span className="text-[11px] text-rose-700 font-extrabold">Từ 850k</span>
               </div>
               <p className="text-[10.5px] text-slate-500 leading-relaxed">
@@ -47,8 +49,11 @@ export const WeddingEventModal: React.FC<WeddingEventModalProps> = ({ onClose })
             </div>
 
             <div className="p-2.5 rounded-xl bg-white/90 border border-rose-100 space-y-1 shadow-2xs">
-              <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                <span>🚗 Trang Trí Xe Hoa Rước Dâu</span>
+              <div className="font-bold text-xs text-slate-900 flex items-center justify-between gap-2">
+                <span className="flex items-center gap-1.5">
+                  <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
+                  <span>Trang Trí Xe Hoa Rước Dâu</span>
+                </span>
                 <span className="text-[11px] text-rose-700 font-extrabold">Từ 1.800k</span>
               </div>
               <p className="text-[10.5px] text-slate-500 leading-relaxed">
@@ -57,8 +62,11 @@ export const WeddingEventModal: React.FC<WeddingEventModalProps> = ({ onClose })
             </div>
 
             <div className="p-2.5 rounded-xl bg-white/90 border border-rose-100 space-y-1 shadow-2xs">
-              <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                <span>💒 Cổng Hoa &amp; Backdrop Lễ Đường</span>
+              <div className="font-bold text-xs text-slate-900 flex items-center justify-between gap-2">
+                <span className="flex items-center gap-1.5">
+                  <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
+                  <span>Cổng Hoa &amp; Backdrop Lễ Đường</span>
+                </span>
                 <span className="text-[11px] text-rose-700 font-extrabold">Tư vấn theo quy mô</span>
               </div>
               <p className="text-[10.5px] text-slate-500 leading-relaxed">
@@ -79,8 +87,11 @@ export const WeddingEventModal: React.FC<WeddingEventModalProps> = ({ onClose })
 
           <div className="space-y-2.5 text-xs text-slate-700">
             <div className="p-2.5 rounded-xl bg-white/90 border border-sky-100 space-y-1 shadow-2xs">
-              <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                <span>🎊 Kệ Hoa Khai Trương 2 - 3 Tầng</span>
+              <div className="font-bold text-xs text-slate-900 flex items-center justify-between gap-2">
+                <span className="flex items-center gap-1.5">
+                  <img src="/icons/clay/icon-award-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
+                  <span>Kệ Hoa Khai Trương 2 - 3 Tầng</span>
+                </span>
                 <span className="text-[11px] text-sky-700 font-extrabold">Từ 950k - 3.500k</span>
               </div>
               <p className="text-[10.5px] text-slate-500 leading-relaxed">
@@ -89,8 +100,11 @@ export const WeddingEventModal: React.FC<WeddingEventModalProps> = ({ onClose })
             </div>
 
             <div className="p-2.5 rounded-xl bg-white/90 border border-sky-100 space-y-1 shadow-2xs">
-              <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                <span>💐 Lẵng Hoa Để Bàn &amp; Tặng Kỷ Niệm</span>
+              <div className="font-bold text-xs text-slate-900 flex items-center justify-between gap-2">
+                <span className="flex items-center gap-1.5">
+                  <img src="/icons/clay/icon-gift-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
+                  <span>Lẵng Hoa Để Bàn &amp; Tặng Kỷ Niệm</span>
+                </span>
                 <span className="text-[11px] text-sky-700 font-extrabold">Từ 450k</span>
               </div>
               <p className="text-[10.5px] text-slate-500 leading-relaxed">
@@ -99,8 +113,11 @@ export const WeddingEventModal: React.FC<WeddingEventModalProps> = ({ onClose })
             </div>
 
             <div className="p-2.5 rounded-xl bg-white/90 border border-sky-100 space-y-1 shadow-2xs">
-              <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                <span>🎨 Tùy Chỉnh Theo Ngân Sách Riêng</span>
+              <div className="font-bold text-xs text-slate-900 flex items-center justify-between gap-2">
+                <span className="flex items-center gap-1.5">
+                  <img src="/icons/clay/icon-palette-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
+                  <span>Tùy Chỉnh Theo Ngân Sách Riêng</span>
+                </span>
                 <span className="text-[11px] text-emerald-700 font-extrabold">Tư vấn tận tâm</span>
               </div>
               <p className="text-[10.5px] text-slate-500 leading-relaxed">
@@ -116,7 +133,7 @@ export const WeddingEventModal: React.FC<WeddingEventModalProps> = ({ onClose })
           href={`tel:${settings.hotline}`}
           className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md cursor-pointer"
         >
-          <PhoneCall className="w-4 h-4" />
+          <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-4 h-4 object-contain brightness-0 invert" />
           <span>Tư Vấn Hoa Cưới &amp; Sự Kiện: {settings.hotline}</span>
         </a>
         <button

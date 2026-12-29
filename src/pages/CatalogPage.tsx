@@ -240,20 +240,20 @@ export const CatalogPage: React.FC = () => {
       </div>
 
       {/* Custom Floral Banner CTA */}
-      <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-emerald-800 via-teal-800 to-emerald-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+      <div className="glass-panel rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-emerald-50/75 via-white/90 to-teal-50/65 border border-emerald-100/90 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
         <div className="space-y-1 text-center sm:text-left">
-          <h3 className="text-lg sm:text-xl font-bold">Bạn Cần Thiết Kế Mẫu Hoa Riêng Biệt?</h3>
-          <p className="text-xs text-emerald-100 max-w-md leading-relaxed">
-            Florist tại V&V Florielle nhận thiết kế hoa theo tông màu phong thủy, hoa khai trương doanh nghiệp, hoa cưới và sự kiện theo ngân sách của bạn.
+          <h3 className="text-lg sm:text-xl font-bold text-slate-900">Bạn Cần Thiết Kế Mẫu Hoa Riêng Biệt?</h3>
+          <p className="text-xs text-slate-600 max-w-md leading-relaxed">
+            Florist tại V&amp;V Florielle nhận thiết kế hoa theo tông màu phong thủy, hoa khai trương doanh nghiệp, hoa cưới và sự kiện theo ngân sách của bạn.
           </p>
         </div>
         <a
           href={`https://zalo.me/${settings.hotline.replace(/[^0-9]/g, '')}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 px-6 py-3 rounded-2xl bg-white text-emerald-900 font-extrabold text-xs shadow-lg hover:bg-emerald-50 transition-all flex items-center gap-2"
+          className="shrink-0 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2"
         >
-          <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-4 h-4 object-contain" />
+          <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-4 h-4 object-contain brightness-0 invert" />
           <span>Tư Vấn Zalo 24/7 ({settings.hotline})</span>
         </a>
       </div>

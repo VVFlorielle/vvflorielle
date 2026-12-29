@@ -370,7 +370,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
                   activeTab === 'scan' ? 'bg-white text-emerald-800 shadow-xs' : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
-                <img src="/icons/clay/icon-camera-3d.webp" alt="" className="w-4 h-4 object-contain" />
+                <img src="/icons/2d-clean/icon-camera-2d.webp" alt="" className="w-4 h-4 object-contain" />
                 <span>Camera Quét Trực Tiếp</span>
               </button>
               <button
@@ -427,7 +427,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
                     </>
                   ) : (
                     <div className="p-6 text-center space-y-3">
-                      <img src="/icons/clay/icon-camera-3d.webp" alt="" className="w-12 h-12 object-contain mx-auto animate-pulse" />
+                      <img src="/icons/2d-clean/icon-camera-2d.webp" alt="" className="w-12 h-12 object-contain mx-auto animate-pulse" />
                       <p className="text-xs text-slate-300">
                         {cameraError ? 'Camera chưa được kích hoạt' : 'Đang kết nối camera thiết bị...'}
                       </p>
@@ -553,7 +553,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
 
                   <div className="space-y-1.5 text-slate-700">
                     <div className="flex items-center gap-2">
-                      <img src="/icons/clay/icon-phone-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
+                      <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                       <span><strong>{scannedOrder.recipientName}</strong> • {scannedOrder.recipientPhone}</span>
                     </div>
                     <div className="flex items-start gap-2">

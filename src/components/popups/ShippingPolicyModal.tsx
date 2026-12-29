@@ -104,28 +104,28 @@ export const ShippingPolicyModal: React.FC<ShippingPolicyModalProps> = ({ onClos
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] leading-relaxed">
           <div className="flex items-start gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+            <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0 mt-0.5" />
             <div>
               <strong>Chụp ảnh duyệt trước:</strong> Florist hoàn thiện sản phẩm và gửi ảnh thực tế qua Zalo trước khi giao để quý khách duyệt.
             </div>
           </div>
 
           <div className="flex items-start gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+            <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0 mt-0.5" />
             <div>
               <strong>Thùng cố định chuyên dụng:</strong> Xe máy chở hoa có giá đỡ chống nghiêng đổ, bọc màng bảo vệ cánh hoa khỏi gió bụi.
             </div>
           </div>
 
           <div className="flex items-start gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+            <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0 mt-0.5" />
             <div>
               <strong>Tặng kèm túi dinh dưỡng:</strong> Mỗi sản phẩm đều được tặng kèm thiệp thiết kế riêng và gói dinh dưỡng hoa tươi lâu.
             </div>
           </div>
 
           <div className="flex items-start gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+            <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0 mt-0.5" />
             <div>
               <strong>Bảo hành 1 đổi 1 tận nơi:</strong> Nếu hoa bị dập gãy trong quá trình vận chuyển, tiệm lập tức đổi bó hoa mới hoàn toàn miễn phí.
             </div>
@@ -138,7 +138,7 @@ export const ShippingPolicyModal: React.FC<ShippingPolicyModalProps> = ({ onClos
           href={`tel:${settings.hotline}`}
           className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md cursor-pointer"
         >
-          <PhoneCall className="w-4 h-4" />
+          <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-4 h-4 object-contain brightness-0 invert" />
           <span>Cần Giao Hỏa Tốc Ngay: {settings.hotline}</span>
         </a>
         <button

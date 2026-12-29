@@ -109,7 +109,7 @@ export const CustomDesignModal: React.FC<CustomDesignModalProps> = ({ onClose })
             </div>
           </div>
           <div className="flex items-start gap-2.5">
-            <PhoneCall className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+            <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
             <div>
               Tiệm sẽ gọi điện hoặc nhắn tin Zalo tới số{' '}
               <strong className="font-bold text-emerald-900">{cdPhone}</strong> trong vòng{' '}
@@ -117,7 +117,7 @@ export const CustomDesignModal: React.FC<CustomDesignModalProps> = ({ onClose })
             </div>
           </div>
           <div className="flex items-start gap-2.5">
-            <Info className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
+            <img src="/icons/2d/icon-toast-info-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
             <div>
               Nếu một số loại hoa đặc thù đang trái mùa không cắm được, tiệm sẽ tư vấn hoa thay thế tương đương cao cấp nhất cho bạn.
             </div>
@@ -129,7 +129,7 @@ export const CustomDesignModal: React.FC<CustomDesignModalProps> = ({ onClose })
             href={`tel:${settings.hotline}`}
             className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md cursor-pointer"
           >
-            <PhoneCall className="w-4 h-4" />
+            <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-4 h-4 object-contain brightness-0 invert" />
             <span>Gọi Duyệt Gấp: {settings.hotline}</span>
           </a>
           <button

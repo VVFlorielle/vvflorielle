@@ -228,7 +228,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                   onClick={onOpenChangePhone}
                   className="glass-btn-emerald-pill py-2.5 px-3 rounded-xl font-bold text-xs tracking-tight transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5"
                 >
-                  <img src="/icons/clay/icon-phone-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
+                  <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                   <span>Đổi SĐT (OTP)</span>
                 </button>
                 <button
@@ -236,7 +236,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                   onClick={onOpenChangeEmail}
                   className="glass-btn-emerald-pill py-2.5 px-3 rounded-xl font-bold text-xs tracking-tight transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5"
                 >
-                  <img src="/icons/clay/icon-mail-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
+                  <img src="/icons/2d-clean/icon-mail-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                   <span>Đổi Gmail (OTP)</span>
                 </button>
               </div>
@@ -915,9 +915,9 @@ export const ChangeIdentityModal: React.FC<ChangeIdentityModalProps> = ({
         <div className="glass-modal-header">
           <div className="flex items-center gap-2">
             {isOpen === 'phone' ? (
-              <img src="/icons/clay/icon-phone-3d.webp" alt="" className="w-4 h-4 object-contain" />
+              <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-4 h-4 object-contain" />
             ) : (
-              <img src="/icons/clay/icon-mail-3d.webp" alt="" className="w-4 h-4 object-contain" />
+              <img src="/icons/2d-clean/icon-mail-2d.webp" alt="" className="w-4 h-4 object-contain" />
             )}
             <div>
               <h3 className="font-bold text-sm text-slate-900">

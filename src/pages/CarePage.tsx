@@ -172,46 +172,50 @@ export const CarePage: React.FC = () => {
             <button
               type="button"
               onClick={() => setSelectedType('all')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                 selectedType === 'all'
-                  ? 'bg-emerald-800 text-white shadow-md shadow-emerald-800/25 scale-105'
+                  ? 'bg-emerald-700 text-white shadow-md shadow-emerald-700/25 scale-105'
                   : 'bg-white/80 text-slate-600 hover:bg-white border border-slate-200/80 hover:text-emerald-800'
               }`}
             >
-              🌸 Tất Cả ({FRESH_FLOWER_TIPS.length + SOAP_FLOWER_TIPS.length + SILK_FLOWER_TIPS.length} Bí Quyết)
+              <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
+              <span>Tất Cả ({FRESH_FLOWER_TIPS.length + SOAP_FLOWER_TIPS.length + SILK_FLOWER_TIPS.length} Bí Quyết)</span>
             </button>
             <button
               type="button"
               onClick={() => setSelectedType('fresh')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                 selectedType === 'fresh'
                   ? 'bg-emerald-700 text-white shadow-md shadow-emerald-700/25 scale-105'
                   : 'bg-white/80 text-slate-600 hover:bg-white border border-slate-200/80 hover:text-emerald-700'
               }`}
             >
-              🌿 Hoa Tươi Cắt Cành
+              <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
+              <span>Hoa Tươi Cắt Cành</span>
             </button>
             <button
               type="button"
               onClick={() => setSelectedType('soap')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                 selectedType === 'soap'
                   ? 'bg-rose-600 text-white shadow-md shadow-rose-600/25 scale-105'
                   : 'bg-white/80 text-slate-600 hover:bg-white border border-slate-200/80 hover:text-rose-600'
               }`}
             >
-              🧼 Hoa Sáp Thơm
+              <img src="/icons/clay/icon-heart-clay-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
+              <span>Hoa Sáp Thơm</span>
             </button>
             <button
               type="button"
               onClick={() => setSelectedType('silk')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                 selectedType === 'silk'
                   ? 'bg-amber-600 text-white shadow-md shadow-amber-600/25 scale-105'
                   : 'bg-white/80 text-slate-600 hover:bg-white border border-slate-200/80 hover:text-amber-700'
               }`}
             >
-              🎀 Hoa Lụa Cao Cấp
+              <img src="/icons/clay/icon-award-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
+              <span>Hoa Lụa Cao Cấp</span>
             </button>
           </div>
         </div>
@@ -349,7 +353,7 @@ export const CarePage: React.FC = () => {
       <div className="glass-panel p-6 sm:p-8 rounded-[32px] border border-emerald-200/70 shadow-sm space-y-5">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-            <Heart className="w-5 h-5 text-rose-600" />
+            <img src="/icons/clay/icon-heart-clay-3d.webp" alt="" className="w-6 h-6 object-contain shrink-0" />
             <span>Ý Nghĩa Ngôn Ngữ Của Các Loài Hoa</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -361,7 +365,7 @@ export const CarePage: React.FC = () => {
           {MEANINGS.map((item, idx) => (
             <div key={idx} className="p-4 rounded-2xl bg-white/90 border border-slate-200/80 shadow-xs space-y-1">
               <h4 className="font-bold text-xs text-emerald-900 flex items-center gap-1.5">
-                <Flower2 className="w-3.5 h-3.5 text-emerald-600" />
+                <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span>{item.flower}</span>
               </h4>
               <p className="text-[11px] text-slate-600 leading-relaxed">{item.meaning}</p>
@@ -371,14 +375,14 @@ export const CarePage: React.FC = () => {
       </div>
 
       {/* 5. FOOTER CTA */}
-      <div className="rounded-3xl p-6 sm:p-8 bg-emerald-800 text-white text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+      <div className="glass-panel rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-emerald-50/75 via-white/90 to-teal-50/65 border border-emerald-100/90 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
         <div className="space-y-1">
-          <h3 className="text-lg font-bold">Cần Tư Vấn Chọn Hoa Theo Dịp Đặc Biệt?</h3>
-          <p className="text-xs text-emerald-100">Florist tại V&amp;V Florielle luôn sẵn sàng tư vấn mẫu hoa và viết thiệp chúc mừng riêng cho bạn.</p>
+          <h3 className="text-lg font-bold text-slate-900">Cần Tư Vấn Chọn Hoa Theo Dịp Đặc Biệt?</h3>
+          <p className="text-xs text-slate-600">Florist tại V&amp;V Florielle luôn sẵn sàng tư vấn mẫu hoa và viết thiệp chúc mừng riêng cho bạn.</p>
         </div>
         <button
           onClick={() => setCurrentView('catalog')}
-          className="px-6 py-3 rounded-2xl bg-white text-emerald-900 font-extrabold text-xs shadow-md hover:bg-emerald-50 transition-all shrink-0 cursor-pointer"
+          className="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs shadow-md shadow-emerald-600/20 transition-all shrink-0 cursor-pointer"
         >
           Khám Phá Các Mẫu Hoa →
         </button>

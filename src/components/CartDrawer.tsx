@@ -1846,7 +1846,7 @@ export const CartDrawer: React.FC = () => {
                   {/* Bill Upload (Optional advance) */}
                   <div className="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70 text-left space-y-1.5">
                     <div className="flex items-center gap-1 text-[11px] font-bold text-emerald-900">
-                      <img src="/icons/clay/icon-camera-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
+                      <img src="/icons/2d-clean/icon-camera-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                       <span>Tải ảnh biên lai cọc (nếu đã chuyển khoản)</span>
                     </div>
                     {billPreview ? (
@@ -1895,7 +1895,7 @@ export const CartDrawer: React.FC = () => {
               className="flex items-center justify-between py-2 px-3 rounded-xl bg-gradient-to-r from-amber-50/70 via-rose-50/50 to-orange-50/60 border border-amber-200/90 cursor-pointer hover:bg-amber-100/50 transition-colors"
             >
               <div className="flex items-center gap-1.5 min-w-0">
-                <img src="/icons/clay/icon-voucher-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
+                <img src="/icons/clay/icon-ticket-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span className="text-xs font-bold text-slate-800">Voucher Tiệm Hoa (Mã Giảm + Freeship)</span>
               </div>
 
@@ -1920,7 +1920,7 @@ export const CartDrawer: React.FC = () => {
             {/* HÀNG 2: HOA XU BAR WITH TOGGLE SWITCH */}
             <div className="flex items-center justify-between py-2 px-3 rounded-xl bg-amber-50/60 border border-amber-200/80">
               <div className="flex items-center gap-1.5 min-w-0">
-                <img src="/icons/clay/icon-coin-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
+                <img src="/icons/clay/icon-pricing-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span className="text-xs text-slate-700 font-semibold flex items-center gap-1 flex-wrap">
                   <span>
                     Dùng {customer ? `${maxAllowedPoints.maxPoints.toLocaleString('vi-VN')} Hoa Xu` : isTestAdminAccount ? `${maxAllowedPoints.maxPoints.toLocaleString('vi-VN')} Hoa Xu (Admin Test)` : 'Hoa Xu'}
@@ -2078,7 +2078,7 @@ export const CartDrawer: React.FC = () => {
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  <img src="/icons/clay/icon-voucher-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
+                  <img src="/icons/clay/icon-ticket-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                   <span>Voucher Hoa ({flowerPromos.length})</span>
                 </button>
                 <button
@@ -2142,7 +2142,7 @@ export const CartDrawer: React.FC = () => {
                             )}
                             {promo.hourlyDealStart && (
                               <span className="text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full flex items-center gap-1">
-                                <img src="/icons/clay/icon-fire-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
+                                <img src="/icons/2d-clean/icon-flame-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                                 <span>Flash {promo.hourlyDealStart}-{promo.hourlyDealEnd}</span>
                               </span>
                             )}

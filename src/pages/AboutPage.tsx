@@ -91,21 +91,21 @@ export const AboutPage: React.FC = () => {
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Tâm Huyết &amp; Giá Trị Cốt Lõi</h2>
           <div className="space-y-3 pt-1">
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-bold text-xs text-slate-800">Hoa Tuyển Chọn Đa Dạng (Hoa Tươi • Hoa Sáp • Hoa Lụa)</h4>
                 <p className="text-[11px] text-slate-500">Đa dạng lựa chọn từ hoa tươi chọn mới mỗi sáng tại Hà Nội, hoa sáp thơm lưu hương bền lâu đến các mẫu hoa lụa tinh tế dễ bảo quản.</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-bold text-xs text-slate-800">Cá Nhân Hóa Trải Nghiệm</h4>
                 <p className="text-[11px] text-slate-500">Mỗi thiết kế đều được tư vấn theo tính cách người nhận, phong thủy bản mệnh và ngân sách của bạn.</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-bold text-xs text-slate-800">Tận Tâm Hỗ Trợ 24/7</h4>
                 <p className="text-[11px] text-slate-500">
@@ -209,7 +209,7 @@ export const AboutPage: React.FC = () => {
             href={`tel:${settings.hotline}`}
             className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 hover:from-emerald-800 hover:to-teal-700 text-white font-extrabold text-xs shadow-md shadow-emerald-700/20 hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 border border-white/40 backdrop-blur-md cursor-pointer"
           >
-            <PhoneCall className="w-4 h-4" />
+            <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-4 h-4 object-contain brightness-0 invert" />
             <span>Gọi Hotline: {settings.hotline}</span>
           </a>
           <button
