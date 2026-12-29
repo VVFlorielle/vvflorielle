@@ -417,7 +417,7 @@ export const ProductDetailModal: React.FC = () => {
             )}
 
             {/* Quick Social Share Bar */}
-            <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <div className="pt-3 border-t border-slate-100 dark:border-emerald-400/15 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
               <span className="text-[11px] font-medium flex items-center gap-1.5">
                 <img src="/icons/2d-clean/icon-share-2d.webp" alt="Chia sẻ" className="w-4 h-4 object-contain" />
                 <span>Chia sẻ mẫu hoa:</span>
@@ -426,7 +426,7 @@ export const ProductDetailModal: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleShareZalo}
-                  className="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0068FF] text-[11px] font-bold border border-blue-200 flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/75 text-[#0068FF] dark:text-sky-300 text-[11px] font-bold border border-blue-200 dark:border-blue-400/30 flex items-center gap-1.5 transition-colors cursor-pointer"
                   title="Chia sẻ qua Zalo"
                 >
                   <img src="/icons/social/zalo.svg" alt="Zalo" className="w-3.5 h-3.5 object-contain" />
@@ -435,7 +435,7 @@ export const ProductDetailModal: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleShareFacebook}
-                  className="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-[11px] font-bold border border-sky-200 flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/75 text-sky-700 dark:text-sky-300 text-[11px] font-bold border border-sky-200 dark:border-sky-400/30 flex items-center gap-1.5 transition-colors cursor-pointer"
                   title="Chia sẻ lên Facebook"
                 >
                   <img src="/icons/social/facebook.svg" alt="Facebook" className="w-3.5 h-3.5 object-contain" />
@@ -444,7 +444,7 @@ export const ProductDetailModal: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold border border-slate-200 flex items-center gap-1 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#142d27] hover:bg-slate-200 dark:hover:bg-[#1b3a32] text-slate-700 dark:text-slate-200 text-[11px] font-bold border border-slate-200 dark:border-emerald-400/25 flex items-center gap-1 transition-colors cursor-pointer"
                   title="Sao chép liên kết"
                 >
                   {isCopied ? (
@@ -478,9 +478,9 @@ export const ProductDetailModal: React.FC = () => {
                     setSelectedProduct(rel);
                     setQuantity(1);
                   }}
-                  className="p-2 rounded-2xl bg-white border border-slate-200/70 hover:border-emerald-300 hover:shadow-md cursor-pointer transition-all group flex flex-col justify-between"
+                  className="p-2 rounded-2xl bg-white dark:bg-[#132b25] border border-slate-200/70 dark:border-emerald-400/20 hover:border-emerald-300 dark:hover:border-emerald-400/45 hover:shadow-md cursor-pointer transition-all group flex flex-col justify-between"
                 >
-                  <div className="aspect-[3/4] w-full rounded-xl overflow-hidden bg-slate-100 shadow-inner">
+                  <div className="aspect-[3/4] w-full rounded-xl overflow-hidden bg-slate-100 dark:bg-[#0d221d] shadow-inner">
                     <img
                       src={rel.imageUrl}
                       alt={rel.name}

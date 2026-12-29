@@ -1095,7 +1095,7 @@ html.dark :is([class^="bg-rose-50"], [class*=" bg-rose-50"], [class^="bg-rose-10
   background-color: rgba(19, 41, 36, 0.82);
 }
 html.dark :is([class*="hover:bg-white"], [class*="hover:bg-slate-50"], [class*="hover:bg-slate-100"], [class*="hover:bg-slate-200"], [class*="hover:bg-emerald-50"], [class*="hover:bg-rose-50"], [class*="hover:bg-amber-50"], [class*="hover:bg-sky-50"]):hover:not([class*="dark:hover:bg-"]):not(.keep-light-surface):not(.btn-primary) {
-  background-color: rgba(24, 52, 46, 0.94);
+  background-color: rgba(24, 52, 46, 0.94) !important;
 }
 html.dark :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-gray-900, .text-gray-800):not([class*="dark:text-"]):not(.keep-light-surface *) {
   color: #f1f5f9;

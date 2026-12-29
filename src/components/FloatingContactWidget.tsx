@@ -178,7 +178,7 @@ export const FloatingContactWidget: React.FC = () => {
               title={`Trạng thái: ${storeStatus.text} • Giờ mở cửa: ${settings.openingHours || '07:30 - 22:00'} hàng ngày`}
             >
               <div
-                className={`flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-md border shadow-[0_2px_8px_rgba(0,0,0,0.12)] whitespace-nowrap select-none ${storeStatus.borderColor} ${storeStatus.textColor}`}
+                className={`flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-white/95 dark:bg-[#0d221d]/95 backdrop-blur-md border shadow-[0_2px_8px_rgba(0,0,0,0.12)] whitespace-nowrap select-none ${storeStatus.borderColor} ${storeStatus.textColor}`}
               >
                 <span
                   className={`w-1.5 h-1.5 rounded-full shrink-0 ${storeStatus.dotColor}`}
