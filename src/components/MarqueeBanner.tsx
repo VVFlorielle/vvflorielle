@@ -67,7 +67,7 @@ export const MarqueeBanner: React.FC<MarqueeBannerProps> = ({ onOpenPopup, isScr
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 select-none transition-all duration-300">
       <div className={`relative rounded-2xl md:rounded-[22px] px-3.5 py-2 flex items-center gap-2 sm:gap-3 overflow-hidden transition-all duration-300 group ${
         isScrolled
-          ? 'bg-white/40 backdrop-blur-md border border-white/45 shadow-none'
+          ? 'bg-white/40 dark:bg-[#0d1f1b]/80 backdrop-blur-md border border-white/45 dark:border-white/15 shadow-none'
           : 'glass-nav-luminous'
       }`}>
         {/* Left Indicator Pill */}

@@ -205,17 +205,17 @@ export const CustomerReviewsSection: React.FC = () => {
       <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-teal-100/30 rounded-full blur-3xl pointer-events-none -z-10" />
 
       {/* Unified Soft Tinted Glass Container for Reviews */}
-      <div className="bg-gradient-to-br from-emerald-50/70 via-white/90 to-teal-50/60 backdrop-blur-xl rounded-[32px] border border-emerald-100/90 shadow-xl shadow-emerald-900/5 p-6 sm:p-10 mb-8 sm:mb-10 transition-all">
+      <div className="bg-gradient-to-br from-emerald-50/70 via-white/90 to-teal-50/60 dark:from-[#0b1d19]/90 dark:via-[#0d221d]/85 dark:to-[#081613]/90 backdrop-blur-xl rounded-[32px] border border-emerald-100/90 dark:border-emerald-400/20 shadow-xl shadow-emerald-900/5 p-6 sm:p-10 mb-8 sm:mb-10 transition-all">
         {/* 1. Header & Title */}
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10 space-y-2">
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-800 tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-800 dark:text-white tracking-tight leading-tight">
             Khách Hàng Nói Gì Về{' '}
-            <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 dark:from-emerald-400 dark:via-teal-300 dark:to-emerald-300 bg-clip-text text-transparent">
               V&V Florielle
             </span>
             ?
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
             100% đánh giá minh bạch từ khách hàng đã trực tiếp đặt và trải nghiệm hoa nghệ thuật tại Hà Nội.
             Mỗi lời khen là nguồn động lực to lớn để florist hoàn thiện từng mẫu hoa trao tay.
           </p>
@@ -224,9 +224,9 @@ export const CustomerReviewsSection: React.FC = () => {
         {/* 2. Rating & Trust Scorecard Banner (3 commitments in 1 row of 3 columns on Mobile & Desktop) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
           {/* Left: Overall Rating */}
-          <div className="lg:col-span-4 flex flex-col items-center justify-center text-center p-3.5 sm:p-6 rounded-2xl bg-gradient-to-b from-emerald-50/80 to-teal-50/40 border border-emerald-100">
-            <div className="flex items-baseline gap-1 text-slate-900">
-              <span className="text-4xl sm:text-6xl font-black text-emerald-700 tracking-tight">
+          <div className="lg:col-span-4 flex flex-col items-center justify-center text-center p-3.5 sm:p-6 rounded-2xl bg-gradient-to-b from-emerald-50/80 to-teal-50/40 dark:from-[#122b25]/95 dark:to-[#0d211c]/90 border border-emerald-100 dark:border-emerald-400/25">
+            <div className="flex items-baseline gap-1 text-slate-900 dark:text-white">
+              <span className="text-4xl sm:text-6xl font-black text-emerald-700 dark:text-emerald-400 tracking-tight">
                 {stats.avg.toFixed(1)}
               </span>
               <span className="text-lg sm:text-xl font-bold text-slate-400">/ 5.0</span>
@@ -236,40 +236,40 @@ export const CustomerReviewsSection: React.FC = () => {
                 <Star key={s} className="w-4 h-4 sm:w-5 sm:h-5 fill-amber-400 text-amber-400 drop-shadow-2xs" />
               ))}
             </div>
-            <p className="text-[11px] sm:text-xs font-bold text-slate-700">Độ Hài Lòng Tuyệt Đối (99.8%)</p>
-            <p className="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">
+            <p className="text-[11px] sm:text-xs font-bold text-slate-700 dark:text-slate-200">Độ Hài Lòng Tuyệt Đối (99.8%)</p>
+            <p className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
               Dựa trên {stats.count} lượt đánh giá thực tế đã xác thực
             </p>
           </div>
 
           {/* Middle: 3 Core Commitments - Exactly 1 Row of 3 Columns on Mobile & Desktop */}
           <div className="lg:col-span-5 grid grid-cols-3 gap-1.5 sm:gap-3">
-            <div className="p-2 sm:p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex flex-col items-center text-center">
-              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-emerald-50/75 flex items-center justify-center mb-1.5">
+            <div className="p-2 sm:p-3.5 rounded-2xl bg-slate-50/80 dark:bg-[#132b25]/90 border border-slate-100 dark:border-white/15 flex flex-col items-center text-center">
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-emerald-50/75 dark:bg-emerald-950/70 flex items-center justify-center mb-1.5">
                 <img src="/icons/clay/icon-shield-3d.webp" alt="100% Hoa Tươi" className="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
               </div>
-              <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">100% Hoa Tươi</div>
-              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">Loại 1 tuyển chọn</div>
+              <div className="font-bold text-slate-800 dark:text-white text-[10px] sm:text-xs leading-tight">100% Hoa Tươi</div>
+              <div className="text-[8px] sm:text-[10.5px] text-slate-500 dark:text-slate-300 mt-0.5 leading-tight">Loại 1 tuyển chọn</div>
             </div>
 
-            <div className="p-2 sm:p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex flex-col items-center text-center">
-              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-amber-50/75 flex items-center justify-center mb-1.5">
+            <div className="p-2 sm:p-3.5 rounded-2xl bg-slate-50/80 dark:bg-[#132b25]/90 border border-slate-100 dark:border-white/15 flex flex-col items-center text-center">
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-amber-50/75 dark:bg-amber-950/70 flex items-center justify-center mb-1.5">
                 <img src="/icons/2d-clean/icon-camera-2d.webp" alt="Chụp Ảnh Mẫu" className="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
               </div>
-              <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">Chụp Ảnh Mẫu</div>
-              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">
+              <div className="font-bold text-slate-800 dark:text-white text-[10px] sm:text-xs leading-tight">Chụp Ảnh Mẫu</div>
+              <div className="text-[8px] sm:text-[10.5px] text-slate-500 dark:text-slate-300 mt-0.5 leading-tight">
                 {featureFlags.canUseCart ? 'Duyệt trước khi ship' : 'Ảnh thật tại tiệm'}
               </div>
             </div>
 
-            <div className="p-2 sm:p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex flex-col items-center text-center">
-              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-sky-50/75 flex items-center justify-center mb-1.5">
+            <div className="p-2 sm:p-3.5 rounded-2xl bg-slate-50/80 dark:bg-[#132b25]/90 border border-slate-100 dark:border-white/15 flex flex-col items-center text-center">
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-sky-50/75 dark:bg-sky-950/70 flex items-center justify-center mb-1.5">
                 <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="Hỗ trợ" className="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
               </div>
-              <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">
+              <div className="font-bold text-slate-800 dark:text-white text-[10px] sm:text-xs leading-tight">
                 {featureFlags.canUseCart ? 'Giao Siêu Tốc' : 'Tư Vấn Tận Tâm'}
               </div>
-              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">
+              <div className="text-[8px] sm:text-[10.5px] text-slate-500 dark:text-slate-300 mt-0.5 leading-tight">
                 {featureFlags.canUseCart ? '15-60p Hà Nội' : 'Khu vực Hà Nội'}
               </div>
             </div>
@@ -285,7 +285,7 @@ export const CustomerReviewsSection: React.FC = () => {
               <Heart className="w-4 h-4 text-rose-300 fill-rose-300" />
               <span>Gửi Đánh Giá Của Bạn</span>
             </button>
-            <p className="text-[10.5px] text-slate-500 mt-1.5 text-center lg:text-right">
+            <p className="text-[10.5px] text-slate-500 dark:text-slate-400 mt-1.5 text-center lg:text-right">
               {featureFlags.canUseCart
                 ? '🌸 Dành riêng cho quý khách đã từng đặt hoa tại tiệm'
                 : '🌸 Đánh giá thực tế từ khách hàng tham quan & trải nghiệm'}
@@ -296,7 +296,7 @@ export const CustomerReviewsSection: React.FC = () => {
 
       {/* 3. Filter Pills Frame with Horizontal Scroll & Visual Cue */}
       <div className="relative max-w-4xl mx-auto mb-6">
-        <div className="bg-white/80 backdrop-blur-md rounded-2xl p-1 sm:p-1.5 border border-emerald-100/90 shadow-2xs">
+        <div className="bg-white/80 dark:bg-[#0d201c]/90 backdrop-blur-md rounded-2xl p-1 sm:p-1.5 border border-emerald-100/90 dark:border-white/15 shadow-2xs">
           <div
             ref={filterScrollRef}
             className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 py-0.5 px-0.5"
@@ -308,7 +308,7 @@ export const CustomerReviewsSection: React.FC = () => {
               className={`px-2.5 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 activeFilter === 'ALL'
                   ? 'bg-emerald-600 text-white shadow-xs scale-[1.02]'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                  : 'bg-white dark:bg-white/10 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-white/15 hover:bg-slate-50 dark:hover:bg-white/15'
               }`}
             >
               Tất cả ({stats.count})
@@ -321,7 +321,7 @@ export const CustomerReviewsSection: React.FC = () => {
               className={`px-2.5 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1 sm:gap-1.5 ${
                 activeFilter === '5_STAR'
                   ? 'bg-emerald-600 text-white shadow-xs scale-[1.02]'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                  : 'bg-white dark:bg-white/10 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-white/15 hover:bg-slate-50 dark:hover:bg-white/15'
               }`}
             >
               <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
@@ -336,7 +336,7 @@ export const CustomerReviewsSection: React.FC = () => {
                 className={`px-2.5 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1 sm:gap-1.5 ${
                   activeFilter === '4_STAR'
                     ? 'bg-emerald-600 text-white shadow-xs scale-[1.02]'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                    : 'bg-white dark:bg-white/10 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-white/15 hover:bg-slate-50 dark:hover:bg-white/15'
                 }`}
               >
                 <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
@@ -352,7 +352,7 @@ export const CustomerReviewsSection: React.FC = () => {
                 className={`px-2.5 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1 sm:gap-1.5 ${
                   activeFilter === '3_STAR'
                     ? 'bg-emerald-600 text-white shadow-xs scale-[1.02]'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                    : 'bg-white dark:bg-white/10 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-white/15 hover:bg-slate-50 dark:hover:bg-white/15'
                 }`}
               >
                 <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
@@ -368,7 +368,7 @@ export const CustomerReviewsSection: React.FC = () => {
                 className={`px-2.5 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1 sm:gap-1.5 ${
                   activeFilter === '2_STAR'
                     ? 'bg-emerald-600 text-white shadow-xs scale-[1.02]'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                    : 'bg-white dark:bg-white/10 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-white/15 hover:bg-slate-50 dark:hover:bg-white/15'
                 }`}
               >
                 <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
@@ -384,7 +384,7 @@ export const CustomerReviewsSection: React.FC = () => {
                 className={`px-2.5 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1 sm:gap-1.5 ${
                   activeFilter === '1_STAR'
                     ? 'bg-emerald-600 text-white shadow-xs scale-[1.02]'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                    : 'bg-white dark:bg-white/10 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-white/15 hover:bg-slate-50 dark:hover:bg-white/15'
                 }`}
               >
                 <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
@@ -399,7 +399,7 @@ export const CustomerReviewsSection: React.FC = () => {
               className={`px-2.5 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1 sm:gap-1.5 ${
                 activeFilter === 'HAS_PHOTO'
                   ? 'bg-emerald-600 text-white shadow-xs scale-[1.02]'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                  : 'bg-white dark:bg-white/10 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-white/15 hover:bg-slate-50 dark:hover:bg-white/15'
               }`}
             >
               <img src="/icons/2d-clean/icon-camera-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
@@ -414,7 +414,7 @@ export const CustomerReviewsSection: React.FC = () => {
                 className={`px-2.5 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1 sm:gap-1.5 ${
                   activeFilter === 'PINNED'
                     ? 'bg-emerald-600 text-white shadow-xs scale-[1.02]'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                    : 'bg-white dark:bg-white/10 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-white/15 hover:bg-slate-50 dark:hover:bg-white/15'
                 }`}
               >
                 <img src="/icons/2d-clean/icon-pin-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
@@ -426,12 +426,12 @@ export const CustomerReviewsSection: React.FC = () => {
       </div>
 
       {/* 4. Framed Reviews Carousel: Exactly 3 Columns in 1 Row on Desktop, Horizontal Scroll (Max 9 Reviews) */}
-      <div className="relative bg-gradient-to-br from-emerald-50/65 via-white/90 to-teal-50/55 backdrop-blur-md rounded-3xl p-3.5 sm:p-6 lg:p-7 border border-emerald-100/90 shadow-md shadow-emerald-900/5">
+      <div className="relative bg-gradient-to-br from-emerald-50/65 via-white/90 to-teal-50/55 dark:from-[#0b1d19]/90 dark:via-[#0d221d]/85 dark:to-[#081613]/90 backdrop-blur-md rounded-3xl p-3.5 sm:p-6 lg:p-7 border border-emerald-100/90 dark:border-emerald-400/20 shadow-md shadow-emerald-900/5">
         {/* Frame Top Header: Title & Navigation Controls */}
-        <div className="flex items-center justify-between gap-3 mb-3 pb-3 border-b border-emerald-100/70">
+        <div className="flex items-center justify-between gap-3 mb-3 pb-3 border-b border-emerald-100/70 dark:border-white/10">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <h3 className="text-xs sm:text-sm font-extrabold text-slate-800 tracking-tight">
+            <h3 className="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-white tracking-tight">
               Đánh Giá Thực Tế Từ Khách Hàng
             </h3>
           </div>
@@ -441,11 +441,11 @@ export const CustomerReviewsSection: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsAllReviewsModalOpen(true)}
-              className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-emerald-200 text-emerald-800 text-[11px] sm:text-xs font-bold hover:bg-emerald-50 hover:border-emerald-300 shadow-2xs transition-all cursor-pointer mr-0.5"
+              className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl bg-white dark:bg-white/10 border border-emerald-200 dark:border-emerald-400/25 text-emerald-800 dark:text-emerald-300 text-[11px] sm:text-xs font-bold hover:bg-emerald-50 dark:hover:bg-emerald-900/40 hover:border-emerald-300 shadow-2xs transition-all cursor-pointer mr-0.5"
               title="Mở trang xem toàn bộ đánh giá"
             >
               <span>Xem tất cả ({allApprovedReviews.length})</span>
-              <ChevronRight className="w-3.5 h-3.5 text-emerald-600" />
+              <ChevronRight className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             </button>
 
             <button
@@ -453,7 +453,7 @@ export const CustomerReviewsSection: React.FC = () => {
               onClick={scrollPrev}
               disabled={!canScrollLeft}
               aria-label="Xem đánh giá trước"
-              className="p-1.5 sm:p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-emerald-700 hover:border-emerald-300 hover:bg-emerald-50 disabled:opacity-30 disabled:cursor-not-allowed transition-all shadow-2xs cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-xl bg-white dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300 hover:border-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-900/40 disabled:opacity-30 disabled:cursor-not-allowed transition-all shadow-2xs cursor-pointer"
               title="Xem đánh giá trước"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -463,7 +463,7 @@ export const CustomerReviewsSection: React.FC = () => {
               onClick={scrollNext}
               disabled={!canScrollRight}
               aria-label="Xem đánh giá tiếp theo"
-              className="p-1.5 sm:p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-emerald-700 hover:border-emerald-300 hover:bg-emerald-50 disabled:opacity-30 disabled:cursor-not-allowed transition-all shadow-2xs cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-xl bg-white dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300 hover:border-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-900/40 disabled:opacity-30 disabled:cursor-not-allowed transition-all shadow-2xs cursor-pointer"
               title="Xem đánh giá tiếp theo"
             >
               <ChevronRight className="w-4 h-4" />
@@ -473,13 +473,13 @@ export const CustomerReviewsSection: React.FC = () => {
 
         {/* Empty State */}
         {limitedReviews.length === 0 ? (
-          <div className="text-center py-16 px-4 bg-white/60 rounded-3xl border border-dashed border-slate-200">
-            <MessageCircle className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <p className="text-sm font-semibold text-slate-600">Chưa có đánh giá nào phù hợp với bộ lọc này.</p>
+          <div className="text-center py-16 px-4 bg-white/60 dark:bg-[#132b25]/80 rounded-3xl border border-dashed border-slate-200 dark:border-white/15">
+            <MessageCircle className="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto mb-3" />
+            <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">Chưa có đánh giá nào phù hợp với bộ lọc này.</p>
             <button
               type="button"
               onClick={() => setActiveFilter('ALL')}
-              className="mt-3 text-xs text-emerald-600 font-bold hover:underline"
+              className="mt-3 text-xs text-emerald-600 dark:text-emerald-400 font-bold hover:underline"
             >
               Xem tất cả đánh giá
             </button>
@@ -500,10 +500,10 @@ export const CustomerReviewsSection: React.FC = () => {
                   <div
                     key={review.id}
                     onClick={() => setSelectedReviewDetail(review)}
-                    className={`w-[85vw] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] shrink-0 snap-start flex flex-col justify-between bg-white rounded-3xl p-3.5 sm:p-5 border transition-all duration-200 hover:shadow-xl hover:shadow-emerald-900/5 hover:-translate-y-0.5 cursor-pointer ${
+                    className={`w-[85vw] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] shrink-0 snap-start flex flex-col justify-between bg-white dark:bg-[#132b25]/95 rounded-3xl p-3.5 sm:p-5 border transition-all duration-200 hover:shadow-xl hover:shadow-emerald-900/5 hover:-translate-y-0.5 cursor-pointer ${
                       review.isPinned
-                        ? 'border-emerald-300 ring-2 ring-emerald-500/10 shadow-sm'
-                        : 'border-slate-200/90 shadow-2xs'
+                        ? 'border-emerald-300 dark:border-emerald-400/35 ring-2 ring-emerald-500/10 shadow-sm'
+                        : 'border-slate-200/90 dark:border-white/15 shadow-2xs'
                     }`}
                   >
                     <div>
@@ -855,19 +855,19 @@ export const CustomerReviewsSection: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header cố định ở đầu Popup */}
-            <div className="glass-modal-header shrink-0 flex items-center justify-between px-4 sm:px-6 py-3 sm:py-3.5 border-b border-emerald-100/80 bg-white/95 backdrop-blur-md z-10">
+            <div className="glass-modal-header shrink-0 flex items-center justify-between px-4 sm:px-6 py-3 sm:py-3.5 border-b border-emerald-100/80 dark:border-white/10 bg-white/95 dark:bg-[#0b1916]/95 backdrop-blur-md z-10">
               <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                 <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white flex items-center justify-center shadow-xs shrink-0">
                   <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-5 h-5 object-contain" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="font-extrabold text-xs sm:text-base text-slate-800 tracking-tight truncate flex items-center gap-1.5">
+                  <h4 className="font-extrabold text-xs sm:text-base text-slate-800 dark:text-white tracking-tight truncate flex items-center gap-1.5">
                     <span>Tất Cả Đánh Giá Thực Tế</span>
-                    <span className="text-[10px] sm:text-xs font-bold text-emerald-800 bg-emerald-100/90 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] sm:text-xs font-bold text-emerald-800 dark:text-emerald-200 bg-emerald-100/90 dark:bg-emerald-900/60 px-2 py-0.5 rounded-full">
                       {allApprovedReviews.length}
                     </span>
                   </h4>
-                  <p className="text-[10px] sm:text-xs text-slate-500 truncate hidden sm:block">
+                  <p className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate hidden sm:block">
                     Đánh giá có tâm từ khách hàng đã đặt hoa và có phản hồi chính thức từ V&V Florielle
                   </p>
                 </div>
@@ -876,7 +876,7 @@ export const CustomerReviewsSection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsAllReviewsModalOpen(false)}
-                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-colors cursor-pointer shrink-0 ml-2"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0 ml-2"
                 title="Đóng cửa sổ"
                 aria-label="Đóng cửa sổ"
               >
@@ -885,7 +885,7 @@ export const CustomerReviewsSection: React.FC = () => {
             </div>
 
             {/* Thanh Phân Loại, Bộ Lọc & Tìm Kiếm */}
-            <div className="shrink-0 px-3 sm:px-6 py-2.5 bg-slate-50/95 backdrop-blur-md border-b border-slate-200/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+            <div className="shrink-0 px-3 sm:px-6 py-2.5 bg-slate-50/95 dark:bg-[#0e201c]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
               {/* Nút lọc sao & ảnh */}
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
                 <button
@@ -894,7 +894,7 @@ export const CustomerReviewsSection: React.FC = () => {
                   className={`px-2.5 sm:px-3 py-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     allReviewsFilter === 'ALL'
                       ? 'bg-emerald-600 text-white shadow-2xs scale-[1.02]'
-                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                      : 'bg-white dark:bg-white/10 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/15'
                   }`}
                 >
                   Tất cả ({allApprovedReviews.length})
@@ -906,7 +906,7 @@ export const CustomerReviewsSection: React.FC = () => {
                   className={`px-2.5 sm:px-3 py-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1 ${
                     allReviewsFilter === '5_STAR'
                       ? 'bg-emerald-600 text-white shadow-2xs scale-[1.02]'
-                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                      : 'bg-white dark:bg-white/10 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/15'
                   }`}
                 >
                   <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
@@ -920,7 +920,7 @@ export const CustomerReviewsSection: React.FC = () => {
                     className={`px-2.5 sm:px-3 py-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1 ${
                       allReviewsFilter === '4_STAR'
                         ? 'bg-emerald-600 text-white shadow-2xs scale-[1.02]'
-                        : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                        : 'bg-white dark:bg-white/10 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/15'
                     }`}
                   >
                     <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
@@ -935,7 +935,7 @@ export const CustomerReviewsSection: React.FC = () => {
                     className={`px-2.5 sm:px-3 py-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1 ${
                       allReviewsFilter === '3_STAR'
                         ? 'bg-emerald-600 text-white shadow-2xs scale-[1.02]'
-                        : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                        : 'bg-white dark:bg-white/10 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/15'
                     }`}
                   >
                     <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
@@ -949,7 +949,7 @@ export const CustomerReviewsSection: React.FC = () => {
                   className={`px-2.5 sm:px-3 py-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1 ${
                     allReviewsFilter === 'HAS_PHOTO'
                       ? 'bg-emerald-600 text-white shadow-2xs scale-[1.02]'
-                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                      : 'bg-white dark:bg-white/10 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/15'
                   }`}
                 >
                   <img src="/icons/2d-clean/icon-camera-2d.webp" alt="" className="w-3 h-3 object-contain shrink-0" />
@@ -963,7 +963,7 @@ export const CustomerReviewsSection: React.FC = () => {
                     className={`px-2.5 sm:px-3 py-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1 ${
                       allReviewsFilter === 'PINNED'
                         ? 'bg-emerald-600 text-white shadow-2xs scale-[1.02]'
-                        : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                        : 'bg-white dark:bg-white/10 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/15'
                     }`}
                   >
                     <img src="/icons/2d-clean/icon-pin-2d.webp" alt="" className="w-3 h-3 object-contain shrink-0" />
@@ -980,13 +980,13 @@ export const CustomerReviewsSection: React.FC = () => {
                   value={searchKeyword}
                   onChange={(e) => { setSearchKeyword(e.target.value); setCurrentPage(1); }}
                   placeholder="Tìm theo tên, loại hoa..."
-                  className="w-full pl-8 pr-7 py-1 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30"
+                  className="w-full pl-8 pr-7 py-1 rounded-xl bg-white dark:bg-[#091714]/90 border border-slate-200 dark:border-white/15 text-xs text-slate-700 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30"
                 />
                 {searchKeyword && (
                   <button
                     type="button"
                     onClick={() => { setSearchKeyword(''); setCurrentPage(1); }}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs cursor-pointer"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs cursor-pointer"
                   >
                     ✕
                   </button>
@@ -1000,13 +1000,13 @@ export const CustomerReviewsSection: React.FC = () => {
               className="glass-modal-body flex-1 overflow-y-auto p-3 sm:p-5 md:p-6 no-scrollbar"
             >
               {paginatedReviews.length === 0 ? (
-                <div className="text-center py-16 bg-white/70 rounded-3xl border border-dashed border-slate-200">
+                <div className="text-center py-16 bg-white/70 dark:bg-[#132b25]/80 rounded-3xl border border-dashed border-slate-200 dark:border-white/15">
                   <img src="/icons/clay/icon-chat-3d.webp" alt="" className="w-11 h-11 object-contain mx-auto mb-2 opacity-75" />
-                  <p className="text-sm font-semibold text-slate-600">Không tìm thấy đánh giá nào phù hợp.</p>
+                  <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">Không tìm thấy đánh giá nào phù hợp.</p>
                   <button
                     type="button"
                     onClick={() => { setAllReviewsFilter('ALL'); setSearchKeyword(''); setCurrentPage(1); }}
-                    className="mt-2 text-xs text-emerald-600 font-bold hover:underline cursor-pointer"
+                    className="mt-2 text-xs text-emerald-600 dark:text-emerald-400 font-bold hover:underline cursor-pointer"
                   >
                     Xóa bộ lọc
                   </button>
@@ -1019,7 +1019,7 @@ export const CustomerReviewsSection: React.FC = () => {
                     return (
                       <div
                         key={rev.id}
-                        className="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 border border-slate-200/90 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
+                        className="bg-white dark:bg-[#132b25]/95 rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-white/15 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
                       >
                         <div className="space-y-2">
                           {/* Khách hàng & Sao */}

@@ -326,13 +326,13 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg bg-white/95 backdrop-blur-2xl rounded-[32px] shadow-2xl border border-white/70 p-5 sm:p-6 space-y-4 max-h-[92vh] overflow-y-auto cursor-default"
+        className="relative w-full max-w-lg bg-white/95 dark:bg-[#0d201b]/95 backdrop-blur-2xl rounded-[32px] shadow-2xl border border-white/70 dark:border-emerald-400/20 p-5 sm:p-6 space-y-4 max-h-[92vh] overflow-y-auto cursor-default"
       >
         {/* Close Button */}
         <button
           type="button"
           onClick={handleClose}
-          className="absolute top-4 right-4 p-2.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer z-10"
+          className="absolute top-4 right-4 p-2.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer z-10"
           title="Đóng (Phím Esc)"
         >
           <X className="w-5 h-5" />
@@ -340,14 +340,14 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
 
         {/* Modal Header */}
         <div className="flex items-center gap-3 pr-9">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-100/85 via-white to-orange-50/75 flex items-center justify-center border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(245,158,11,0.14)] shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-100/85 via-white to-orange-50/75 dark:from-amber-950/60 dark:via-[#142c26] dark:to-orange-950/50 flex items-center justify-center border border-white/95 dark:border-amber-400/25 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(245,158,11,0.14)] shrink-0">
             <img src="/icons/clay/icon-orders-3d.webp" alt="Tra cứu đơn" className="w-8 h-8 object-contain" />
           </div>
           <div>
-            <h3 className="font-serif font-black text-base sm:text-lg text-emerald-950">
+            <h3 className="font-serif font-black text-base sm:text-lg text-emerald-950 dark:text-slate-100">
               Tra Cứu Tiến Độ Đơn Hàng
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Theo dõi lộ trình cắm hoa & giao hoa trực tiếp không cần đăng nhập
             </p>
           </div>

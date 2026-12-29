@@ -116,16 +116,16 @@ export const ProductDetailModal: React.FC = () => {
         {/* Fixed Header with Title & Close button */}
         <div className="glass-modal-header relative flex items-center justify-center text-center">
           <div className="flex items-center justify-center gap-2 mx-auto">
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-400/25">
               Chi Tiết Mẫu Hoa Nghệ Thuật
             </span>
-            <span className="text-xs text-slate-500 font-medium hidden sm:inline">
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium hidden sm:inline">
               {featureFlags.canUseCart ? 'Tiệm Hoa V&V Florielle' : 'Hoa Nghệ Thuật V&V Florielle'}
             </span>
           </div>
           <button
             onClick={() => setSelectedProduct(null)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
             title="Đóng chi tiết"
           >
             <X className="w-5 h-5" />
@@ -137,7 +137,7 @@ export const ProductDetailModal: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Left: Real Flower Photography & Guarantee */}
           <div>
-            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-100 shadow-md">
+            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#0d221d] shadow-md">
               {!imageError && selectedProduct.imageUrl ? (
                 <img
                   src={selectedProduct.imageUrl}
@@ -146,10 +146,10 @@ export const ProductDetailModal: React.FC = () => {
                   onError={() => setImageError(true)}
                 />
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-emerald-50/90 via-teal-50/50 to-rose-50/70 text-emerald-800 p-4 text-center select-none">
+                <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-emerald-50/90 via-teal-50/50 to-rose-50/70 dark:from-[#0f241f] dark:via-[#122b25] dark:to-[#18352d] text-emerald-800 dark:text-emerald-200 p-4 text-center select-none">
                   <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="V&V Florielle" className="w-14 h-14 object-contain mb-2 drop-shadow-sm" />
-                  <span className="text-sm font-bold text-slate-800">V&V Florielle Studio</span>
-                  <span className="text-xs text-emerald-700 font-medium mt-0.5">Tuyệt Tác Hoa Nghệ Thuật Thủ Công</span>
+                  <span className="text-sm font-bold text-slate-800 dark:text-slate-100">V&V Florielle Studio</span>
+                  <span className="text-xs text-emerald-700 dark:text-emerald-300 font-medium mt-0.5">Tuyệt Tác Hoa Nghệ Thuật Thủ Công</span>
                 </div>
               )}
 
@@ -172,7 +172,7 @@ export const ProductDetailModal: React.FC = () => {
               )}
             </div>
 
-            <div className="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/60 space-y-2 text-xs text-slate-600">
+            <div className="mt-4 p-3.5 rounded-xl bg-slate-50 dark:bg-[#132b25] border border-slate-200/60 dark:border-emerald-400/20 space-y-2 text-xs text-slate-600 dark:text-slate-300">
               <div className="flex items-center gap-2">
                 <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span>

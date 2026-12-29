@@ -32,16 +32,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
             {/* Card 1: Khu Vực / Giao Hỏa Tốc */}
             <div
               onClick={() => onOpenPopup && onOpenPopup('locations')}
-              className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/75 hover:bg-white/95 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
+              className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/75 dark:bg-[#132b25]/85 hover:bg-white/95 dark:hover:bg-[#18352e]/95 backdrop-blur-md border border-white/90 dark:border-white/15 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
             >
-              <div className="w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-sky-50/75 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-sky-50/75 dark:bg-sky-950/60 flex items-center justify-center shrink-0">
                 <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="Khu vực phục vụ" className="w-6 h-6 sm:w-8 sm:h-8 object-contain" />
               </div>
               <div className="min-w-0">
-                <h4 className="font-bold text-slate-800 text-[11px] sm:text-sm leading-snug">
+                <h4 className="font-bold text-slate-800 dark:text-white text-[11px] sm:text-sm leading-snug">
                   {featureFlags.canUseCart ? 'Giao Hoả Tốc 15P' : 'Khu Vực Hà Nội'}
                 </h4>
-                <p className="text-[10px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
+                <p className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-300 mt-0.5 leading-snug">
                   {featureFlags.canUseCart ? '15P nội & 60P ngoại thành HN.' : addressDisplay}
                 </p>
               </div>
@@ -50,16 +50,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
             {/* Card 2: Hoa Tuyển Chọn (Dùng luôn icon Danh Mục Hoa) */}
             <div
               onClick={() => onOpenPopup && onOpenPopup('guarantee')}
-              className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/75 hover:bg-white/95 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
+              className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/75 dark:bg-[#132b25]/85 hover:bg-white/95 dark:hover:bg-[#18352e]/95 backdrop-blur-md border border-white/90 dark:border-white/15 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
             >
-              <div className="w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-rose-50/75 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-rose-50/75 dark:bg-rose-950/60 flex items-center justify-center shrink-0">
                 <img src="/icons/clay/icon-catalog-flower-3d.webp" alt="Hoa tuyển chọn cao cấp" className="w-6 h-6 sm:w-8 sm:h-8 object-contain" />
               </div>
               <div className="min-w-0">
-                <h4 className="font-bold text-slate-800 text-[11px] sm:text-sm leading-snug">
+                <h4 className="font-bold text-slate-800 dark:text-white text-[11px] sm:text-sm leading-snug">
                   Hoa Tuyển Chọn Cao Cấp
                 </h4>
-                <p className="text-[10px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
+                <p className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-300 mt-0.5 leading-snug">
                   {featureFlags.canUseCart ? 'Hoa tươi, sáp & lụa đổi trả 2h.' : 'Hoa tươi, sáp thơm & lụa cao cấp.'}
                 </p>
               </div>
@@ -68,16 +68,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
             {/* Card 3: Chụp Ảnh Trước Khi Giao */}
             <div
               onClick={() => onOpenPopup && onOpenPopup('guarantee')}
-              className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/75 hover:bg-white/95 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
+              className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/75 dark:bg-[#132b25]/85 hover:bg-white/95 dark:hover:bg-[#18352e]/95 backdrop-blur-md border border-white/90 dark:border-white/15 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
             >
-              <div className="w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-emerald-50/75 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-emerald-50/75 dark:bg-emerald-950/60 flex items-center justify-center shrink-0">
                 <img src="/icons/clay/icon-shield-3d.webp" alt="Chụp ảnh Zalo" className="w-6 h-6 sm:w-8 sm:h-8 object-contain" />
               </div>
               <div className="min-w-0">
-                <h4 className="font-bold text-slate-800 text-[11px] sm:text-sm leading-snug">
+                <h4 className="font-bold text-slate-800 dark:text-white text-[11px] sm:text-sm leading-snug">
                   Chụp Ảnh Zalo
                 </h4>
-                <p className="text-[10px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
+                <p className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-300 mt-0.5 leading-snug">
                   Duyệt ảnh thật trước khi giao.
                 </p>
               </div>
@@ -87,16 +87,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
             {featureFlags.canUseVouchers ? (
               <div
                 onClick={() => onOpenPopup && onOpenPopup('voucher')}
-                className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/75 hover:bg-white/95 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
+                className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/75 dark:bg-[#132b25]/85 hover:bg-white/95 dark:hover:bg-[#18352e]/95 backdrop-blur-md border border-white/90 dark:border-white/15 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
               >
-                <div className="w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-rose-50/75 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-rose-50/75 dark:bg-rose-950/60 flex items-center justify-center shrink-0">
                   <img src="/icons/clay/icon-gift-3d.webp" alt="Voucher 30K" className="w-6 h-6 sm:w-8 sm:h-8 object-contain" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="font-bold text-slate-800 text-[11px] sm:text-sm leading-snug">
+                  <h4 className="font-bold text-slate-800 dark:text-white text-[11px] sm:text-sm leading-snug">
                     Voucher 30K
                   </h4>
-                  <p className="text-[10px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
+                  <p className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-300 mt-0.5 leading-snug">
                     Dùng mã VVFLORIE.
                   </p>
                 </div>
@@ -110,16 +110,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                     onOpenPopup('guarantee');
                   }
                 }}
-                className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/75 hover:bg-white/95 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
+                className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/75 dark:bg-[#132b25]/85 hover:bg-white/95 dark:hover:bg-[#18352e]/95 backdrop-blur-md border border-white/90 dark:border-white/15 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
               >
-                <div className="w-7 h-7 min-[375px]:w-8 min-[375px]:h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-rose-50/90 text-rose-700 flex items-center justify-center shrink-0 border border-rose-200/80 shadow-2xs">
+                <div className="w-7 h-7 min-[375px]:w-8 min-[375px]:h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-rose-50/90 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 flex items-center justify-center shrink-0 border border-rose-200/80 dark:border-rose-400/25 shadow-2xs">
                   <img src="/icons/icon-heart-3d.png" alt="Bộ sưu tập" className="w-4 h-4 sm:w-6 sm:h-6 object-contain drop-shadow-xs" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="font-bold text-slate-800 text-[11px] sm:text-sm leading-snug">
+                  <h4 className="font-bold text-slate-800 dark:text-white text-[11px] sm:text-sm leading-snug">
                     Bộ Sưu Tập Riêng
                   </h4>
-                  <p className="text-[10px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
+                  <p className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-300 mt-0.5 leading-snug">
                     Lưu mẫu yêu thích trên web.
                   </p>
                 </div>
@@ -128,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
           </div>
 
         {/* 2. MAIN UNIFIED FOOTER PANEL */}
-        <div className="rounded-[22px] sm:rounded-[36px] glass-panel bg-gradient-to-br from-emerald-50/75 via-white/85 to-teal-50/65 p-2.5 sm:p-6 md:p-8 space-y-3 sm:space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.06),inset_0_1.5px_1px_rgba(255,255,255,1)] dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.14)] border border-emerald-100/90 dark:border-white/15">
+        <div className="rounded-[22px] sm:rounded-[36px] glass-panel bg-gradient-to-br from-emerald-50/75 via-white/85 to-teal-50/65 dark:from-[#0b1d19]/90 dark:via-[#0d221d]/85 dark:to-[#081613]/90 p-2.5 sm:p-6 md:p-8 space-y-3 sm:space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.06),inset_0_1.5px_1px_rgba(255,255,255,1)] dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.14)] border border-emerald-100/90 dark:border-emerald-400/20">
           {(() => {
             const logoContent = (
               <>
@@ -336,17 +336,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                   /* Chế độ Bán hàng (4 khối): Hàng 1 = Logo vuông + Danh mục | Hàng 2 = Thông Tin & Liên Hệ + VietQR */
                   <div className="lg:hidden space-y-2.5 sm:space-y-4 text-xs sm:text-sm">
                     <div className="flex items-center sm:items-stretch gap-2.5 sm:gap-4">
-                      <div className="w-[154px] h-[154px] sm:w-[196px] sm:h-[196px] aspect-square shrink-0 rounded-2xl bg-white/85 hover:bg-white/95 backdrop-blur-md border border-white/90 px-2 py-2 sm:p-3 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-1 sm:gap-1.5">
+                      <div className="w-[154px] h-[154px] sm:w-[196px] sm:h-[196px] aspect-square shrink-0 rounded-2xl bg-white/85 dark:bg-[#132b25]/90 hover:bg-white/95 dark:hover:bg-[#18352e]/95 backdrop-blur-md border border-white/90 dark:border-white/15 px-2 py-2 sm:p-3 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-1 sm:gap-1.5">
                         {logoContent}
                       </div>
-                      <div className="flex-1 min-w-0 rounded-2xl bg-white/85 hover:bg-white/95 backdrop-blur-md border border-white/90 p-3 sm:p-5 shadow-2xs transition-colors">
+                      <div className="flex-1 min-w-0 rounded-2xl bg-white/85 dark:bg-[#132b25]/90 hover:bg-white/95 dark:hover:bg-[#18352e]/95 backdrop-blur-md border border-white/90 dark:border-white/15 p-3 sm:p-5 shadow-2xs transition-colors">
                         {categoriesBlock}
                       </div>
                     </div>
 
-                    <div className="rounded-2xl bg-white/85 hover:bg-white/95 backdrop-blur-md border border-white/90 p-3.5 sm:p-5 shadow-2xs transition-colors grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-start">
+                    <div className="rounded-2xl bg-white/85 dark:bg-[#132b25]/90 hover:bg-white/95 dark:hover:bg-[#18352e]/95 backdrop-blur-md border border-white/90 dark:border-white/15 p-3.5 sm:p-5 shadow-2xs transition-colors grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-start">
                       {contactBlock}
-                      <div className="pt-3 sm:pt-0 sm:border-l sm:border-slate-200/70 sm:pl-6">
+                      <div className="pt-3 sm:pt-0 sm:border-l sm:border-slate-200/70 dark:sm:border-white/10 sm:pl-6">
                         {vietQrBlock}
                       </div>
                     </div>
@@ -355,14 +355,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                   /* Chế độ Trưng bày (3 khối): Hàng 1 = 1 khung Logo vuông căn giữa | Hàng 2 = 1 khung gộp 2 cột song song */
                   <div className="lg:hidden space-y-2.5 sm:space-y-4 text-xs sm:text-sm">
                     <div className="flex justify-center">
-                      <div className="w-[154px] h-[154px] sm:w-[196px] sm:h-[196px] aspect-square shrink-0 rounded-2xl bg-white/85 hover:bg-white/95 backdrop-blur-md border border-white/90 px-2 py-2 sm:p-3 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-1 sm:gap-1.5">
+                      <div className="w-[154px] h-[154px] sm:w-[196px] sm:h-[196px] aspect-square shrink-0 rounded-2xl bg-white/85 dark:bg-[#132b25]/90 hover:bg-white/95 dark:hover:bg-[#18352e]/95 backdrop-blur-md border border-white/90 dark:border-white/15 px-2 py-2 sm:p-3 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-1 sm:gap-1.5">
                         {logoContent}
                       </div>
                     </div>
 
-                    <div className="rounded-2xl bg-white/85 hover:bg-white/95 backdrop-blur-md border border-white/90 p-2.5 min-[375px]:p-3 sm:p-5 shadow-2xs transition-colors grid grid-cols-2 gap-2.5 min-[375px]:gap-3 sm:gap-6 items-stretch">
+                    <div className="rounded-2xl bg-white/85 dark:bg-[#132b25]/90 hover:bg-white/95 dark:hover:bg-[#18352e]/95 backdrop-blur-md border border-white/90 dark:border-white/15 p-2.5 min-[375px]:p-3 sm:p-5 shadow-2xs transition-colors grid grid-cols-2 gap-2.5 min-[375px]:gap-3 sm:gap-6 items-stretch">
                       {categoriesBlock}
-                      <div className="border-l border-slate-200/70 pl-2.5 min-[375px]:pl-3 sm:pl-6 h-full min-w-0">
+                      <div className="border-l border-slate-200/70 dark:border-white/10 pl-2.5 min-[375px]:pl-3 sm:pl-6 h-full min-w-0">
                         {contactBlock}
                       </div>
                     </div>
@@ -371,17 +371,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
 
                 {/* DESKTOP (>= lg): Giữ nguyên bố cục chuẩn ban đầu */}
                 <div className="hidden lg:grid lg:grid-cols-12 gap-5 text-sm items-stretch">
-                  <div className="lg:col-span-3 rounded-2xl bg-white/85 hover:bg-white/95 backdrop-blur-md border border-white/90 p-4 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-2 aspect-square">
+                  <div className="lg:col-span-3 rounded-2xl bg-white/85 dark:bg-[#132b25]/90 hover:bg-white/95 dark:hover:bg-[#18352e]/95 backdrop-blur-md border border-white/90 dark:border-white/15 p-4 shadow-2xs transition-colors flex flex-col items-center justify-center text-center gap-2 aspect-square">
                     {logoContent}
                   </div>
-                  <div className={`${featureFlags.canUseCart ? 'lg:col-span-6' : 'lg:col-span-9'} rounded-2xl bg-white/85 hover:bg-white/95 backdrop-blur-md border border-white/90 p-6 shadow-2xs transition-colors grid grid-cols-2 gap-6 items-start`}>
+                  <div className={`${featureFlags.canUseCart ? 'lg:col-span-6' : 'lg:col-span-9'} rounded-2xl bg-white/85 dark:bg-[#132b25]/90 hover:bg-white/95 dark:hover:bg-[#18352e]/95 backdrop-blur-md border border-white/90 dark:border-white/15 p-6 shadow-2xs transition-colors grid grid-cols-2 gap-6 items-start`}>
                     {categoriesBlock}
-                    <div className="border-l border-slate-200/70 pl-6 h-full">
+                    <div className="border-l border-slate-200/70 dark:border-white/10 pl-6 h-full">
                       {contactBlock}
                     </div>
                   </div>
                   {featureFlags.canUseCart && (
-                    <div className="lg:col-span-3 rounded-2xl bg-white/85 hover:bg-white/95 backdrop-blur-md border border-white/90 p-5 shadow-2xs transition-colors">
+                    <div className="lg:col-span-3 rounded-2xl bg-white/85 dark:bg-[#132b25]/90 hover:bg-white/95 dark:hover:bg-[#18352e]/95 backdrop-blur-md border border-white/90 dark:border-white/15 p-5 shadow-2xs transition-colors">
                       {vietQrBlock}
                     </div>
                   )}

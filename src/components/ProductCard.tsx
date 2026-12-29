@@ -54,11 +54,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   return (
     <div
       onClick={() => setSelectedProduct(product)}
-      className="glass-card rounded-[20px] sm:rounded-[24px] border border-emerald-100/85 bg-white/95 backdrop-blur-xl flex flex-col justify-between overflow-hidden cursor-pointer group hover:shadow-xl transition-all"
+      className="glass-card rounded-[20px] sm:rounded-[24px] border border-emerald-100/85 dark:border-emerald-400/20 bg-white/95 dark:bg-[#132b25]/90 backdrop-blur-xl flex flex-col justify-between overflow-hidden cursor-pointer group hover:shadow-xl transition-all"
     >
       {/* Top Media Container - REAL PHOTOGRAPHY IMAGE */}
       <div className="relative p-2 sm:p-2.5">
-        <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 shadow-inner group">
+        <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#0a1915] shadow-inner group">
           {!imageError && product.imageUrl ? (
             <>
               {!imageLoaded && (
@@ -160,7 +160,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           </div>
 
           {/* Product Name */}
-          <h3 className="font-bold text-xs sm:text-sm text-slate-800 line-clamp-2 leading-snug group-hover:text-emerald-700 transition-colors min-h-[32px] sm:min-h-[38px]">
+          <h3 className="font-bold text-xs sm:text-sm text-slate-800 dark:text-white line-clamp-2 leading-snug group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors min-h-[32px] sm:min-h-[38px]">
             {product.name}
           </h3>
 
@@ -169,14 +169,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             {product.flowerTypes.slice(0, 1).map((flower, idx) => (
               <span
                 key={idx}
-                className="text-[9px] sm:text-[10px] text-slate-600 bg-slate-100/90 px-1.5 py-0.5 rounded-md border border-slate-200/60 truncate max-w-[85px] sm:max-w-[120px] whitespace-nowrap"
+                className="text-[9px] sm:text-[10px] text-slate-600 dark:text-slate-200 bg-slate-100/90 dark:bg-white/10 px-1.5 py-0.5 rounded-md border border-slate-200/60 dark:border-white/15 truncate max-w-[85px] sm:max-w-[120px] whitespace-nowrap"
                 title={flower}
               >
                 {flower}
               </span>
             ))}
             {product.flowerTypes.length > 1 && (
-              <span className="text-[8.5px] sm:text-[9.5px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-md border border-emerald-200/60 shrink-0">
+              <span className="text-[8.5px] sm:text-[9.5px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/70 px-1.5 py-0.5 rounded-md border border-emerald-200/60 dark:border-emerald-400/25 shrink-0">
                 +{product.flowerTypes.length - 1}
               </span>
             )}
@@ -184,7 +184,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         </div>
 
         {/* Price & Actions: 2 nút đặt bên dưới giá tiền để không bị ép ngang */}
-        <div className="mt-2.5 sm:mt-3.5 pt-2 sm:pt-2.5 border-t border-slate-100 flex flex-col gap-2">
+        <div className="mt-2.5 sm:mt-3.5 pt-2 sm:pt-2.5 border-t border-slate-100 dark:border-white/10 flex flex-col gap-2">
           {/* Hàng trên: Giá tiền đỏ cam chuẩn thương mại điện tử - Hoặc "Liên hệ để tham khảo" nếu chưa nhập giá */}
           <div className="min-w-0">
             <div

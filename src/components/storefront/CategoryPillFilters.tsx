@@ -74,7 +74,7 @@ export const CategoryPillFilters: React.FC<CategoryPillFiltersProps> = ({
               className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
                 selectedCategory === cat.id
                   ? 'active-category-pill text-white shadow-md font-bold'
-                  : 'bg-white/95 text-slate-700 border border-slate-200/90 hover:bg-slate-50 hover:text-slate-900 hover:border-slate-300 shadow-2xs font-semibold'
+                  : 'bg-white/95 dark:bg-[#0d201c]/90 text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-white/15 hover:bg-slate-50 dark:hover:bg-emerald-900/40 hover:text-slate-900 dark:hover:text-emerald-200 hover:border-slate-300 shadow-2xs font-semibold'
               }`}
             >
               <span>{cat.name}</span>
@@ -83,7 +83,7 @@ export const CategoryPillFilters: React.FC<CategoryPillFiltersProps> = ({
       </div>
 
       {/* Filter and Sorting Control Bar */}
-      <div className="glass-panel p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs rounded-2xl bg-gradient-to-r from-emerald-50/75 via-white/90 to-teal-50/65 border border-emerald-100/90 shadow-md">
+      <div className="glass-panel p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs rounded-2xl bg-gradient-to-r from-emerald-50/75 via-white/90 to-teal-50/65 dark:from-[#0b1d19]/90 dark:via-[#0d221d]/85 dark:to-[#081613]/90 border border-emerald-100/90 dark:border-emerald-400/20 shadow-md">
         {/* Price Filters */}
         <div className="flex items-center gap-1.5 flex-wrap">
           <span className="text-slate-500 dark:text-slate-300 font-medium flex items-center gap-1 mr-1">

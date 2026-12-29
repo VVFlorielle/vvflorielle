@@ -126,7 +126,7 @@ export const CustomerPortal: React.FC = () => {
     return (
       <div className="container py-8 sm:py-12 max-w-5xl mx-auto space-y-6 animate-in fade-in">
         {/* Khung mời đăng nhập gọn */}
-        <div className="glass-panel p-5 sm:p-7 rounded-[28px] shadow-md flex flex-col sm:flex-row items-center justify-between gap-4 border border-emerald-200/70">
+        <div className="glass-panel p-5 sm:p-7 rounded-[28px] shadow-md flex flex-col sm:flex-row items-center justify-between gap-4 border border-emerald-200/70 dark:border-emerald-400/20">
           <div className="flex items-center gap-3.5 text-center sm:text-left flex-col sm:flex-row">
             <div className="w-12 h-12 flex items-center justify-center shrink-0">
               <img src="/icons/clay/icon-user-bright-3d.webp" alt="Thành viên" className="w-11 h-11 object-contain drop-shadow-sm" />
@@ -155,13 +155,13 @@ export const CustomerPortal: React.FC = () => {
         {/* Bộ sưu tập lưu trên Cookie trình duyệt cho khách chưa đăng nhập */}
         {featureFlags.canUseCollection && (
           <div className="space-y-4">
-            <div className="p-5 rounded-3xl bg-white/95 backdrop-blur-md border border-rose-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3">
+            <div className="p-5 rounded-3xl bg-white/95 dark:bg-[#0d221d]/95 backdrop-blur-md border border-rose-200/80 dark:border-rose-400/25 shadow-xs flex flex-wrap items-center justify-between gap-3">
               <div className="space-y-1">
-                <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
+                <h3 className="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
                   <Heart className="w-4.5 h-4.5 text-rose-500 fill-rose-500" />
                   <span>Bộ Sưu Tập Trên Trình Duyệt ({savedCollectionProducts.length})</span>
                 </h3>
-                <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200/70 rounded-xl px-3 py-1.5 inline-block font-medium">
+                <p className="text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border border-amber-200/70 dark:border-amber-500/25 rounded-xl px-3 py-1.5 inline-block font-medium">
                   Lưu tạm bằng Cookie trình duyệt — dữ liệu sẽ mất nếu xóa app hoặc xóa dữ liệu/cookie. Đăng nhập để lưu vĩnh viễn.
                 </p>
               </div>
@@ -179,7 +179,7 @@ export const CustomerPortal: React.FC = () => {
             </div>
 
             {savedCollectionProducts.length === 0 ? (
-              <div className="text-center py-12 rounded-3xl bg-white/80 border border-dashed border-slate-300 space-y-3">
+              <div className="text-center py-12 rounded-3xl bg-white/80 dark:bg-[#0d221d]/85 border border-dashed border-slate-300 dark:border-emerald-400/25 space-y-3">
                 <img src="/icons/clay/icon-heart-clay-3d.webp" alt="Bộ sưu tập" className="w-12 h-12 object-contain mx-auto drop-shadow-xs" />
                 <div className="font-bold text-sm text-slate-700">Chưa có mẫu hoa nào trong Bộ sưu tập</div>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
@@ -198,7 +198,7 @@ export const CustomerPortal: React.FC = () => {
                 {savedCollectionProducts.map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-2xl bg-white border border-slate-200/80 shadow-xs overflow-hidden flex flex-col justify-between p-3 gap-3"
+                    className="rounded-2xl bg-white dark:bg-[#132b25] border border-slate-200/80 dark:border-emerald-400/20 shadow-xs overflow-hidden flex flex-col justify-between p-3 gap-3"
                   >
                     <div className="flex gap-3">
                       <img
@@ -438,7 +438,7 @@ export const CustomerPortal: React.FC = () => {
             className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'orders'
                 ? 'bg-emerald-700 text-white shadow-md shadow-emerald-700/20'
-                : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
+                : 'bg-white dark:bg-[#112621] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 border border-slate-200 dark:border-emerald-400/20'
             }`}
           >
             <img src="/icons/clay/icon-orders-3d.webp" alt="" className="w-4 h-4 object-contain" />
@@ -452,7 +452,7 @@ export const CustomerPortal: React.FC = () => {
             className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'collection'
                 ? 'bg-rose-600 text-white shadow-md shadow-rose-600/20'
-                : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
+                : 'bg-white dark:bg-[#112621] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 border border-slate-200 dark:border-emerald-400/20'
             }`}
           >
             <Heart className="w-4 h-4" />
@@ -466,7 +466,7 @@ export const CustomerPortal: React.FC = () => {
             className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'rewards'
                 ? 'bg-emerald-700 text-white shadow-md shadow-emerald-700/20'
-                : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
+                : 'bg-white dark:bg-[#112621] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 border border-slate-200 dark:border-emerald-400/20'
             }`}
           >
             <img src="/icons/clay/icon-gift-3d.webp" alt="" className="w-4 h-4 object-contain" />
@@ -479,7 +479,7 @@ export const CustomerPortal: React.FC = () => {
             className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'privacy'
                 ? 'bg-emerald-700 text-white shadow-md shadow-emerald-700/20'
-                : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
+                : 'bg-white dark:bg-[#112621] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 border border-slate-200 dark:border-emerald-400/20'
             }`}
           >
             <img src="/icons/clay/icon-shield-3d.webp" alt="" className="w-4 h-4 object-contain" />
@@ -503,13 +503,13 @@ export const CustomerPortal: React.FC = () => {
 
       {activeTab === 'collection' && featureFlags.canUseCollection && (
         <div className="space-y-4 animate-in fade-in">
-          <div className="p-5 rounded-3xl bg-white/95 backdrop-blur-md border border-rose-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3">
+          <div className="p-5 rounded-3xl bg-white/95 dark:bg-[#0d221d]/95 backdrop-blur-md border border-rose-200/80 dark:border-rose-400/25 shadow-xs flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
+              <h3 className="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
                 <Heart className="w-4.5 h-4.5 text-rose-500 fill-rose-500" />
                 <span>Bộ Sưu Tập Mẫu Hoa Yêu Thích ({savedCollectionProducts.length})</span>
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Danh sách riêng tư chỉ xem trong Tài khoản của bạn. Bạn có thể gửi nhanh danh sách qua Zalo để Florist tư vấn chi tiết.
               </p>
             </div>
@@ -527,10 +527,10 @@ export const CustomerPortal: React.FC = () => {
           </div>
 
           {savedCollectionProducts.length === 0 ? (
-            <div className="text-center py-14 rounded-3xl bg-white/80 border border-dashed border-slate-300 space-y-3">
+            <div className="text-center py-14 rounded-3xl bg-white/80 dark:bg-[#0d221d]/85 border border-dashed border-slate-300 dark:border-emerald-400/25 space-y-3">
               <Heart className="w-10 h-10 text-rose-300 mx-auto" />
-              <div className="font-bold text-sm text-slate-700">Bộ sưu tập của bạn đang trống</div>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
+              <div className="font-bold text-sm text-slate-700 dark:text-slate-200">Bộ sưu tập của bạn đang trống</div>
+              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
                 Nhấn nút "Bộ sưu tập" ở bất kỳ mẫu hoa nào để lưu lại tham khảo hoặc gửi tư vấn sau.
               </p>
               <button
@@ -546,7 +546,7 @@ export const CustomerPortal: React.FC = () => {
               {savedCollectionProducts.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-2xl bg-white border border-slate-200/80 shadow-xs overflow-hidden flex flex-col justify-between p-3 gap-3"
+                  className="rounded-2xl bg-white dark:bg-[#132b25] border border-slate-200/80 dark:border-emerald-400/20 shadow-xs overflow-hidden flex flex-col justify-between p-3 gap-3"
                 >
                   <div className="flex gap-3">
                     <img

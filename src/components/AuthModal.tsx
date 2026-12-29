@@ -361,26 +361,26 @@ export const AuthModal: React.FC = () => {
           {authModalMode === 'admin' ? (
             <div className="flex items-center gap-2 flex-1 mr-3">
               <span className="w-2.5 h-2.5 rounded-full bg-purple-600 animate-pulse" />
-              <span className="text-xs font-black text-purple-900 uppercase tracking-wider">
+              <span className="text-xs font-black text-purple-900 dark:text-purple-300 uppercase tracking-wider">
                 Xác Thực Quản Trị Hệ Thống
               </span>
               <button
                 type="button"
                 onClick={() => setAuthModalMode('customer')}
-                className="ml-auto text-[11px] text-slate-500 hover:text-emerald-700 font-semibold"
+                className="ml-auto text-[11px] text-slate-500 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-300 font-semibold"
               >
                 Về Khách Hàng
               </button>
             </div>
           ) : (
-            <div className="flex p-1 bg-slate-100/90 rounded-2xl border border-white/80 flex-1 mr-3">
+            <div className="flex p-1 bg-slate-100/90 dark:bg-[#0d221d]/90 rounded-2xl border border-white/80 dark:border-emerald-400/20 flex-1 mr-3">
               <button
                 type="button"
                 onClick={() => setAuthModalMode('customer')}
                 className={`flex-1 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   authModalMode === 'customer' || authModalMode === 'forgot'
-                    ? 'bg-white text-emerald-800 shadow-sm'
-                    : 'text-slate-500 hover:text-slate-800'
+                    ? 'bg-white dark:bg-[#15312a] text-emerald-800 dark:text-emerald-200 shadow-sm'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
                 <img src="/icons/clay/icon-user-bright-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
@@ -391,8 +391,8 @@ export const AuthModal: React.FC = () => {
                 onClick={() => setAuthModalMode('register')}
                 className={`flex-1 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   authModalMode === 'register'
-                    ? 'bg-white text-emerald-800 shadow-sm'
-                    : 'text-slate-500 hover:text-slate-800'
+                    ? 'bg-white dark:bg-[#15312a] text-emerald-800 dark:text-emerald-200 shadow-sm'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
                 <UserPlus className="w-3.5 h-3.5" />

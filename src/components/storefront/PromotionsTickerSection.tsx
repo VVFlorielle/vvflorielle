@@ -215,10 +215,10 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
         type: 'FREESHIP',
         label: 'Mã Vận Chuyển',
         icon: Truck,
-        cardBorder: 'border-emerald-300/90 bg-emerald-50/60 hover:border-emerald-400 fixed-semantic',
-        badgeBg: 'bg-emerald-100 text-emerald-800 border-emerald-200/80 fixed-semantic',
+        cardBorder: 'border-emerald-300/90 dark:border-emerald-400/25 bg-emerald-50/60 dark:bg-emerald-950/45 hover:border-emerald-400 dark:hover:border-emerald-400/45 fixed-semantic',
+        badgeBg: 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 border-emerald-200/80 dark:border-emerald-400/30 fixed-semantic',
         actionColor: 'bg-emerald-600 hover:bg-emerald-700 text-white fixed-semantic',
-        iconColor: 'text-emerald-700 fixed-semantic'
+        iconColor: 'text-emerald-700 dark:text-emerald-300 fixed-semantic'
       };
     }
     if (promo.campaignType === 'FLASH_DEAL' || promo.campaignType === 'DOUBLE_DAY') {
@@ -226,20 +226,20 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
         type: 'FLASH_DEAL',
         label: promo.campaignType === 'DOUBLE_DAY' ? 'Mã Ngày Đôi' : 'Mã Flash Deal',
         icon: Flame,
-        cardBorder: 'border-orange-300/90 bg-orange-50/60 hover:border-orange-400',
-        badgeBg: 'bg-orange-100 text-orange-800 border-orange-200/80',
+        cardBorder: 'border-orange-300/90 dark:border-orange-400/25 bg-orange-50/60 dark:bg-orange-950/40 hover:border-orange-400 dark:hover:border-orange-400/45',
+        badgeBg: 'bg-orange-100 dark:bg-orange-900/60 text-orange-800 dark:text-orange-200 border-orange-200/80 dark:border-orange-400/30',
         actionColor: 'bg-orange-600 hover:bg-orange-700 text-white',
-        iconColor: 'text-orange-700'
+        iconColor: 'text-orange-700 dark:text-orange-300'
       };
     }
     return {
       type: 'FLOWER',
       label: 'Voucher Tiền Hoa',
       icon: Gift,
-      cardBorder: 'border-rose-300/90 bg-rose-50/60 hover:border-rose-400',
-      badgeBg: 'bg-rose-100 text-rose-800 border-rose-200/80',
+      cardBorder: 'border-rose-300/90 dark:border-rose-400/25 bg-rose-50/60 dark:bg-rose-950/40 hover:border-rose-400 dark:hover:border-rose-400/45',
+      badgeBg: 'bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200 border-rose-200/80 dark:border-rose-400/30',
       actionColor: 'bg-rose-600 hover:bg-rose-700 text-white',
-      iconColor: 'text-rose-700'
+      iconColor: 'text-rose-700 dark:text-rose-300'
     };
   };
 
@@ -300,30 +300,30 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
       {/* ========================================================================= */}
       {featureFlags.canUseFlashSale && (
       <div className="relative overflow-hidden rounded-[32px] p-[2px] bg-gradient-to-r from-orange-500 via-rose-500 to-amber-500 shadow-xl shadow-orange-500/10">
-        <div className="bg-gradient-to-br from-amber-50/90 via-white to-rose-50/90 backdrop-blur-xl p-4 sm:p-7 rounded-[30px] space-y-5">
+        <div className="bg-gradient-to-br from-amber-50/90 via-white to-rose-50/90 dark:from-[#1f1814]/95 dark:via-[#161816]/95 dark:to-[#1d1417]/95 backdrop-blur-xl p-4 sm:p-7 rounded-[30px] space-y-5">
           {/* Header Flash Sale với Đồng Hồ Đếm Ngược */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5 pb-4 border-b border-orange-200/70">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5 pb-4 border-b border-orange-200/70 dark:border-orange-400/20">
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-orange-500 to-rose-600 text-white flex items-center justify-center shadow-md shadow-orange-500/25">
                   <img src="/icons/2d-clean/icon-flame-2d.webp" alt="" className="w-5 h-5 object-contain animate-pulse" />
                 </span>
-                <h3 className="text-base sm:text-xl font-black text-slate-900 tracking-tight flex items-center gap-1.5 flex-wrap">
+                <h3 className="text-base sm:text-xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-1.5 flex-wrap">
                   <span>{isDoubleDayToday(isDoubleDaySimulated) ? 'Đại Tiệc Ngày Đôi' : 'Deal Sale Giờ Vàng'}</span>
-                  <span className="text-rose-600 font-extrabold">• Tiết Kiệm Tới 50k</span>
+                  <span className="text-rose-600 dark:text-rose-400 font-extrabold">• Tiết Kiệm Tới 50k</span>
                 </h3>
                 <span
                   className={`text-[10px] font-black px-2.5 py-0.5 rounded-full flex items-center gap-1 uppercase tracking-wider ${
                     flashTimer.isLive || isDoubleDayToday(isDoubleDaySimulated)
                       ? 'bg-rose-600 text-white shadow-sm shadow-rose-600/30 animate-pulse'
-                      : 'bg-amber-100 text-amber-900 border border-amber-300'
+                      : 'bg-amber-100 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-400/30'
                   }`}
                 >
                   <img src="/icons/clay/icon-zap-3d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
                   <span>{flashTimer.isLive || isDoubleDayToday(isDoubleDaySimulated) ? 'Đang Diễn Ra' : 'Sắp Mở Bán'}</span>
                 </span>
               </div>
-              <p className="text-xs text-slate-500 font-medium">
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                 {isDoubleDayToday(isDoubleDaySimulated)
                   ? 'Sự kiện Ngày Đôi — Diễn ra trong 24 giờ'
                   : `Khung giờ vàng (${flashTimer.activeSlot}) — Diễn ra trong 1 giờ`}
@@ -331,21 +331,21 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
             </div>
 
             {/* Đồng hồ số đếm ngược chuyên nghiệp chuẩn TMĐT */}
-            <div className="flex items-center gap-2 self-start md:self-auto bg-white/95 px-3.5 py-2 rounded-2xl border border-orange-200 shadow-sm shrink-0">
+            <div className="flex items-center gap-2 self-start md:self-auto bg-white/95 dark:bg-[#1e1a16]/90 px-3.5 py-2 rounded-2xl border border-orange-200 dark:border-orange-400/25 shadow-sm shrink-0">
               <img src="/icons/2d-clean/icon-clock-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
-              <span className="text-xs font-bold text-slate-700">
+              <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
                 {flashTimer.isLive ? 'Kết thúc trong:' : 'Bắt đầu sau:'}
               </span>
               <div className="flex items-center gap-1">
-                <span className="px-2 py-1 rounded-lg bg-slate-900 text-amber-300 font-mono font-black text-xs sm:text-sm shadow-inner min-w-[28px] text-center">
+                <span className="px-2 py-1 rounded-lg bg-slate-900 dark:bg-black/60 text-amber-300 font-mono font-black text-xs sm:text-sm shadow-inner min-w-[28px] text-center">
                   {flashTimer.hours}
                 </span>
-                <span className="font-black text-orange-600">:</span>
-                <span className="px-2 py-1 rounded-lg bg-slate-900 text-amber-300 font-mono font-black text-xs sm:text-sm shadow-inner min-w-[28px] text-center">
+                <span className="font-black text-orange-600 dark:text-orange-400">:</span>
+                <span className="px-2 py-1 rounded-lg bg-slate-900 dark:bg-black/60 text-amber-300 font-mono font-black text-xs sm:text-sm shadow-inner min-w-[28px] text-center">
                   {flashTimer.minutes}
                 </span>
-                <span className="font-black text-orange-600">:</span>
-                <span className="px-2 py-1 rounded-lg bg-slate-900 text-amber-300 font-mono font-black text-xs sm:text-sm shadow-inner min-w-[28px] text-center">
+                <span className="font-black text-orange-600 dark:text-orange-400">:</span>
+                <span className="px-2 py-1 rounded-lg bg-slate-900 dark:bg-black/60 text-amber-300 font-mono font-black text-xs sm:text-sm shadow-inner min-w-[28px] text-center">
                   {flashTimer.seconds}
                 </span>
               </div>
@@ -364,12 +364,12 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
               return (
                 <div
                   key={p.id}
-                  className="group bg-white rounded-2xl p-2.5 sm:p-3.5 border border-orange-100 hover:border-orange-300 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between space-y-2 relative overflow-hidden"
+                  className="group bg-white dark:bg-[#132924]/95 rounded-2xl p-2.5 sm:p-3.5 border border-orange-100 dark:border-orange-400/20 hover:border-orange-300 dark:hover:border-orange-400/45 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between space-y-2 relative overflow-hidden"
                 >
                   {/* Ảnh sản phẩm (Ảnh sạch 100%, không bị chèn badge che góc) */}
                   <div
                     onClick={() => setSelectedProduct(p)}
-                    className="relative aspect-square rounded-xl overflow-hidden bg-slate-50 cursor-pointer"
+                    className="relative aspect-square rounded-xl overflow-hidden bg-slate-50 dark:bg-[#0a1714] cursor-pointer"
                   >
                     <img
                       src={p.imageUrl}
@@ -383,7 +383,7 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
                   <div className="space-y-1">
                     <h4
                       onClick={() => setSelectedProduct(p)}
-                      className="text-xs font-bold text-slate-900 line-clamp-1 group-hover:text-rose-600 transition-colors cursor-pointer"
+                      className="text-xs font-bold text-slate-900 dark:text-white line-clamp-1 group-hover:text-rose-600 dark:group-hover:text-rose-300 transition-colors cursor-pointer"
                       title={p.name}
                     >
                       {p.name}
@@ -554,15 +554,15 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
       {/* 2. KHỐI VOUCHER THƯỜNG NHẬT & SỰ KIỆN HỢP LỆ (GỌN GÀNG, ĐÚNG NGÀY ĐÚNG LỊCH) */}
       {/* ========================================================================= */}
       {featureFlags.canUseVouchers && (
-      <div className="glass-panel p-5 sm:p-8 rounded-[32px] border border-emerald-100/85 bg-gradient-to-br from-emerald-50/70 via-white/90 to-teal-50/55 space-y-5 shadow-xs">
+      <div className="glass-panel p-5 sm:p-8 rounded-[32px] border border-emerald-100/85 dark:border-emerald-400/20 bg-gradient-to-br from-emerald-50/70 via-white/90 to-teal-50/55 dark:from-[#0b1d19]/90 dark:via-[#0d221d]/85 dark:to-[#081613]/90 space-y-5 shadow-xs">
         {/* Header Section */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-rose-100/80">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-rose-100/80 dark:border-white/10">
           <div>
-            <h3 className="text-base sm:text-xl font-black text-slate-900 flex items-center gap-2.5">
+            <h3 className="text-base sm:text-xl font-black text-slate-900 dark:text-white flex items-center gap-2.5">
               <img src="/icons/clay/icon-gift-3d.webp" alt="Voucher" className="w-6 h-6 object-contain shrink-0" />
               <span>Kho Voucher &amp; Ưu Đãi Độc Quyền</span>
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Lưu mã vào ví hội viên để tự động giảm giá khi đặt hoa tại V&amp;V Florielle
             </p>
           </div>
@@ -572,13 +572,13 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
               <button
                 type="button"
                 onClick={() => setIsAllVouchersModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 font-bold text-xs border border-rose-200/90 shadow-2xs transition-all cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white dark:bg-white/10 hover:bg-rose-50 dark:hover:bg-rose-900/40 text-rose-700 dark:text-rose-300 font-bold text-xs border border-rose-200/90 dark:border-rose-400/25 shadow-2xs transition-all cursor-pointer active:scale-95"
               >
                 <span>Xem tất cả ({visiblePromotions.length})</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
             )}
-            <span className="text-[10.5px] font-bold text-rose-700 bg-rose-100/90 px-2.5 py-1 rounded-full">
+            <span className="text-[10.5px] font-bold text-rose-700 dark:text-rose-300 bg-rose-100/90 dark:bg-rose-950/70 px-2.5 py-1 rounded-full">
               Ưu Đãi Hôm Nay
             </span>
           </div>
@@ -718,25 +718,25 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
           aria-modal="true"
         >
           <div
-            className="glass-panel w-full max-w-2xl bg-white/95 backdrop-blur-2xl rounded-[32px] shadow-2xl border border-white/90 overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[88vh] animate-in zoom-in-95 duration-200"
+            className="glass-panel w-full max-w-2xl bg-white/95 dark:bg-[#0d1f1b]/95 backdrop-blur-2xl rounded-[32px] shadow-2xl border border-white/90 dark:border-white/15 overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[88vh] animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header Căn Giữa Chuẩn Chỉ */}
-            <div className="relative p-5 pb-3 border-b border-slate-100 flex flex-col items-center text-center shrink-0 bg-white/80">
+            <div className="relative p-5 pb-3 border-b border-slate-100 dark:border-white/10 flex flex-col items-center text-center shrink-0 bg-white/80 dark:bg-[#0b1916]/90">
               <button
                 type="button"
                 onClick={() => setIsAllVouchersModalOpen(false)}
-                className="absolute right-4 top-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute right-4 top-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-colors cursor-pointer"
                 title="Đóng popup"
               >
                 <X className="w-4 h-4" />
               </button>
 
               <img src="/icons/clay/icon-gift-3d.webp" alt="Kho Voucher" className="w-12 h-12 object-contain mx-auto mb-2 drop-shadow-xs" />
-              <h3 className="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">
+              <h3 className="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white tracking-tight">
                 Kho Voucher &amp; Ưu Đãi Đang Áp Dụng ({visiblePromotions.length})
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Bấm "Lưu" để cất vào ví hội viên hoặc "Sử dụng" để tự động áp dụng khi thanh toán
               </p>
 
@@ -755,7 +755,7 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
                     className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all cursor-pointer ${
                       activeTab === tab.id
                         ? 'bg-rose-600 text-white shadow-xs'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        : 'bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/15'
                     }`}
                   >
                     {tab.label}

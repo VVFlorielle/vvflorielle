@@ -1050,19 +1050,33 @@ body {
 /* ========================================================
    DARK MODE FOUNDATION (html.dark) — Clean Studio Obsidian
    ======================================================== */
+html.dark {
+  color-scheme: dark;
+}
+
 html.dark body {
   color: #f1f5f9;
-  background: linear-gradient(180deg, #0b1211 0%, #0e1615 55%, #0a0f0e 100%);
+  background: linear-gradient(180deg, #06100e 0%, #091714 55%, #050b0a 100%);
   background-attachment: fixed;
 }
 
 html.dark .ambient-blob-1 {
-  opacity: 0.14;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, rgba(52, 211, 153, 0.03) 55%, transparent 75%);
+  opacity: 0.18;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(52, 211, 153, 0.04) 55%, transparent 75%);
 }
 
 html.dark ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(9, 20, 18, 0.65);
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(52, 211, 153, 0.28);
+  border-radius: 999px;
+}
+
+html.dark select,
+html.dark option {
+  background-color: #0d1f1b;
+  color: #f1f5f9;
 }
 
 html.dark {

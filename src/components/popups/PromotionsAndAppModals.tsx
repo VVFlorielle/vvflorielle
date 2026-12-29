@@ -419,14 +419,14 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
       </div>
 
       {/* Tabs chuyển đổi Android vs iPhone (iOS) */}
-      <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200">
+      <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-[#091714]/90 border border-slate-200 dark:border-white/15">
         <button
           type="button"
           onClick={() => setPlatform('android')}
           className={`py-2 px-3 rounded-xl font-extrabold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer ${
             platform === 'android'
-              ? 'bg-white text-emerald-900 shadow-sm border border-slate-200/80'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white dark:bg-emerald-700/90 text-emerald-900 dark:text-white shadow-sm border border-slate-200/80 dark:border-emerald-400/30'
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <span>Android (File APK)</span>
@@ -437,8 +437,8 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
           onClick={() => setPlatform('ios')}
           className={`py-2 px-3 rounded-xl font-extrabold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer ${
             platform === 'ios'
-              ? 'bg-white text-emerald-900 shadow-sm border border-slate-200/80'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white dark:bg-emerald-700/90 text-emerald-900 dark:text-white shadow-sm border border-slate-200/80 dark:border-emerald-400/30'
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <span>iPhone (iOS WebClip)</span>

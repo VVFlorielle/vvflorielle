@@ -934,14 +934,14 @@ export const CartDrawer: React.FC = () => {
       onClick={handleClose}
     >
       <div
-        className="w-full max-w-xl md:max-w-2xl lg:max-w-3xl max-h-[92dvh] sm:max-h-[88vh] my-auto bg-white/95 backdrop-blur-3xl rounded-[28px] sm:rounded-[36px] border border-white/95 shadow-[0_25px_60px_rgba(0,0,0,0.28),inset_0_2px_4px_rgba(255,255,255,0.9)] p-4 sm:p-6 flex flex-col justify-between overflow-hidden animate-in zoom-in-95 duration-200 relative"
+        className="w-full max-w-xl md:max-w-2xl lg:max-w-3xl max-h-[92dvh] sm:max-h-[88vh] my-auto bg-white/95 dark:bg-[#0c1c18]/95 backdrop-blur-3xl rounded-[28px] sm:rounded-[36px] border border-white/95 dark:border-white/15 shadow-[0_25px_60px_rgba(0,0,0,0.28),inset_0_2px_4px_rgba(255,255,255,0.9)] dark:shadow-[0_28px_70px_-15px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.14)] p-4 sm:p-6 flex flex-col justify-between overflow-hidden animate-in zoom-in-95 duration-200 relative"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drawer Header */}
-        <div className="relative flex items-center justify-center pb-3 border-b border-slate-200 text-center">
+        <div className="relative flex items-center justify-center pb-3 border-b border-slate-200 dark:border-white/10 text-center">
           <div className="flex items-center justify-center gap-2 mx-auto">
             <img src="/icons/clay/icon-cart-3d.webp" alt="Giỏ hàng" className="w-6 h-6 object-contain" />
-            <h3 className="font-extrabold text-slate-900 text-base text-center">
+            <h3 className="font-extrabold text-slate-900 dark:text-white text-base text-center">
               {step === 'cart' && `Giỏ hoa của bạn (${cart.length})`}
               {step === 'checkout' && 'Thông tin nhận hoa & Cọc đơn'}
               {step === 'success' && 'Xác nhận đơn & Quét mã VietQR'}
@@ -949,7 +949,7 @@ export const CartDrawer: React.FC = () => {
           </div>
           <button
             onClick={handleClose}
-            className="absolute right-0 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="absolute right-0 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
             title="Đóng giỏ hoa"
           >
             <X className="w-4 h-4" />
@@ -962,13 +962,13 @@ export const CartDrawer: React.FC = () => {
           {step === 'cart' && (
             <div className="space-y-3">
               {/* Top Banner: Vị trí nhận hàng & Cước ship Google Maps */}
-              <div className="p-3 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-slate-50 border border-emerald-200/80 space-y-2">
-                <div className="flex items-center justify-between text-xs font-bold text-slate-800">
-                  <span className="flex items-center gap-1.5 text-emerald-900">
+              <div className="p-3 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-slate-50 dark:from-emerald-950/65 dark:via-[#0f241f]/90 dark:to-[#0c1c18]/90 border border-emerald-200/80 dark:border-emerald-400/20 space-y-2">
+                <div className="flex items-center justify-between text-xs font-bold text-slate-800 dark:text-slate-100">
+                  <span className="flex items-center gap-1.5 text-emerald-900 dark:text-emerald-300">
                     <img src="/icons/2d-clean/icon-pin-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                     <span>Giao đến tại Hà Nội:</span>
                   </span>
-                  <span className="text-[11px] font-black text-emerald-700 bg-emerald-100/90 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-black text-emerald-700 dark:text-emerald-200 bg-emerald-100/90 dark:bg-emerald-900/60 px-2 py-0.5 rounded-full">
                     {shippingKm} km • Cước ship: {formatPrice(shippingFee)}
                   </span>
                 </div>
@@ -978,7 +978,7 @@ export const CartDrawer: React.FC = () => {
                   <select
                     value={selectedDistrictId}
                     onChange={(e) => handleDistrictChange(e.target.value)}
-                    className="w-full py-1.5 px-2.5 rounded-xl border border-emerald-300 bg-white font-bold text-xs text-slate-800 focus:outline-none shadow-2xs"
+                    className="w-full py-1.5 px-2.5 rounded-xl border border-emerald-300 dark:border-emerald-400/25 bg-white dark:bg-[#081512]/90 font-bold text-xs text-slate-800 dark:text-slate-100 focus:outline-none shadow-2xs"
                   >
                     {HANOI_DISTRICTS.map((d) => (
                       <option key={d.id} value={d.id}>
@@ -993,7 +993,7 @@ export const CartDrawer: React.FC = () => {
                       setSelectedWardName(e.target.value);
                       setGpsCustomKm(null);
                     }}
-                    className="w-full py-1.5 px-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-700 focus:outline-none shadow-2xs truncate"
+                    className="w-full py-1.5 px-2.5 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#081512]/90 text-xs text-slate-700 dark:text-slate-100 focus:outline-none shadow-2xs truncate"
                   >
                     {currentDistrict.wards.map((w) => (
                       <option key={w.name} value={w.name}>

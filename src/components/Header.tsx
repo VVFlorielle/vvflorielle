@@ -593,16 +593,16 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               onClick={() => setIsMobileSearchOpen(false)}
             />
             <div className="absolute top-full left-2 right-2 mt-2 z-[70] md:fixed md:inset-0 md:mt-0 md:z-[9992] md:flex md:items-center md:justify-center md:p-6 pointer-events-none animate-in fade-in slide-in-from-top-2 md:slide-in-from-top-0 duration-200">
-              <div className="pointer-events-auto w-full md:max-w-[540px] md:p-5 md:rounded-[28px] md:bg-white/95 md:backdrop-blur-2xl md:border md:border-white/95 md:shadow-[0_24px_60px_rgba(0,0,0,0.22)]">
-                <div className="hidden md:flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+              <div className="pointer-events-auto w-full md:max-w-[540px] md:p-5 md:rounded-[28px] md:bg-white/95 dark:md:bg-[#0d1f1b]/95 md:backdrop-blur-2xl md:border md:border-white/95 dark:md:border-white/15 md:shadow-[0_24px_60px_rgba(0,0,0,0.22)]">
+                <div className="hidden md:flex items-center justify-between pb-3 mb-3 border-b border-slate-100 dark:border-white/10">
                   <div className="flex items-center gap-2">
                     <img src="/icons/2d-clean/icon-search-2d.webp" alt="Tìm kiếm" className="w-5 h-5 object-contain" />
-                    <span className="font-extrabold text-xs text-slate-900 uppercase tracking-wider">Tìm Kiếm Mẫu Hoa</span>
+                    <span className="font-extrabold text-xs text-slate-900 dark:text-white uppercase tracking-wider">Tìm Kiếm Mẫu Hoa</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setIsMobileSearchOpen(false)}
-                    className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-7 h-7 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                     title="Đóng"
                   >
                     <X className="w-4 h-4" />
@@ -612,7 +612,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   onSubmit={(e) => {
                     handleSearchSubmit(e);
                   }}
-                  className="flex items-center relative w-full p-1.5 rounded-2xl bg-white/95 md:bg-slate-50/80 backdrop-blur-2xl border border-white/95 md:border-emerald-200/80 shadow-[0_16px_36px_rgba(0,0,0,0.18),inset_0_1.5px_1px_rgba(255,255,255,1)] md:shadow-none"
+                  className="flex items-center relative w-full p-1.5 rounded-2xl bg-white/95 dark:bg-[#0d1f1b]/95 md:bg-slate-50/80 dark:md:bg-[#122924]/90 backdrop-blur-2xl border border-white/95 dark:border-white/15 md:border-emerald-200/80 dark:md:border-emerald-400/25 shadow-[0_16px_36px_rgba(0,0,0,0.18),inset_0_1.5px_1px_rgba(255,255,255,1)] md:shadow-none"
                 >
                   <div className="relative flex-1 flex items-center">
                     <input
@@ -621,7 +621,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       placeholder="Tìm hoa khai trương, sinh nhật, lan hồ điệp..."
                       value={localSearch}
                       onChange={(e) => setLocalSearch(e.target.value)}
-                      className="w-full pr-16 pl-3 text-xs md:text-sm py-2 md:py-2.5 rounded-xl bg-slate-50/90 md:bg-white border border-emerald-300/80 shadow-inner focus:outline-none focus:ring-2 focus:ring-emerald-500/30 text-slate-900 placeholder:text-slate-400"
+                      className="w-full pr-16 pl-3 text-xs md:text-sm py-2 md:py-2.5 rounded-xl bg-slate-50/90 dark:bg-[#081512]/90 md:bg-white dark:md:bg-[#081512]/90 border border-emerald-300/80 dark:border-emerald-400/25 shadow-inner focus:outline-none focus:ring-2 focus:ring-emerald-500/30 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
                     />
                     {localSearch && (
                       <button
@@ -655,13 +655,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
 
                 {/* Danh sách gợi ý mẫu hoa trực quan khi gõ từ khóa (Bấm vào mở xem chi tiết ngay) */}
                 {localSearch.trim() && (
-                  <div className="mt-2 md:mt-3 p-2 md:p-1 rounded-2xl bg-white/95 md:bg-transparent backdrop-blur-2xl md:backdrop-blur-none border border-white/95 md:border-none shadow-[0_16px_36px_rgba(0,0,0,0.18)] md:shadow-none max-h-72 md:max-h-80 overflow-y-auto space-y-1">
+                  <div className="mt-2 md:mt-3 p-2 md:p-1 rounded-2xl bg-white/95 dark:bg-[#0d1f1b]/95 md:bg-transparent dark:md:bg-transparent backdrop-blur-2xl md:backdrop-blur-none border border-white/95 dark:border-white/15 md:border-none shadow-[0_16px_36px_rgba(0,0,0,0.18)] md:shadow-none max-h-72 md:max-h-80 overflow-y-auto space-y-1">
                     <div className="px-2 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
                       <span>Mẫu hoa phù hợp</span>
-                      <span className="text-emerald-700 font-semibold">{storefrontSearchSuggestions.length} mẫu</span>
+                      <span className="text-emerald-700 dark:text-emerald-400 font-semibold">{storefrontSearchSuggestions.length} mẫu</span>
                     </div>
                     {storefrontSearchSuggestions.length === 0 ? (
-                      <div className="p-3 text-center text-xs text-slate-500">
+                      <div className="p-3 text-center text-xs text-slate-500 dark:text-slate-400">
                         Không tìm thấy mẫu hoa nào khớp với "{localSearch}". Bạn thử gõ "hồng", "lan", "sinh nhật"...
                       </div>
                     ) : (
@@ -672,7 +672,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                             setSelectedProduct(product);
                             setIsMobileSearchOpen(false);
                           }}
-                          className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-emerald-50/80 cursor-pointer active:scale-98 transition-all"
+                          className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-emerald-50/80 dark:hover:bg-white/10 cursor-pointer active:scale-98 transition-all"
                         >
                           <img
                             src={product.imageUrl}
@@ -680,12 +680,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                             className="w-10 h-10 rounded-lg object-cover shadow-xs shrink-0"
                           />
                           <div className="flex-1 min-w-0">
-                            <div className="text-xs font-bold text-slate-900 truncate">{product.name}</div>
-                            <div className="text-[11px] font-extrabold text-emerald-700">
+                            <div className="text-xs font-bold text-slate-900 dark:text-white truncate">{product.name}</div>
+                            <div className="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400">
                               {product.price.toLocaleString('vi-VN')}₫
                             </div>
                           </div>
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold shrink-0">
+                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 font-semibold shrink-0">
                             Xem ngay
                           </span>
                         </div>
@@ -732,8 +732,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               }}
               className={`px-2 lg:px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 currentView === 'store'
-                  ? 'text-emerald-900 bg-white/70 font-bold border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
-                  : 'text-slate-700 hover:text-emerald-700 hover:bg-white/40'
+                  ? 'text-emerald-900 dark:text-emerald-300 bg-white/70 dark:bg-white/15 font-bold border border-white/85 dark:border-emerald-400/30 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
+                  : 'text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-white/40 dark:hover:bg-white/10'
               }`}
               title={featureFlags.canUseCart ? 'Về trang chủ tiệm hoa' : 'Về trang chủ V&V Florielle'}
             >
@@ -759,8 +759,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               <div
                 className={`inline-flex items-center rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                   currentView === 'catalog' || isCategoryMenuOpen
-                    ? 'active-nav-pill bg-white/70 font-bold border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
-                    : 'text-slate-700 hover:bg-white/40'
+                    ? 'active-nav-pill bg-white/70 dark:bg-white/15 font-bold border border-white/85 dark:border-emerald-400/30 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
+                    : 'text-slate-700 dark:text-slate-200 hover:bg-white/40 dark:hover:bg-white/10'
                 }`}
                 style={currentView === 'catalog' || isCategoryMenuOpen ? { color: 'var(--primary-color, #059669)' } : undefined}
               >
@@ -802,7 +802,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                     }, 200);
                   }}
                 >
-                  <div className="w-72 p-2.5 rounded-2xl bg-white/95 backdrop-blur-2xl border border-white/90 shadow-2xl">
+                  <div className="w-72 p-2.5 rounded-2xl bg-white/95 dark:bg-[#0d1f1b]/95 backdrop-blur-2xl border border-white/90 dark:border-white/15 shadow-2xl">
                     <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2 py-1 flex items-center justify-between">
                       <span>Các Dòng Hoa Tươi</span>
                       <span className="header-dropdown-badge text-[10px] font-semibold" style={{ color: 'var(--primary-color, #059669)' }}>
@@ -866,8 +866,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 }}
                 className={`px-1.5 lg:px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 lg:gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                   isServiceMenuOpen
-                    ? 'active-nav-pill bg-white/70 font-bold border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
-                    : 'text-slate-700 hover:bg-white/40'
+                    ? 'active-nav-pill bg-white/70 dark:bg-white/15 font-bold border border-white/85 dark:border-emerald-400/30 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
+                    : 'text-slate-700 dark:text-slate-200 hover:bg-white/40 dark:hover:bg-white/10'
                 }`}
                 style={isServiceMenuOpen ? { color: 'var(--primary-color, #059669)' } : undefined}
               >
@@ -888,7 +888,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                     }, 200);
                   }}
                 >
-                  <div className="w-72 p-2.5 rounded-2xl bg-white/95 backdrop-blur-2xl border border-white/90 shadow-2xl space-y-1">
+                  <div className="w-72 p-2.5 rounded-2xl bg-white/95 dark:bg-[#0d1f1b]/95 backdrop-blur-2xl border border-white/90 dark:border-white/15 shadow-2xl space-y-1">
                     <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2 py-1">
                       Dịch Vụ Hoa Chuyên Nghiệp
                     </div>
@@ -976,8 +976,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               }}
               className={`px-1.5 lg:px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 currentView === 'about'
-                  ? 'text-emerald-900 bg-white/70 font-bold border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
-                  : 'text-slate-700 hover:text-emerald-700 hover:bg-white/40'
+                  ? 'text-emerald-900 dark:text-emerald-300 bg-white/70 dark:bg-white/15 font-bold border border-white/85 dark:border-emerald-400/30 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
+                  : 'text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-white/40 dark:hover:bg-white/10'
               }`}
               title={featureFlags.canUseCart ? 'Về thương hiệu tiệm hoa V&V Florielle' : 'Về V&V Florielle'}
             >
@@ -1059,7 +1059,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   onClick={() => setIsNotificationHubOpen(!isNotificationHubOpen)}
                   className={`relative w-8 h-8 rounded-xl flex items-center justify-center text-xs font-semibold cursor-pointer ${
                     isNotificationHubOpen
-                      ? 'bg-white/70 border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
+                      ? 'bg-white/70 dark:bg-white/15 border border-white/85 dark:border-emerald-400/30 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
                       : 'glass-btn-base'
                   }`}
                   title="Trung tâm thông báo"
@@ -1079,14 +1079,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       className="fixed inset-0 z-[65] bg-transparent"
                       onClick={() => setIsNotificationHubOpen(false)}
                     />
-                    <div className="absolute top-full right-0 mt-2.5 w-80 p-3.5 rounded-2xl bg-white/95 backdrop-blur-2xl border border-white/90 shadow-[0_20px_50px_rgba(0,0,0,0.18),inset_0_1.5px_1px_rgba(255,255,255,1)] z-[70] animate-in fade-in slide-in-from-top-2 duration-200">
-                      <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+                    <div className="absolute top-full right-0 mt-2.5 w-80 p-3.5 rounded-2xl bg-white/95 dark:bg-[#0d1f1b]/95 backdrop-blur-2xl border border-white/90 dark:border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.18),inset_0_1.5px_1px_rgba(255,255,255,1)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.12)] z-[70] animate-in fade-in slide-in-from-top-2 duration-200">
+                      <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 dark:border-white/10">
                         <div className="flex items-center gap-1.5">
-                          <span className="w-5 h-5 rounded-md bg-amber-100/80 border border-white flex items-center justify-center shrink-0">
+                          <span className="w-5 h-5 rounded-md bg-amber-100/80 dark:bg-amber-950/70 border border-white dark:border-amber-400/25 flex items-center justify-center shrink-0">
                       <img src="/icons/clay/icon-bell-3d.webp" alt="Thông báo" className="w-4 h-4 object-contain" />
                     </span>
-                          <span className="font-bold text-xs text-slate-900">Trung Tâm Thông Báo</span>
-                          <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.2 rounded-full">
+                          <span className="font-bold text-xs text-slate-900 dark:text-white">Trung Tâm Thông Báo</span>
+                          <span className="text-[10px] bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 font-bold px-1.5 py-0.2 rounded-full">
                             {notifications.length + (isAdmin ? pendingDepositOrders : 0)}
                           </span>
                         </div>

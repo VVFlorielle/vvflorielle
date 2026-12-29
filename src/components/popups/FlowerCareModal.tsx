@@ -10,24 +10,24 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
   return (
     <div className="space-y-4">
       <div className="text-center space-y-1.5 px-8">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-50/90 via-white to-amber-50/80 mx-auto flex items-center justify-center mb-1.5 border border-white shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(5,150,105,0.12)] shrink-0">
+        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-50/90 via-white to-amber-50/80 dark:from-emerald-950/80 dark:via-[#142d26] dark:to-amber-950/70 mx-auto flex items-center justify-center mb-1.5 border border-white dark:border-emerald-400/25 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(5,150,105,0.12)] shrink-0">
           <img src="/icons/clay/icon-book-open-3d.webp" alt="Cẩm nang chăm hoa" className="w-8 h-8 object-contain" />
         </div>
-        <h3 className="font-extrabold text-lg sm:text-xl text-slate-900">
+        <h3 className="font-extrabold text-lg sm:text-xl text-slate-900 dark:text-white">
           Thư Viện Cẩm Nang Chăm Sóc &amp; Ý Nghĩa Hoa
         </h3>
-        <p className="text-xs text-slate-500 max-w-md mx-auto">
+        <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
           Kinh nghiệm chăm sóc và giữ hoa tươi lâu từ V&amp;V Florielle Hà Nội
         </p>
       </div>
 
       {/* Tabs Switcher */}
-      <div className="flex p-1 bg-slate-100/90 rounded-2xl border border-white max-w-md mx-auto">
+      <div className="flex p-1 bg-slate-100/90 dark:bg-[#091714]/90 rounded-2xl border border-white dark:border-white/15 max-w-md mx-auto">
         <button
           type="button"
           onClick={() => setCareTab('tips')}
           className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            careTab === 'tips' ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+            careTab === 'tips' ? 'bg-white dark:bg-emerald-700/90 text-emerald-800 dark:text-white shadow-sm' : 'text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white'
           }`}
         >
           Giữ Hoa Tươi 7 Ngày
@@ -36,7 +36,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
           type="button"
           onClick={() => setCareTab('meaning')}
           className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            careTab === 'meaning' ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+            careTab === 'meaning' ? 'bg-white dark:bg-emerald-700/90 text-emerald-800 dark:text-white shadow-sm' : 'text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white'
           }`}
         >
           Ý Nghĩa Loài Hoa
@@ -45,7 +45,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
           type="button"
           onClick={() => setCareTab('occasions')}
           className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            careTab === 'occasions' ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+            careTab === 'occasions' ? 'bg-white dark:bg-emerald-700/90 text-emerald-800 dark:text-white shadow-sm' : 'text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white'
           }`}
         >
           Chọn Theo Dịp
