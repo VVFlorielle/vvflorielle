@@ -1063,6 +1063,9 @@ html.dark .glass-nav-luminous,
 html.dark .glass-footer-luminous {
   color: #f1f5f9;
 }
+html.dark .glass-panel {
+  box-shadow: var(--glass-shadow-lg) !important;
+}
 
 /* ==========================================================================
    Universal Dark Surface & Typography Overrides (Overrides Play CDN utilities)

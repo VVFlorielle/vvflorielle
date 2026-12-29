@@ -128,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
           </div>
 
         {/* 2. MAIN UNIFIED FOOTER PANEL */}
-        <div className="rounded-[22px] sm:rounded-[36px] glass-panel bg-gradient-to-br from-emerald-50/75 via-white/85 to-teal-50/65 p-2.5 sm:p-6 md:p-8 space-y-3 sm:space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.06),inset_0_1.5px_1px_rgba(255,255,255,1)] border border-emerald-100/90 dark:border-white/15">
+        <div className="rounded-[22px] sm:rounded-[36px] glass-panel bg-gradient-to-br from-emerald-50/75 via-white/85 to-teal-50/65 p-2.5 sm:p-6 md:p-8 space-y-3 sm:space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.06),inset_0_1.5px_1px_rgba(255,255,255,1)] dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.14)] border border-emerald-100/90 dark:border-white/15">
           {(() => {
             const logoContent = (
               <>
