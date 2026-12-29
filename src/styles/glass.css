@@ -1069,22 +1069,29 @@ html.dark .glass-footer-luminous {
    Skips elements with explicit dark:* utilities or inside .keep-light-surface.
    ========================================================================== */
 html.dark :is([class*="bg-white"]):not([class*="dark:bg-"]):not(.keep-light-surface):not(.btn-primary):not(.btn-buy-now):not(.active-category-pill):not(.btn-view-all-flowers) {
-  background-color: rgba(13, 29, 26, 0.80);
+  background-color: rgba(16, 35, 31, 0.88);
+}
+html.dark :is([class*="bg-white/95"], [class*="bg-white/90"]).fixed:not([class*="dark:bg-"]),
+html.dark .pointer-events-auto:is([class*="bg-white/95"], [class*="bg-white/90"]):not([class*="dark:bg-"]) {
+  background-color: rgba(11, 25, 22, 0.96);
 }
 html.dark :is([class*="bg-slate-50"], [class*="bg-slate-100"], [class*="bg-gray-50"], [class*="bg-gray-100"]):not([class*="dark:bg-"]):not(.keep-light-surface) {
-  background-color: rgba(18, 38, 34, 0.78);
+  background-color: rgba(18, 38, 34, 0.82);
 }
 html.dark :is([class*="from-white"], [class*="from-emerald-50"], [class*="from-amber-50"], [class*="from-rose-50"], [class*="from-purple-50"], [class*="from-sky-50"], [class*="from-teal-50"], [class*="from-orange-50"]):not([class*="dark:from-"]) {
-  --tw-gradient-from: rgba(12, 28, 25, 0.92) var(--tw-gradient-from-position);
+  --tw-gradient-from: rgba(9, 22, 19, 0.86) var(--tw-gradient-from-position);
 }
 html.dark :is([class*="via-white"], [class*="via-emerald-50"], [class*="via-sky-50"], [class*="via-slate-50"], [class*="via-rose-50"], [class*="via-amber-50"]):not([class*="dark:via-"]) {
-  --tw-gradient-via: rgba(14, 34, 30, 0.82) var(--tw-gradient-via-position);
+  --tw-gradient-via: rgba(11, 27, 23, 0.78) var(--tw-gradient-via-position);
 }
 html.dark :is([class*="to-white"], [class*="to-rose-50"], [class*="to-teal-50"], [class*="to-lime-50"], [class*="to-amber-50"], [class*="to-orange-50"], [class*="to-emerald-50"], [class*="to-pink-50"]):not([class*="dark:to-"]) {
-  --tw-gradient-to: rgba(10, 24, 22, 0.86) var(--tw-gradient-to-position);
+  --tw-gradient-to: rgba(8, 20, 18, 0.84) var(--tw-gradient-to-position);
 }
 html.dark :is([class*="bg-rose-50"], [class*="bg-amber-50"], [class*="bg-sky-50"], [class*="bg-orange-50"], [class*="bg-purple-50"], [class*="bg-indigo-50"], [class*="bg-teal-50"], [class*="bg-lime-50"], [class*="bg-pink-50"], [class*="bg-emerald-50"]):not([class*="dark:bg-"]):not(.keep-light-surface):not(.btn-primary) {
-  background-color: rgba(20, 38, 36, 0.74);
+  background-color: rgba(20, 38, 36, 0.78);
+}
+html.dark :is([class*="hover:bg-white"], [class*="hover:bg-slate-50"], [class*="hover:bg-emerald-50"]):hover:not([class*="dark:hover:bg-"]):not(.keep-light-surface):not(.btn-primary) {
+  background-color: rgba(22, 48, 42, 0.94);
 }
 html.dark :is(.text-slate-900, .text-slate-800, .text-gray-900, .text-gray-800):not([class*="dark:text-"]):not(.keep-light-surface *) {
   color: #f1f5f9;
@@ -1098,7 +1105,7 @@ html.dark :is(.text-slate-600, .text-gray-600):not([class*="dark:text-"]):not(.k
 html.dark :is(.text-slate-500, .text-gray-500):not([class*="dark:text-"]):not(.keep-light-surface *) {
   color: #94a3b8;
 }
-html.dark :is(.border-white, .border-white\/95, .border-white\/90, .border-white\/85, .border-white\/80, .border-slate-100, .border-slate-100\/80, .border-slate-200, .border-slate-200\/90, .border-slate-200\/80, .border-slate-200\/70, .border-slate-200\/60, .border-slate-300, .border-slate-300\/80, .border-emerald-100, .border-emerald-100\/80, .border-emerald-200, .border-emerald-200\/80, .border-amber-100, .border-amber-100\/80, .border-amber-200, .border-amber-200\/80, .border-amber-200\/90, .border-amber-300\/80, .border-purple-200, .border-rose-200):not([class*="dark:border-"]) {
+html.dark :is(.border-white, [class*="border-white/"], [class*="border-slate-100"], [class*="border-slate-200"], [class*="border-slate-300"], [class*="border-emerald-100"], [class*="border-emerald-200"], [class*="border-teal-100"], [class*="border-teal-200"], [class*="border-sky-100"], [class*="border-sky-200"], [class*="border-amber-100"], [class*="border-amber-200"], [class*="border-amber-300"], [class*="border-orange-100"], [class*="border-orange-200"], [class*="border-purple-200"], [class*="border-rose-100"], [class*="border-rose-200"]):not([class*="dark:border-"]) {
   border-color: rgba(255, 255, 255, 0.14);
 }
 html.dark :is(.text-emerald-950, .text-emerald-900, .text-emerald-800, .text-emerald-700):not([class*="dark:text-"]):not(.keep-light-surface *) {
