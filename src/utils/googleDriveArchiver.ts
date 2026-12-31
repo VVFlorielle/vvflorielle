@@ -9,7 +9,7 @@ export const GOOGLE_APPS_SCRIPT_TEMPLATE = `/**
  * 3. Bấm "Triển khai" (Deploy) -> "Tùy chọn triển khai mới" (New deployment).
  * 4. Chọn loại: "Ứng dụng web" (Web app) | Thực thi: "Tôi" | Quyền truy cập: "Bất kỳ ai" (Anyone).
  * 5. Vào mục "Trình kích hoạt" (Triggers) -> Thêm trình kích hoạt cho hàm pingRenderHousekeeping
- *    (Theo thời gian -> Đồng hồ bấm giờ theo phút -> Mỗi 15 phút).
+ *    (Theo thời gian -> Đồng hồ bấm giờ theo ngày -> Chọn 02:00 - 03:00 sáng; KHÔNG đặt 15 phút để Render Free được ngủ).
  */
 
 var RENDER_HOUSEKEEPING_URL = "https://tiemnhovv-hoa-api.onrender.com/api/cron/housekeeping";

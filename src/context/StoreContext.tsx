@@ -2002,15 +2002,32 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
     };
 
+    const syncVisibleOrders = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      syncRemoteOrders();
+    };
+
+    const handleVisibilityChange = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
+        syncRemoteOrders();
+      }
+    };
+
     // Quét lần đầu sau 1.2 giây khi đã xác thực quản trị
     const initialTimer = setTimeout(syncRemoteOrders, 1200);
-    // Quét định kỳ mỗi 10 giây
-    const pollInterval = setInterval(syncRemoteOrders, 10000);
+    // Quét định kỳ mỗi 10 giây chỉ khi tab đang hiển thị (tránh giữ Render thức 24/24)
+    const pollInterval = setInterval(syncVisibleOrders, 10000);
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', handleVisibilityChange);
+    }
 
     return () => {
       isMounted = false;
       clearTimeout(initialTimer);
       clearInterval(pollInterval);
+      if (typeof document !== 'undefined') {
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+      }
     };
   }, [isAdmin]);
 
