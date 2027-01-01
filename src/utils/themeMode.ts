@@ -5,7 +5,7 @@ export type ThemeMode = 'light' | 'dark' | 'auto';
 const STORAGE_KEY = 'vvf_theme_mode_v1';
 const THEME_EVENT = 'vv-theme-mode-change';
 const LIGHT_META_COLOR = '#065f46';
-const DARK_META_COLOR = '#061311';
+const DARK_META_COLOR = '#090c10';
 
 export function getStoredThemeMode(): ThemeMode {
   if (typeof window === 'undefined') return 'light';
@@ -29,10 +29,13 @@ export function resolveIsDark(mode: ThemeMode): boolean {
   return false;
 }
 
-export function applyThemeModeToDom(mode: ThemeMode): boolean {
+export function applyThemeModeToDom(mode: ThemeMode, suppressTransition = false): boolean {
   const isDark = resolveIsDark(mode);
   if (typeof document !== 'undefined') {
     const root = document.documentElement;
+    if (suppressTransition) {
+      root.classList.add('theme-switching');
+    }
     root.classList.toggle('dark', isDark);
     root.setAttribute('data-theme-mode', mode);
     root.setAttribute('data-resolved-theme', isDark ? 'dark' : 'light');
@@ -41,6 +44,13 @@ export function applyThemeModeToDom(mode: ThemeMode): boolean {
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
       metaTheme.setAttribute('content', isDark ? DARK_META_COLOR : LIGHT_META_COLOR);
+    }
+    if (suppressTransition && typeof window !== 'undefined') {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          root.classList.remove('theme-switching');
+        });
+      });
     }
   }
   return isDark;
@@ -54,7 +64,7 @@ export function setGlobalThemeMode(mode: ThemeMode): void {
       // Ignore storage failures
     }
   }
-  applyThemeModeToDom(mode);
+  applyThemeModeToDom(mode, true);
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent<ThemeMode>(THEME_EVENT, { detail: mode }));
   }

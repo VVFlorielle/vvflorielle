@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import { PopupType } from './InfoPopups';
 import { CategoryId } from '../types';
+import { useThemeMode } from '../utils/themeMode';
 
 const formatCustomerShortName = (name: string): string => {
   if (!name) return '';
@@ -44,6 +45,7 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsScrolled }) => {
+  const { themeMode, cycleThemeMode } = useThemeMode();
   const {
     currentView,
     setCurrentView,
@@ -1047,12 +1049,39 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
           </div>
 
 
-          {/* === ISLAND 3: RIGHT USER ACTIONS (LOGIN / PROFILE & NOTIFICATIONS) === */}
+          {/* === ISLAND 3: RIGHT USER ACTIONS (THEME, NOTIFICATIONS & LOGIN/PROFILE) === */}
           <div className={`rounded-2xl md:rounded-[24px] px-2 sm:px-2.5 py-1.5 min-h-[46px] md:min-h-[48px] flex items-center gap-1.5 sm:gap-2 shrink-0 transition-all duration-300 relative ${
             isScrolledActive
               ? 'bg-white/12 backdrop-blur-md border border-white/40 shadow-none'
               : 'glass-nav-luminous shadow-sm'
           }`}>
+              {/* Quick Theme Mode Pill (Light / Dark / Auto) */}
+              <button
+                type="button"
+                onClick={() => cycleThemeMode()}
+                className="relative w-8 h-8 rounded-xl glass-btn-base flex items-center justify-center cursor-pointer shrink-0"
+                title={
+                  themeMode === 'dark'
+                    ? 'Giao diện: Tối (Bấm để chuyển Tự động)'
+                    : themeMode === 'auto'
+                    ? 'Giao diện: Tự động (Bấm để chuyển Sáng)'
+                    : 'Giao diện: Sáng (Bấm để chuyển Tối)'
+                }
+                aria-label="Chuyển chế độ Sáng / Tối"
+              >
+                <img
+                  src={
+                    themeMode === 'dark'
+                      ? '/icons/clay/icon-weather-moon-3d.webp'
+                      : themeMode === 'auto'
+                      ? '/icons/2d-clean/icon-theme-auto-2d.webp'
+                      : '/icons/clay/icon-weather-sun-3d.webp'
+                  }
+                  alt={themeMode === 'dark' ? 'Giao diện tối' : themeMode === 'auto' ? 'Tự động' : 'Giao diện sáng'}
+                  className="w-4.5 h-4.5 object-contain shrink-0"
+                />
+              </button>
+
               {/* Bell Hub (In-App Notification Center) */}
               <div className="relative">
                 <button

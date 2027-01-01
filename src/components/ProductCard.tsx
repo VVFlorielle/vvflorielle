@@ -54,11 +54,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   return (
     <div
       onClick={() => setSelectedProduct(product)}
-      className="glass-card rounded-[20px] sm:rounded-[24px] border border-emerald-100/85 dark:border-emerald-400/20 bg-white/95 dark:bg-[#132b25]/90 backdrop-blur-xl flex flex-col justify-between overflow-hidden cursor-pointer group hover:shadow-xl transition-all"
+      className="glass-card rounded-[20px] sm:rounded-[24px] border border-emerald-100/85 dark:border-white/15 bg-white/95 dark:bg-[#262e38]/80 backdrop-blur-xl dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_28px_rgba(0,0,0,0.42)] flex flex-col justify-between overflow-hidden cursor-pointer group hover:shadow-xl transition-all"
     >
       {/* Top Media Container - REAL PHOTOGRAPHY IMAGE */}
       <div className="relative p-2 sm:p-2.5">
-        <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#0a1915] shadow-inner group">
+        <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#161b22] shadow-inner group">
           {!imageError && product.imageUrl ? (
             <>
               {!imageLoaded && (

@@ -18,9 +18,9 @@ export const ProductsDisplayGrid: React.FC<ProductsDisplayGridProps> = ({
 }) => {
   return (
     <section className="container px-2.5 sm:px-4 md:px-6">
-      <div className="glass-panel p-3 sm:p-5 md:p-6 bg-gradient-to-br from-emerald-50/65 via-white/85 to-teal-50/55 rounded-[28px] sm:rounded-[34px] border border-emerald-100/85">
+      <div className="glass-panel p-3 sm:p-5 md:p-6 bg-gradient-to-br from-emerald-50/65 via-white/85 to-teal-50/55 dark:from-[#161b22]/65 dark:via-[#1a2029]/60 dark:to-[#13181f]/70 rounded-[28px] sm:rounded-[34px] border border-emerald-100/85 dark:border-white/15 dark:shadow-[0_22px_55px_-15px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.20)]">
       {totalSortedCount === 0 ? (
-        <div className="p-8 sm:p-12 text-center text-slate-500 space-y-3 rounded-2xl bg-white/90 border border-emerald-100/80">
+        <div className="p-8 sm:p-12 text-center text-slate-500 dark:text-slate-300 space-y-3 rounded-2xl bg-white/90 dark:bg-[#262e38]/80 border border-emerald-100/80 dark:border-white/15">
           <p className="text-xs sm:text-sm">Không tìm thấy mẫu hoa phù hợp với tiêu chí lọc của bạn.</p>
           <button
             onClick={onResetFilters}

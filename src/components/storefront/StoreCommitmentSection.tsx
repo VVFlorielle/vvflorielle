@@ -7,7 +7,7 @@ export const StoreCommitmentSection: React.FC = () => {
 
   return (
     <section className="container">
-      <div className="glass-panel p-8 bg-gradient-to-r from-emerald-50/70 via-white/80 to-emerald-50/70 dark:from-[#0b1d19]/90 dark:via-[#0d221d]/85 dark:to-[#081613]/90 rounded-[32px] border border-white/80 dark:border-emerald-400/20">
+      <div className="glass-panel p-8 bg-gradient-to-r from-emerald-50/70 via-white/80 to-emerald-50/70 dark:from-[#161b22]/65 dark:via-[#1a2029]/60 dark:to-[#13181f]/70 rounded-[32px] border border-white/80 dark:border-white/15 dark:shadow-[0_22px_55px_-15px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.20)]">
         <div className="text-center max-w-xl mx-auto mb-8">
           <h3 className="text-lg font-bold text-slate-900 dark:text-white">
             {isCatalogue ? 'Giá Trị Nghệ Thuật Tại V&V Florielle' : 'Quy Trình Phục Vụ Tại V&V Florielle'}
@@ -18,7 +18,7 @@ export const StoreCommitmentSection: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 text-xs">
-          <div className="p-3 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#132b25]/90 border border-slate-200/60 dark:border-white/15 shadow-2xs space-y-1.5 flex flex-col justify-between">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#262e38]/80 border border-slate-200/60 dark:border-white/15 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] shadow-2xs space-y-1.5 flex flex-col justify-between">
             <div className="space-y-1.5">
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-100 dark:bg-emerald-900/70 text-emerald-800 dark:text-emerald-200 font-bold flex items-center justify-center text-xs sm:text-sm shadow-xs">
                 1
@@ -30,7 +30,7 @@ export const StoreCommitmentSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#132b25]/90 border border-slate-200/60 dark:border-white/15 shadow-2xs space-y-1.5 flex flex-col justify-between">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#262e38]/80 border border-slate-200/60 dark:border-white/15 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] shadow-2xs space-y-1.5 flex flex-col justify-between">
             <div className="space-y-1.5">
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-100 dark:bg-emerald-900/70 text-emerald-800 dark:text-emerald-200 font-bold flex items-center justify-center text-xs sm:text-sm shadow-xs">
                 2
@@ -42,7 +42,7 @@ export const StoreCommitmentSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#132b25]/90 border border-slate-200/60 dark:border-white/15 shadow-2xs space-y-1.5 flex flex-col justify-between">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#262e38]/80 border border-slate-200/60 dark:border-white/15 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] shadow-2xs space-y-1.5 flex flex-col justify-between">
             <div className="space-y-1.5">
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-100 dark:bg-emerald-900/70 text-emerald-800 dark:text-emerald-200 font-bold flex items-center justify-center text-xs sm:text-sm shadow-xs">
                 3
@@ -56,7 +56,7 @@ export const StoreCommitmentSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#132b25]/90 border border-slate-200/60 dark:border-white/15 shadow-2xs space-y-1.5 flex flex-col justify-between">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#262e38]/80 border border-slate-200/60 dark:border-white/15 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] shadow-2xs space-y-1.5 flex flex-col justify-between">
             <div className="space-y-1.5">
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-100 dark:bg-emerald-900/70 text-emerald-800 dark:text-emerald-200 font-bold flex items-center justify-center text-xs sm:text-sm shadow-xs">
                 4

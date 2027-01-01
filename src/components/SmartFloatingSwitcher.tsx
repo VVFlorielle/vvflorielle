@@ -190,7 +190,7 @@ export const SmartFloatingSwitcher: React.FC = () => {
           className="group relative flex items-center cursor-pointer shrink-0"
         >
           <div
-            className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/90 dark:bg-[#0d1f1b]/90 backdrop-blur-xl border-2 p-1.5 transition-all duration-200 group-hover:scale-105 active:scale-95 overflow-hidden flex items-center justify-center relative ${
+            className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/90 dark:bg-[#1e252e]/90 backdrop-blur-xl border-2 p-1.5 transition-all duration-200 group-hover:scale-105 active:scale-95 overflow-hidden flex items-center justify-center relative ${
               isExpanded
                 ? 'border-emerald-400 ring-2 ring-emerald-400/50 shadow-[0_8px_24px_rgba(5,150,105,0.3)]'
                 : 'border-white dark:border-emerald-400/40 shadow-[0_6px_20px_rgba(15,23,42,0.16),inset_0_1.5px_1px_rgba(255,255,255,0.9)] group-hover:ring-2 group-hover:ring-emerald-400/70'

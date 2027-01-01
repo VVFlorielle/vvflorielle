@@ -162,47 +162,80 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
   const { settings, updateSettings } = useStore();
 
   const [draft, setDraft] = useState<BrandingData>(() => {
-    const saved = localStorage.getItem('vvf_branding_config');
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        return {
-          brandName: parsed.brandName || settings?.name || 'V&V Florielle',
-          tagline: parsed.tagline || settings?.tagline || settings?.slogan || 'Flowers that speak from the heart',
-          logoHorizontalUrl: parsed.logoHorizontalUrl || parsed.logoUrl || settings?.logoHorizontalUrl || '/logo-vvflorielle-horizontal.webp',
-          logoVerticalUrl: parsed.logoVerticalUrl || settings?.logoVerticalUrl || '/logo.png',
-          faviconUrl: parsed.faviconUrl || parsed.miniLogoUrl || settings?.faviconUrl || '/logo-vvflorielle-square.webp',
-          floralCornerTopImage: parsed.floralCornerTopImage || settings?.floralCornerTopImage || '/images/floral/floral-corner-rose-peony.webp',
-          floralCornerTopLeftImage: parsed.floralCornerTopLeftImage || settings?.floralCornerTopLeftImage || parsed.floralCornerTopImage || settings?.floralCornerTopImage || '/images/floral/floral-corner-rose-peony.webp',
-          floralCornerTopRightImage: parsed.floralCornerTopRightImage || settings?.floralCornerTopRightImage || parsed.floralCornerTopImage || settings?.floralCornerTopImage || '/images/floral/floral-corner-rose-peony.webp',
-          floralCornerTopRightFlip: parsed.floralCornerTopRightFlip !== undefined ? parsed.floralCornerTopRightFlip : settings?.floralCornerTopRightFlip !== undefined ? settings.floralCornerTopRightFlip : true,
-          primaryColor: parsed.primaryColor || settings?.primaryColor || '#059669',
-          secondaryColor: parsed.secondaryColor || settings?.secondaryColor || '#047857',
-          bgColor: parsed.bgColor || '#f0fdf4',
-          navGlassColor: parsed.navGlassColor || 'rgba(255, 255, 255, 0.94)',
-          fontFamily: parsed.fontFamily || settings?.fontFamily || 'Playfair Display',
-          customFontUrl: parsed.customFontUrl,
-          customFontName: parsed.customFontName
-        };
-      } catch {}
-    }
+    let parsed: any = {};
+    try {
+      const saved = localStorage.getItem('vvf_branding_config');
+      if (saved) parsed = JSON.parse(saved) || {};
+    } catch {}
+    const cornerDefault =
+      settings?.floralCornerTopImage ||
+      parsed.floralCornerTopImage ||
+      '/images/floral/floral-corner-rose-peony.webp';
     return {
-      brandName: settings?.name || 'V&V Florielle',
-      tagline: settings?.tagline || settings?.slogan || 'Flowers that speak from the heart',
-      logoHorizontalUrl: settings?.logoHorizontalUrl || '/logo-vvflorielle-horizontal.webp',
-      logoVerticalUrl: settings?.logoVerticalUrl || '/logo.png',
-      faviconUrl: settings?.faviconUrl || '/logo-vvflorielle-square.webp',
-      floralCornerTopImage: settings?.floralCornerTopImage || '/images/floral/floral-corner-rose-peony.webp',
-      floralCornerTopLeftImage: settings?.floralCornerTopLeftImage || settings?.floralCornerTopImage || '/images/floral/floral-corner-rose-peony.webp',
-      floralCornerTopRightImage: settings?.floralCornerTopRightImage || settings?.floralCornerTopImage || '/images/floral/floral-corner-rose-peony.webp',
-      floralCornerTopRightFlip: settings?.floralCornerTopRightFlip !== undefined ? settings.floralCornerTopRightFlip : true,
-      primaryColor: settings?.primaryColor || '#059669',
-      secondaryColor: settings?.secondaryColor || '#047857',
-      bgColor: '#f0fdf4',
-      navGlassColor: 'rgba(255, 255, 255, 0.94)',
-      fontFamily: settings?.fontFamily || 'Playfair Display'
+      brandName: settings?.name || parsed.brandName || 'V&V Florielle',
+      tagline: settings?.tagline || settings?.slogan || parsed.tagline || 'Flowers that speak from the heart',
+      logoHorizontalUrl: settings?.logoHorizontalUrl || parsed.logoHorizontalUrl || parsed.logoUrl || '/logo-vvflorielle-horizontal.webp',
+      logoVerticalUrl: settings?.logoVerticalUrl || parsed.logoVerticalUrl || '/logo.png',
+      faviconUrl: settings?.faviconUrl || parsed.faviconUrl || parsed.miniLogoUrl || '/logo-vvflorielle-square.webp',
+      floralCornerTopImage: cornerDefault,
+      floralCornerTopLeftImage: settings?.floralCornerTopLeftImage || settings?.floralCornerTopImage || parsed.floralCornerTopLeftImage || cornerDefault,
+      floralCornerTopRightImage: settings?.floralCornerTopRightImage || settings?.floralCornerTopImage || parsed.floralCornerTopRightImage || cornerDefault,
+      floralCornerTopRightFlip:
+        settings?.floralCornerTopRightFlip !== undefined
+          ? settings.floralCornerTopRightFlip
+          : parsed.floralCornerTopRightFlip !== undefined
+          ? parsed.floralCornerTopRightFlip
+          : true,
+      primaryColor: settings?.primaryColor || parsed.primaryColor || '#059669',
+      secondaryColor: settings?.secondaryColor || parsed.secondaryColor || '#047857',
+      bgColor: parsed.bgColor || '#f0fdf4',
+      navGlassColor: parsed.navGlassColor || 'rgba(255, 255, 255, 0.94)',
+      fontFamily: settings?.fontFamily || parsed.fontFamily || 'Playfair Display',
+      customFontUrl: parsed.customFontUrl,
+      customFontName: parsed.customFontName
     };
   });
+
+  // Đồng bộ form Admin ngay khi cấu hình cửa hàng mới tải về từ Neon
+  const syncedSignature = [
+    settings?.name,
+    settings?.tagline,
+    settings?.logoHorizontalUrl,
+    settings?.logoVerticalUrl,
+    settings?.faviconUrl,
+    settings?.floralCornerTopImage,
+    settings?.floralCornerTopLeftImage,
+    settings?.floralCornerTopRightImage,
+    settings?.floralCornerTopRightFlip,
+    settings?.primaryColor,
+    settings?.secondaryColor,
+    settings?.fontFamily
+  ].join('|');
+
+  React.useEffect(() => {
+    setDraft((prev) => {
+      const next: BrandingData = {
+        ...prev,
+        brandName: settings?.name || prev.brandName,
+        tagline: settings?.tagline || settings?.slogan || prev.tagline,
+        logoHorizontalUrl: settings?.logoHorizontalUrl || prev.logoHorizontalUrl,
+        logoVerticalUrl: settings?.logoVerticalUrl || prev.logoVerticalUrl,
+        faviconUrl: settings?.faviconUrl || prev.faviconUrl,
+        floralCornerTopImage: settings?.floralCornerTopImage ?? prev.floralCornerTopImage,
+        floralCornerTopLeftImage: settings?.floralCornerTopLeftImage ?? settings?.floralCornerTopImage ?? prev.floralCornerTopLeftImage,
+        floralCornerTopRightImage: settings?.floralCornerTopRightImage ?? settings?.floralCornerTopImage ?? prev.floralCornerTopRightImage,
+        floralCornerTopRightFlip:
+          settings?.floralCornerTopRightFlip !== undefined ? settings.floralCornerTopRightFlip : prev.floralCornerTopRightFlip,
+        primaryColor: settings?.primaryColor || prev.primaryColor,
+        secondaryColor: settings?.secondaryColor || prev.secondaryColor,
+        fontFamily: settings?.fontFamily || prev.fontFamily
+      };
+      try {
+        localStorage.setItem('vvf_branding_config', JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  }, [syncedSignature]);
 
   const [saving, setSaving] = useState(false);
   const [activeFloralTab, setActiveFloralTab] = useState<'both' | 'left' | 'right'>('both');

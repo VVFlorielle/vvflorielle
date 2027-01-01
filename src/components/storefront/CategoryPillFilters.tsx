@@ -74,7 +74,7 @@ export const CategoryPillFilters: React.FC<CategoryPillFiltersProps> = ({
               className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
                 selectedCategory === cat.id
                   ? 'active-category-pill text-white shadow-md font-bold'
-                  : 'bg-white/95 dark:bg-[#0d201c]/90 text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-white/15 hover:bg-slate-50 dark:hover:bg-emerald-900/40 hover:text-slate-900 dark:hover:text-emerald-200 hover:border-slate-300 shadow-2xs font-semibold'
+                  : 'bg-white/95 dark:bg-[#262e38]/85 text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-white/15 hover:bg-slate-50 dark:hover:bg-[#2f3946] hover:text-slate-900 dark:hover:text-emerald-200 hover:border-slate-300 shadow-2xs font-semibold'
               }`}
             >
               <span>{cat.name}</span>

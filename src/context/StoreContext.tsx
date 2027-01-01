@@ -629,8 +629,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return { view: 'owner' as StoreView, cat: 'all' as CategoryId, productId: null, cartOpen: false, adminTab: tab || 'dashboard' };
     }
 
-    // 5. Customer Portal: /hoi-vien or /customer or #customer
-    if (path === '/hoi-vien' || path === '/customer' || hash.startsWith('#customer')) {
+    // 5. Customer Portal: /hoi-vien, /tai-khoan or /customer
+    if (path === '/hoi-vien' || path === '/tai-khoan' || path === '/customer' || hash.startsWith('#customer') || hash === '#tai-khoan') {
       return { view: 'customer' as StoreView, cat: 'all' as CategoryId, productId: null, cartOpen: false, adminTab: 'dashboard' };
     }
 
@@ -1271,7 +1271,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
 
       // 5. Customer
-      if (cleanPath === '/hoi-vien' || cleanPath === '/customer' || hash.startsWith('#customer')) {
+      if (cleanPath === '/hoi-vien' || cleanPath === '/tai-khoan' || cleanPath === '/customer' || hash.startsWith('#customer') || hash === '#tai-khoan') {
         _setCurrentView('customer');
         currentViewRef.current = 'customer';
         setTimeout(() => { isPopStateRef.current = false; }, 50);
