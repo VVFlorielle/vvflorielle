@@ -45,19 +45,23 @@
 
     <!-- Favicon & Icons -->
     <link rel="icon" type="image/webp" href="/logo-vvflorielle-square.webp" />
+    <meta name="color-scheme" content="light dark" />
 
-    <!-- Initial Theme Mode Guard (Default: Light; supports Light / Dark / Auto) -->
+    <!-- Initial Theme Mode Guard (Default: Auto theo thiết bị; hỗ trợ Thủ công Sáng/Tối chống trình duyệt ép tối) -->
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('vvf_theme_mode_v1');
-          var mode = (saved === 'dark' || saved === 'auto' || saved === 'light') ? saved : 'light';
+          var saved = localStorage.getItem('vvf_theme_mode_v2');
+          var mode = (saved === 'dark' || saved === 'auto' || saved === 'light') ? saved : 'auto';
           var isDark = mode === 'dark' || (mode === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
           var root = document.documentElement;
           if (isDark) root.classList.add('dark');
           root.setAttribute('data-theme-mode', mode);
           root.setAttribute('data-resolved-theme', isDark ? 'dark' : 'light');
-          root.style.colorScheme = isDark ? 'dark' : 'light';
+          var scheme = isDark ? 'dark' : 'only light';
+          root.style.colorScheme = scheme;
+          var metaScheme = document.querySelector('meta[name="color-scheme"]');
+          if (metaScheme) metaScheme.setAttribute('content', scheme);
         } catch (e) {}
       })();
     </script>

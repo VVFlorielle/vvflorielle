@@ -1050,8 +1050,12 @@ body {
 /* ========================================================
    DARK MODE FOUNDATION (html.dark) — 3-Tier Obsidian Glass
    ======================================================== */
+html[data-resolved-theme="light"] {
+  color-scheme: only light !important;
+}
+
 html.dark {
-  color-scheme: dark;
+  color-scheme: dark !important;
 }
 
 html.theme-switching,
